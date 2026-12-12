@@ -1,152 +1,799 @@
 {
   "meta": {
-    "siteTitle": "A Golden Celebration — Happy Birthday",
+    "siteName": "Aik-Din",
+    "siteTitle": "Aik-Din — Royal 24-Page Celebration for A---A",
+    "recipientName": "A---A",
     "adminPin": "1234",
     "privateSiteGate": {
-      "enabled": true,
+      "enabled": false,
       "accessPin": "2026"
     },
-    "theme": {
-      "primaryGold": "#D4AF37",
-      "lightGold": "#F3E5AB",
-      "darkBg": "#070709",
-      "cardBg": "#111116",
-      "accentRose": "#C59B6D",
-      "enableParticles": true,
-      "enableCursorTrail": true,
-      "enableMusic": true
-    }
-  },
-  "hero": {
-    "badge": "A ROYAL CELEBRATION",
-    "greeting": "Happy Birthday",
-    "recipientName": "Zara",
-    "age": "24",
-    "showAgeBadge": true,
-    "subtitle": "May your year ahead shimmer with golden moments, boundless joy, and unforgettable elegance.",
+    "palette": {
+      "red": "#D90429",
+      "black": "#080808",
+      "white": "#FFFFFF",
+      "green": "#008751",
+      "gold": "#D4AF37"
+    },
+    "balloons": {
+      "enabled": true,
+      "count": 14,
+      "speed": 1,
+      "poppable": true
+    },
+    "musicEnabled": true,
     "birthdayDate": "2026-12-25T00:00:00",
-    "showCountdown": true,
-    "ctaText": "Unwrap Your Surprise"
+    "footerText": "Aik-Din • Crafted Exclusively For A---A"
   },
-  "envelope": {
-    "enabled": true,
-    "sealText": "Z",
-    "frontLabel": "Exclusively For You",
-    "tapHint": "Click the Golden Wax Seal to Open"
-  },
-  "letter": {
-    "enabled": true,
-    "heading": "A Personal Note For You",
-    "salutation": "Dearest Zara,",
-    "paragraphs": [
-      "On this extraordinary day, the world celebrates the brilliance, warmth, and grace you bring into every room you enter.",
-      "Every laugh shared, every milestone conquered, and every quiet moment of kindness makes your story truly one of a kind. May this chapter bring bold dreams to life and surround you with endless love.",
-      "Here is to radiant health, timeless memories, and a celebration worthy of royalty."
-    ],
-    "signOff": "With Endless Love & Warmest Wishes,",
-    "senderName": "Your Loved Ones"
-  },
-  "cake": {
-    "enabled": true,
-    "heading": "Make a Golden Wish",
-    "instruction": "Close your eyes, make a wish, and blow out the candles (click each flame or use your microphone!)",
-    "wishRevealedMessage": "✨ May every secret wish of your heart turn into reality this year! ✨",
-    "candleCount": 5
-  },
-  "gallery": {
-    "enabled": true,
-    "heading": "Cherished Golden Memories",
-    "subheading": "Moments frozen in time that make life sparkle",
-    "items": [
-      {
-        "id": "mem-1",
-        "title": "Golden Hour Glow",
-        "date": "Summer Memories",
-        "caption": "Laughter that lights up even the quietest evenings.",
-        "imageUrl": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        "id": "mem-2",
-        "title": "Midnight Toast",
-        "date": "Unforgettable Night",
-        "caption": "Celebrating milestones under a canopy of city lights.",
-        "imageUrl": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        "id": "mem-3",
-        "title": "Sweetest Celebrations",
-        "date": "Pure Joy",
-        "caption": "Every year gets brighter, bolder, and sweeter.",
-        "imageUrl": "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        "id": "mem-4",
-        "title": "Sparkling Horizons",
-        "date": "New Adventures",
-        "caption": "Here is to all the places you have yet to conquer.",
-        "imageUrl": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=900&q=80"
-      }
-    ]
-  },
-  "timeline": {
-    "enabled": true,
-    "heading": "Reasons We Celebrate You",
-    "items": [
-      {
-        "id": "tl-1",
-        "tag": "01 • RADIANCE",
-        "title": "Unmatched Warmth & Grace",
-        "description": "You have a rare gift of making everyone around you feel valued, heard, and inspired."
-      },
-      {
-        "id": "tl-2",
-        "tag": "02 • AMBITION",
-        "title": "Fearless Pursuit of Dreams",
-        "description": "Watching your dedication turn visions into reality inspires everyone lucky enough to know you."
-      },
-      {
-        "id": "tl-3",
-        "tag": "03 • LOYALTY",
-        "title": "A Heart of Pure Gold",
-        "description": "Through every season of life, your kindness and genuine spirit remain timeless."
-      }
-    ]
-  },
-  "giftBox": {
-    "enabled": true,
-    "heading": "Your Royal Gift Awaits",
-    "subtitle": "Tap the luxury gift box to reveal your special birthday surprise",
-    "surpriseTitle": "VIP Birthday Experience!",
-    "surpriseMessage": "Get ready for an unforgettable celebratory dinner & surprise treat curated exclusively for you!",
-    "couponCode": "ROYAL-BDAY-2026"
-  },
-  "wishesWall": {
-    "enabled": true,
-    "heading": "Wall of Golden Wishes",
-    "allowVisitorPost": true,
-    "items": [
-      {
-        "id": "w-1",
-        "author": "Ahsan",
-        "relation": "Best Friend",
-        "message": "Wishing you the happiest of birthdays! May this year bring nonstop success and happiness."
-      },
-      {
-        "id": "w-2",
-        "author": "Sara",
-        "relation": "Sister",
-        "message": "Happy Birthday to the brightest star in our family! Keep shining effortlessly."
-      },
-      {
-        "id": "w-3",
-        "author": "Bilal",
-        "relation": "Colleague",
-        "message": "Cheers to another year of greatness, laughter, and big wins!"
-      }
-    ]
-  },
-  "footer": {
-    "text": "Crafted with Golden Love & Celebration",
-    "showAdminLink": true
-  }
+  "pages": [
+    {
+      "id": 1,
+      "slug": "grand-welcome",
+      "type": "hero",
+      "accent": "gold",
+      "badge": "PAGE 01 / 24 • AIK-DIN GRAND OPENING",
+      "title": "Aik-Din: Celebrating A---A",
+      "subtitle": "Twenty-four grand chapters of celebration, games, cakes, memories, cinema, and golden wishes crafted exclusively for A---A.",
+      "storyTitle": "A Day Unlike Any Other",
+      "paragraphs": [
+        "Welcome to Aik-Din — a 24-page interactive celebration dedicated solely to A---A. Every chapter of this journey unfolds with vibrant Red, timeless Black, pure White, emerald Green, and royal Gold.",
+        "Take your time exploring each page: play interactive birthday games, pop the glossy 3D floating balloons, click any cake or celebration photograph to inspect it in full-screen lightbox view, blow out the candles, and watch celebration videos.",
+        "Today is Aik-Din — the one extraordinary day where every moment belongs to A---A."
+      ],
+      "quote": "“Some days pass like ordinary hours, and then comes Aik-Din — the day the world celebrates A---A.”",
+      "media": [
+        {
+          "title": "Royal Gold & Crimson Tiered Cake",
+          "caption": "Click to view full-screen royal cake centerpiece",
+          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Grand Celebration Sparkles",
+          "caption": "Aik-Din golden celebration moment for A---A",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Velvet Birthday Delicacy",
+          "caption": "Crafted in festive crimson and cream",
+          "url": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "royal-invitation",
+      "type": "envelope",
+      "accent": "red",
+      "badge": "PAGE 02 / 24 • ROYAL SEALED SCROLL",
+      "title": "The Sealed Decree For A---A",
+      "subtitle": "Break the golden wax seal and unveil the official Aik-Din proclamation.",
+      "storyTitle": "By Royal Proclamation of Aik-Din",
+      "paragraphs": [
+        "Every legendary celebration begins with an official invitation. On this second chapter of Aik-Din, the crimson velvet scroll opens in honor of A---A.",
+        "May every hour of your special day bring bold victories, peaceful joy, vibrant health, and unforgettable laughter.",
+        "Click the interactive wax-sealed envelope below and explore the celebratory gallery curated below it."
+      ],
+      "quote": "“Sealed in Gold, written in Crimson, celebrated in Emerald joy — Happy Birthday, A---A!”",
+      "media": [
+        {
+          "title": "Golden Crown Birthday Cake",
+          "caption": "Artisan celebration cake for A---A",
+          "url": "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Festive Candlelight Glow",
+          "caption": "Warm wishes illuminating Aik-Din",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "heartfelt-letter",
+      "type": "letter",
+      "accent": "green",
+      "badge": "PAGE 03 / 24 • PERSONAL LETTER",
+      "title": "A Letter Dedicated To A---A",
+      "subtitle": "Words written from the heart for Aik-Din.",
+      "storyTitle": "Dearest A---A,",
+      "paragraphs": [
+        "When we think of grace, resilience, and unmistakable presence, we think of A---A. Aik-Din was built as a twenty-four chapter tribute because a single card could never hold all the appreciation you deserve.",
+        "Through every season, your energy turns ordinary days into cherished stories. May this new year of your life open doors of emerald prosperity, crimson passion, and golden triumph.",
+        "Keep shining with the same authenticity that makes A---A truly irreplaceable."
+      ],
+      "quote": "“To A---A: May your path always be lit with clarity, courage, and celebration.”",
+      "media": [
+        {
+          "title": "Signature Chocolate & Gold Cake",
+          "caption": "Rich celebration layers for A---A",
+          "url": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Emerald & Gold Table Styling",
+          "caption": "Aik-Din luxury celebration ambiance",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "royal-cake-ceremony",
+      "type": "cake-ceremony",
+      "accent": "gold",
+      "badge": "PAGE 04 / 24 • INTERACTIVE CAKE RITUAL",
+      "title": "The Aik-Din Cake Ceremony For A---A",
+      "subtitle": "Make a birthday wish, blow out the candles with your click or microphone, and explore our royal cake showcase!",
+      "storyTitle": "Make Your Golden Wish, A---A",
+      "paragraphs": [
+        "No Aik-Din celebration is complete without the ceremonial birthday cake! Below stands a custom multi-tier luxury cake dressed in Black, Red, Green, White, and Gold.",
+        "Click each flickering flame — or use your microphone to blow them all out at once — to trigger a grand celebration salute.",
+        "Scroll down on this page to inspect our clickable showcase of artisan birthday cakes."
+      ],
+      "quote": "“Count not the candles, A---A — count the golden wishes rising with every flame.”",
+      "media": [
+        {
+          "title": "Crimson Berry Celebration Cake",
+          "caption": "Click any cake photo to open full-size view",
+          "url": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Classic White & Gold Buttercream Cake",
+          "caption": "Pure elegance for A---A",
+          "url": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Dark Ganache Luxury Cake",
+          "caption": "Decadent midnight celebration tier",
+          "url": "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Festive Sprinkles & Candles Cake",
+          "caption": "Joyful Aik-Din sweet centerpiece",
+          "url": "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "cake-patisserie",
+      "type": "cakes",
+      "accent": "red",
+      "badge": "PAGE 05 / 24 • GRAND CAKE GALLERY",
+      "title": "The Royal Cake Patisserie",
+      "subtitle": "A curated collection of magnificent birthday cakes for A---A — click any photograph to zoom in!",
+      "storyTitle": "Crafted Sweetness For Aik-Din",
+      "paragraphs": [
+        "Welcome to Page 5 — the dedicated Aik-Din Patisserie! Every cake photograph on this page (and across all 24 pages) is 100% clickable and opens inside our luxury full-screen Lightbox viewer.",
+        "In the Admin Panel at the footer, you can paste any image or video URL and Aik-Din automatically detects whether it is a photo, YouTube/Vimeo link, or direct MP4 video!"
+      ],
+      "quote": "“Life is short — slice the royal cake and celebrate A---A in grand style!”",
+      "media": [
+        {
+          "title": "Red Velvet Royal Tier",
+          "caption": "Crimson sponge with pure white frosting",
+          "url": "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Gold Leaf Artisan Torte",
+          "caption": "Finished with shimmering gold accents",
+          "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Chocolate Drip Masterpiece",
+          "caption": "Tall celebration cake for A---A",
+          "url": "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Strawberry & Cream Banquet Cake",
+          "caption": "Ruby red berries & whipped cream",
+          "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Sparkler Celebration Cake",
+          "caption": "Lit up for Aik-Din midnight toast",
+          "url": "https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Gourmet Cupcake Tower",
+          "caption": "Bite-sized luxury treats for A---A",
+          "url": "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "cinema-lounge",
+      "type": "videos",
+      "accent": "gold",
+      "badge": "PAGE 06 / 24 • AIK-DIN CINEMA LOUNGE",
+      "title": "Celebration Video Cinema",
+      "subtitle": "Watch celebratory fireworks, cake artistry, and festive motion tributes for A---A.",
+      "storyTitle": "Motion & Magic For A---A",
+      "paragraphs": [
+        "Step inside the Aik-Din Private Screening Room. Here motion, light, and celebration come together in honor of A---A.",
+        "Want to add your own custom videos, YouTube tributes, reels, or MP4 links? Just paste any link in the Footer Admin Panel and Aik-Din automatically embeds the right video player or image card!"
+      ],
+      "quote": "“Every frame of Aik-Din is a tribute to the unforgettable spirit of A---A.”",
+      "media": [
+        {
+          "title": "Golden Fireworks Celebration Video",
+          "caption": "Festive night sky tribute for A---A",
+          "url": "https://assets.mixkit.co/videos/preview/mixkit-fireworks-illuminating-the-beach-sky-4157-large.mp4"
+        },
+        {
+          "title": "Birthday Sparklers in Slow Motion",
+          "caption": "Golden sparks celebrating Aik-Din",
+          "url": "https://assets.mixkit.co/videos/preview/mixkit-sparkler-burning-in-the-dark-close-up-4095-large.mp4"
+        },
+        {
+          "title": "Cinema Gala Cake Snapshot",
+          "caption": "Click to view full-screen",
+          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "game-balloon-pop",
+      "type": "game-balloon",
+      "accent": "red",
+      "badge": "PAGE 07 / 24 • ARCADE GAME #1",
+      "title": "Game 1: Glossy Balloon Pop Frenzy",
+      "subtitle": "Pop as many 3D glossy Red, Green, Gold, White & Black balloons as you can in 30 seconds for A---A!",
+      "storyTitle": "Test Your Reflexes in the Aik-Din Balloon Arena",
+      "paragraphs": [
+        "Inspired by the iconic glossy 3D Windows Screensaver balloons floating across Aik-Din, this arcade arena challenges you to pop fast-rising balloons before time runs out!",
+        "Gold balloons award bonus points (+25), while Red, Green, White, and Black balloons build your combo streak."
+      ],
+      "quote": "“Every pop releases another burst of birthday luck for A---A!”",
+      "media": [
+        {
+          "title": "Festive Balloon & Cake Party",
+          "caption": "Click image to enlarge",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Confetti Cake Celebration",
+          "caption": "Victory treat after your high score",
+          "url": "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "golden-memories-one",
+      "type": "gallery",
+      "accent": "green",
+      "badge": "PAGE 08 / 24 • PHOTO ARCHIVE VOL. I",
+      "title": "Snapshots of Joy — Volume I",
+      "subtitle": "Every photograph is interactive — click any frame to view in full-screen high resolution.",
+      "storyTitle": "Moments That Define Aik-Din",
+      "paragraphs": [
+        "Celebrations fade only when left unrecorded. Volume I of the Aik-Din gallery brings together radiant snapshots curated in honor of A---A.",
+        "Use the Admin Studio link in the bottom footer anytime to paste new photo or video links into this page."
+      ],
+      "quote": "“A single radiant moment with A---A outshines a thousand ordinary days.”",
+      "media": [
+        {
+          "title": "Golden Sparkler Night",
+          "caption": "Radiant celebration energy",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Luxury Tiered Cake",
+          "caption": "Sweet centerpiece for A---A",
+          "url": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Evening Banquet Lights",
+          "caption": "Unforgettable Aik-Din gathering",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Artisan Pastry & Gold",
+          "caption": "Handcrafted festive dessert",
+          "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "game-memory-match",
+      "type": "game-memory",
+      "accent": "gold",
+      "badge": "PAGE 09 / 24 • ARCADE GAME #2",
+      "title": "Game 2: Aik-Din Royal Memory Match",
+      "subtitle": "Flip the luxury Gold & Obsidian cards to match all 8 pairs of cakes, crowns, gifts, and balloons!",
+      "storyTitle": "Sharpen Your Royal Memory For A---A",
+      "paragraphs": [
+        "Can you clear the 16-card royal board in under 18 moves? Flip two cards at a time to uncover matching birthday symbols crafted for A---A.",
+        "Completing the board launches a celebratory burst across the screen!"
+      ],
+      "quote": "“Great memories never fade — especially on Aik-Din with A---A.”",
+      "media": [
+        {
+          "title": "Royal Chocolate Crown Cake",
+          "caption": "Click to inspect full-size",
+          "url": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Emerald & Gold Celebration",
+          "caption": "Festive joy for A---A",
+          "url": "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "pillars-of-brilliance",
+      "type": "tribute",
+      "accent": "red",
+      "badge": "PAGE 10 / 24 • TEN PILLARS OF A---A",
+      "title": "Why We Celebrate A---A",
+      "subtitle": "A tribute to the qualities that make A---A extraordinary.",
+      "storyTitle": "Character Carved in Gold",
+      "paragraphs": [
+        "On Page 10 of Aik-Din, we pause to honor the unmistakable character of A---A — strength wrapped in kindness, vision backed by action, and warmth that lifts everyone nearby.",
+        "May the coming year multiply every blessing tenfold."
+      ],
+      "quote": "“Elegance is not merely seen — in A---A, it is felt in every gesture.”",
+      "media": [
+        {
+          "title": "Crimson Rose Cake",
+          "caption": "Bold crimson elegance for A---A",
+          "url": "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "White Pearl Tiered Cake",
+          "caption": "Pure classic craftsmanship",
+          "url": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "game-catch-cakes",
+      "type": "game-catcher",
+      "accent": "green",
+      "badge": "PAGE 11 / 24 • ARCADE GAME #3",
+      "title": "Game 3: Royal Cake & Gift Catcher",
+      "subtitle": "Move the Golden Platter with your mouse, touch, or arrow keys to catch falling cakes & gifts for A---A!",
+      "storyTitle": "Catch the Birthday Treats!",
+      "paragraphs": [
+        "Cakes, golden crowns, and emerald gifts are raining down in the Aik-Din banquet hall! Slide your royal golden tray left and right to catch every sweet delicacy while dodging burnt firecrackers.",
+        "See how high a score you can set in honor of A---A!"
+      ],
+      "quote": "“May blessings rain down on A---A faster than you can catch them!”",
+      "media": [
+        {
+          "title": "Banquet Berry Cake",
+          "caption": "Freshly prepared for Aik-Din",
+          "url": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Midnight Ganache Cake",
+          "caption": "Click to open Lightbox",
+          "url": "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "midnight-countdown",
+      "type": "countdown-page",
+      "accent": "gold",
+      "badge": "PAGE 12 / 24 • HALFWAY MILESTONE",
+      "title": "The Aik-Din Chronometer",
+      "subtitle": "Tracking every precious day, hour, minute, and second of celebration for A---A.",
+      "storyTitle": "Every Second Shines For A---A",
+      "paragraphs": [
+        "Welcome to the halfway mark of our 24-page Aik-Din experience! Time is our rarest treasure, and spending it celebrating A---A turns minutes into golden memories.",
+        "Watch the live chronometer below and explore the celebration snapshots."
+      ],
+      "quote": "“May every tick of the clock bring A---A closer to new dreams fulfilled.”",
+      "media": [
+        {
+          "title": "Midnight Countdown Sparklers",
+          "caption": "Celebration video in motion",
+          "url": "https://assets.mixkit.co/videos/preview/mixkit-sparkler-burning-in-the-dark-close-up-4095-large.mp4"
+        },
+        {
+          "title": "Golden Hour Cake",
+          "caption": "Click photo to zoom in",
+          "url": "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "game-wheel-of-wishes",
+      "type": "game-wheel",
+      "accent": "red",
+      "badge": "PAGE 13 / 24 • ARCADE GAME #4",
+      "title": "Game 4: Spin the Aik-Din Royal Wheel",
+      "subtitle": "Spin the 5-color Red, Black, White, Green & Gold wheel to unlock a special birthday fortune & blessing for A---A!",
+      "storyTitle": "What Blessing Awaits A---A?",
+      "paragraphs": [
+        "Give the Aik-Din Royal Wheel a spin! Painted exclusively in our signature Red, Black, White, Green, and Gold segments, every spin reveals a celebratory blessing and surprise dare or fortune for A---A.",
+        "Spin as many times as you wish!"
+      ],
+      "quote": "“Wherever the wheel stops, fortune always favors A---A.”",
+      "media": [
+        {
+          "title": "Festive Dessert Showcase",
+          "caption": "Click image for full view",
+          "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Candlelit Birthday Cake",
+          "caption": "Golden glow for A---A",
+          "url": "https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "video-tribute-vault",
+      "type": "videos",
+      "accent": "green",
+      "badge": "PAGE 14 / 24 • VIDEO VAULT II",
+      "title": "Festive Lights & Motion Gallery",
+      "subtitle": "Celebration videos & clickable cake photography curated for A---A.",
+      "storyTitle": "A Symphony of Light & Celebration",
+      "paragraphs": [
+        "Page 14 brings another chapter of visual celebration for A---A. Enjoy the celebratory video reels below or customize them effortlessly in the Admin Panel by pasting any link.",
+        "Every photo alongside our videos remains clickable for full-screen viewing."
+      ],
+      "quote": "“Brighter than fireworks, warmer than candlelight — Happy Birthday, A---A!”",
+      "media": [
+        {
+          "title": "Confetti & Party Celebration Video",
+          "caption": "Joyful celebration stream",
+          "url": "https://assets.mixkit.co/videos/preview/mixkit-confetti-falling-over-a-party-crowd-4673-large.mp4"
+        },
+        {
+          "title": "Royal Cupcake & Cake Feast",
+          "caption": "Click to inspect full resolution",
+          "url": "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Crimson & Gold Velvet Cake",
+          "caption": "Aik-Din signature cake",
+          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "slug": "game-trivia-quiz",
+      "type": "game-quiz",
+      "accent": "gold",
+      "badge": "PAGE 15 / 24 • ARCADE GAME #5",
+      "title": "Game 5: The Aik-Din Celebration Quiz",
+      "subtitle": "Take the fun 5-question Aik-Din Royal Quiz dedicated to A---A!",
+      "storyTitle": "How Well Do You Know Today's Celebration?",
+      "paragraphs": [
+        "Step up to the Aik-Din Royal Podium on Page 15! Answer five fun celebratory questions celebrating A---A and unlock a 100% Royal Champion badge.",
+        "Pick an option below to play!"
+      ],
+      "quote": "“Every answer leads back to one truth: today belongs to A---A!”",
+      "media": [
+        {
+          "title": "Champion's Gold Cake",
+          "caption": "Click to enlarge",
+          "url": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Celebration Toast",
+          "caption": "Aik-Din festive moment",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "slug": "golden-memories-two",
+      "type": "gallery",
+      "accent": "red",
+      "badge": "PAGE 16 / 24 • PHOTO ARCHIVE VOL. II",
+      "title": "Snapshots of Joy — Volume II",
+      "subtitle": "Click any photograph below to open the full-screen luxury viewer.",
+      "storyTitle": "Timeless Highlights For A---A",
+      "paragraphs": [
+        "Continuing our 24-page journey, Volume II showcases vibrant festive scenes, cakes, and joyful highlights curated for A---A.",
+        "Notice how the glossy 3D balloons keep floating gently across every single page — click any balloon anytime for a satisfying pop!"
+      ],
+      "quote": "“Collected in gratitude, framed in gold — all for A---A.”",
+      "media": [
+        {
+          "title": "Grand Celebration Candles",
+          "caption": "Click to view full screen",
+          "url": "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Ruby Glazed Birthday Cake",
+          "caption": "Crimson & white perfection",
+          "url": "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Party Lights & Laughter",
+          "caption": "Aik-Din evening glow",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Artisan Chocolate Layers",
+          "caption": "Rich celebration dessert",
+          "url": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "slug": "game-candle-spark",
+      "type": "game-candles",
+      "accent": "green",
+      "badge": "PAGE 17 / 24 • ARCADE GAME #6",
+      "title": "Game 6: Light Up The 24 Golden Candles",
+      "subtitle": "Click or tap rapidly to ignite all 24 ceremonial candles for A---A as fast as you can!",
+      "storyTitle": "24 Pages, 24 Glowing Flames For A---A",
+      "paragraphs": [
+        "Earlier you blew out the cake candles — now on Page 17, race against the stopwatch to ignite all 24 ceremonial Aik-Din candles!",
+        "Lighting all 24 flames unlocks a dazzling 5-color celebration burst."
+      ],
+      "quote": "“Twenty-four flames of joy shining bright for A---A!”",
+      "media": [
+        {
+          "title": "Glowing Birthday Cake",
+          "caption": "Click image to zoom",
+          "url": "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Golden Frosting Cake",
+          "caption": "Luxury patisserie creation",
+          "url": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "slug": "royal-gift-vault",
+      "type": "gift-vault",
+      "accent": "gold",
+      "badge": "PAGE 18 / 24 • ROYAL GIFT VAULT",
+      "title": "Unwrap Three Royal Gifts For A---A",
+      "subtitle": "Tap each luxury gift chest in Red, Green & Gold to reveal three special surprises!",
+      "storyTitle": "Three Treasures Waiting For A---A",
+      "paragraphs": [
+        "Why stop at one gift when Aik-Din offers an entire Royal Vault? Choose between the Crimson Chest, the Emerald Chest, and the Golden Chest — or unwrap all three!",
+        "Every surprise message can be customized inside your Admin Studio."
+      ],
+      "quote": "“The greatest gift is celebrating the remarkable journey of A---A.”",
+      "giftChests": [
+        {
+          "color": "red",
+          "label": "Crimson Gift Chest",
+          "title": "Blessing of Passion & Boldness",
+          "message": "May every bold dream in A---A's heart come alive with unstoppable energy!"
+        },
+        {
+          "color": "green",
+          "label": "Emerald Gift Chest",
+          "title": "Blessing of Peace & Prosperity",
+          "message": "May serenity, abundance, and vibrant health surround A---A all year!"
+        },
+        {
+          "color": "gold",
+          "label": "Golden Gift Chest",
+          "title": "VIP Royal Aik-Din Honor",
+          "message": "Exclusive Royal Pass: Today every wish and celebration belongs 100% to A---A!"
+        }
+      ],
+      "media": [
+        {
+          "title": "Luxury Gift & Cake Setup",
+          "caption": "Click photo to inspect",
+          "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Celebration Torte",
+          "caption": "Crafted for A---A",
+          "url": "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "slug": "game-gift-scramble",
+      "type": "game-word",
+      "accent": "red",
+      "badge": "PAGE 19 / 24 • ARCADE GAME #7",
+      "title": "Game 7: Birthday Word Unscramble",
+      "subtitle": "Unscramble the celebratory birthday words in honor of A---A!",
+      "storyTitle": "Crack the Royal Celebration Cipher",
+      "paragraphs": [
+        "Test your wit on Page 19! Unscramble celebratory words themed around Aik-Din, cakes, crowns, and balloons.",
+        "Use the Hint button anytime if you want a royal clue!"
+      ],
+      "quote": "“Every letter spells joy when the celebration is for A---A.”",
+      "media": [
+        {
+          "title": "Gourmet Drip Cake",
+          "caption": "Click to view full screen",
+          "url": "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Berry Cream Cake",
+          "caption": "Sweet Aik-Din delight",
+          "url": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "slug": "world-of-cakes-ii",
+      "type": "cakes",
+      "accent": "green",
+      "badge": "PAGE 20 / 24 • IMPERIAL CAKE EXHIBITION",
+      "title": "Imperial Cake Exhibition — Volume II",
+      "subtitle": "More extraordinary birthday cakes curated for A---A. Click any cake to view full size!",
+      "storyTitle": "Twenty Chapters of Sweetness",
+      "paragraphs": [
+        "Welcome to Page 20! An imperial celebration deserves a second grand exhibition of birthday cakes dressed in Red berries, dark Black chocolate, pure White cream, Emerald garnishes, and edible Gold.",
+        "Click any cake card below to open the full-screen Lightbox."
+      ],
+      "quote": "“Sweetness shared on Aik-Din stays remembered all year long.”",
+      "media": [
+        {
+          "title": "Imperial Gold & Chocolate Cake",
+          "caption": "Click to enlarge",
+          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Pure White Wedding-Tier Birthday Cake",
+          "caption": "Click to enlarge",
+          "url": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Crimson Strawberry Gateau",
+          "caption": "Click to enlarge",
+          "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Sparkling Midnight Cake",
+          "caption": "Click to enlarge",
+          "url": "https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "slug": "musical-symphony",
+      "type": "piano",
+      "accent": "gold",
+      "badge": "PAGE 21 / 24 • INTERACTIVE ROYAL PIANO",
+      "title": "Game 8: Play A Melody For A---A",
+      "subtitle": "Play the interactive 5-color Royal Keyboard or click 'Auto-Play Happy Birthday'!",
+      "storyTitle": "Compose Your Own Aik-Din Fanfare",
+      "paragraphs": [
+        "Page 21 transforms your screen into a playable luxury synthesizer! Click the keys (or press keys 1–8 on your keyboard) to play crystalline notes for A---A.",
+        "Or tap Auto-Play Song to let Aik-Din perform the birthday melody automatically."
+      ],
+      "quote": "“Every note played today echoes in celebration of A---A.”",
+      "media": [
+        {
+          "title": "Fireworks Finale Preview",
+          "caption": "Celebration video",
+          "url": "https://assets.mixkit.co/videos/preview/mixkit-fireworks-illuminating-the-beach-sky-4157-large.mp4"
+        },
+        {
+          "title": "Symphony Dessert Cake",
+          "caption": "Click image to enlarge",
+          "url": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "slug": "twenty-four-blessings",
+      "type": "blessings",
+      "accent": "red",
+      "badge": "PAGE 22 / 24 • THE 24 GOLDEN WISHES",
+      "title": "24 Royal Wishes For A---A",
+      "subtitle": "One heartfelt wish for every page of Aik-Din.",
+      "storyTitle": "May Every Wish Follow A---A All Year",
+      "paragraphs": [
+        "As we approach the grand finale of Aik-Din, Page 22 gathers twenty-four shining wishes dedicated to A---A — covering joy, courage, serenity, success, laughter, and timeless health.",
+        "Click any blessing card to illuminate it in gold!"
+      ],
+      "quote": "“Twenty-four wishes sealed in Red, Black, White, Green & Gold for A---A.”",
+      "media": [
+        {
+          "title": "Golden Candle Wishes Cake",
+          "caption": "Click to view full size",
+          "url": "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Evening Celebration Lights",
+          "caption": "Click to view full size",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "slug": "guestbook-wall",
+      "type": "guestbook",
+      "accent": "green",
+      "badge": "PAGE 23 / 24 • AIK-DIN WISHES WALL",
+      "title": "Leave A Tribute For A---A",
+      "subtitle": "Read featured birthday messages and post your own wish onto the Aik-Din Wall!",
+      "storyTitle": "Voices of Celebration For A---A",
+      "paragraphs": [
+        "Page 23 opens the official Aik-Din Guestbook. Every wish posted here celebrates A---A in our signature five-color royal styling.",
+        "Add a birthday tribute using the form below!"
+      ],
+      "quote": "“Shared joy is double joy — leave a golden note for A---A.”",
+      "wishes": [
+        {
+          "author": "Celebration Guest I",
+          "relation": "Well-Wisher",
+          "message": "Wishing A---A an unforgettable Aik-Din filled with health, triumph, and endless happiness!"
+        },
+        {
+          "author": "Celebration Guest II",
+          "relation": "Close Circle",
+          "message": "May every chapter ahead for A---A shine brighter than gold!"
+        },
+        {
+          "author": "Celebration Guest III",
+          "relation": "Royal Tribute",
+          "message": "Happy Birthday A---A! Here is to an extraordinary year ahead."
+        }
+      ],
+      "media": [
+        {
+          "title": "Guestbook Banquet Cake",
+          "caption": "Click photo to inspect",
+          "url": "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Crimson Velvet Slice",
+          "caption": "Click photo to inspect",
+          "url": "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "slug": "grand-finale",
+      "type": "finale",
+      "accent": "gold",
+      "badge": "PAGE 24 / 24 • THE AIK-DIN GRAND FINALE",
+      "title": "Happy Birthday, A---A! — The Grand Finale",
+      "subtitle": "Launch the Grand 5-Color Fireworks Sky Show and replay any chapter of Aik-Din!",
+      "storyTitle": "Until The Next Aik-Din, Keep Shining A---A!",
+      "paragraphs": [
+        "You have journeyed through all twenty-four pages of Aik-Din — created exclusively in Red, Black, White, Green, and Gold for A---A.",
+        "Press the Grand Sky Salute button below to unleash continuous celebration fireworks, pop the glossy 3D balloons, or jump back to any of the 24 chapters anytime!"
+      ],
+      "quote": "“One day, twenty-four chapters, infinite celebration — Happy Birthday, A---A!”",
+      "media": [
+        {
+          "title": "Grand Finale Fireworks Sky",
+          "caption": "Full motion celebration finale",
+          "url": "https://assets.mixkit.co/videos/preview/mixkit-fireworks-illuminating-the-beach-sky-4157-large.mp4"
+        },
+        {
+          "title": "Grand Finale Royal Cake",
+          "caption": "Click to view full screen",
+          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
+        },
+        {
+          "title": "Celebration Sparklers",
+          "caption": "Click to view full screen",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=80"
+        }
+      ]
+    }
+  ]
 }

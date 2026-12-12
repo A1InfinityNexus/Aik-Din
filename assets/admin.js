@@ -1,521 +1,438 @@
 /**
  * ============================================================================
- * Royal Black & Gold Admin Control Studio Engine
- * Features:
- * - Full visual editor for every section (Hero, Envelope, Letter, Cake,
- *   Memories Gallery + Photo Upload/URL, Tribute Cards, Gift Box, Wishes Wall,
- *   Theme Colors & Effects)
- * - Direct GitHub Repository Sync (Commits directly to `data/config.json` via
- *   GitHub Contents REST API so live GitHub Pages updates automatically!)
- * - Instant Local Preview Save + 1-Click Shareable Link Generator (?cfg=...)
- * - Import / Export `config.json`
+ * Aik-Din — 24-Page Admin Control Studio
+ * Manages the SAME schema as assets/app.js:
+ *   STORAGE_KEY  = 'aik_din_config_v2'
+ * Strict 5-Color Palette: Red, Black, White, Green, Gold
+ * Smart Media Manager: paste ANY link -> auto-detect Image / Video / YouTube
  * ============================================================================
  */
 
-const STORAGE_KEY = 'royal_bday_custom_config_v1';
-const GH_SETTINGS_KEY = 'royal_bday_github_sync_v1';
-const SESSION_UNLOCK_KEY = 'royal_bday_admin_unlocked';
+const STORAGE_KEY = 'aik_din_config_v2';
+const GH_SETTINGS_KEY = 'aik_din_github_sync_v2';
+const SESSION_UNLOCK_KEY = 'aik_din_admin_unlocked_v2';
 
 let state = null;
+let activePageIndex = 0;
 
+/* ---------------------------------------------------------------------------
+   Helpers
+   --------------------------------------------------------------------------- */
 function showToast(message) {
   const toast = document.getElementById('admin-toast');
   toast.textContent = message;
   toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 3400);
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+function escapeAttr(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 function encodeBase64Unicode(str) {
-  return btoa(
-    encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (_, p1) =>
-      String.fromCharCode('0x' + p1)
-    )
-  );
+  return btoa(unescape(encodeURIComponent(str)));
 }
 
+/** Same auto-detector as the public site so previews always match. */
+function detectMediaType(rawUrl) {
+  const url = String(rawUrl || '').trim();
+  if (!url) return { kind: 'image', label: '🖼️ IMAGE', badge: 'badge-img' };
+
+  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
+  if (yt) {
+    return {
+      kind: 'iframe',
+      label: '🎬 YOUTUBE VIDEO',
+      badge: 'badge-vid',
+      src: `https://www.youtube.com/embed/${yt[1]}?rel=0`
+    };
+  }
+  const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+  if (vm) {
+    return {
+      kind: 'iframe',
+      label: '🎬 VIMEO VIDEO',
+      badge: 'badge-vid',
+      src: `https://player.vimeo.com/video/${vm[1]}`
+    };
+  }
+  if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) || /^data:video\//i.test(url)) {
+    return { kind: 'video', label: '🎬 VIDEO FILE', badge: 'badge-vid', src: url };
+  }
+  return { kind: 'image', label: '🖼️ IMAGE', badge: 'badge-img', src: url };
+}
+
+/* ---------------------------------------------------------------------------
+   Load config (local draft first, then data/config.json)
+   --------------------------------------------------------------------------- */
 async function fetchInitialConfig() {
   const local = localStorage.getItem(STORAGE_KEY);
   if (local) {
     try {
       return JSON.parse(local);
     } catch (e) {
-      // continue to repo fetch
+      /* ignore corrupted draft */
     }
   }
   try {
     const res = await fetch(`data/config.json?t=${Date.now()}`);
     if (res.ok) return await res.json();
   } catch (e) {
-    // fallback
+    /* offline */
   }
   return {
     meta: {
-      siteTitle: 'A Golden Celebration — Happy Birthday',
+      siteName: 'Aik-Din',
+      siteTitle: 'Aik-Din — 24-Page Celebration for A---A',
+      recipientName: 'A---A',
       adminPin: '1234',
-      theme: {
-        primaryGold: '#D4AF37',
-        lightGold: '#F7E7CE',
-        darkBg: '#060608',
-        enableParticles: true,
-        enableCursorTrail: true,
-        enableMusic: true
-      }
-    },
-    hero: {
-      badge: 'A ROYAL CELEBRATION',
-      greeting: 'Happy Birthday',
-      recipientName: 'Zara',
-      age: '24',
-      showAgeBadge: true,
-      subtitle: 'May your year ahead shimmer with golden moments and unforgettable elegance.',
+      privateSiteGate: { enabled: false, accessPin: '2026' },
+      palette: { red: '#D90429', black: '#080808', white: '#FFFFFF', green: '#008751', gold: '#D4AF37' },
+      balloons: { enabled: true, count: 14, speed: 1, poppable: true },
       birthdayDate: '2026-12-25T00:00:00',
-      showCountdown: true,
-      ctaText: 'Unwrap Your Surprise'
+      footerText: 'Aik-Din • Crafted Exclusively For A---A'
     },
-    envelope: {
-      enabled: true,
-      sealText: 'Z',
-      frontLabel: 'Exclusively For You',
-      tapHint: 'Click the Golden Wax Seal to Open'
-    },
-    letter: {
-      enabled: true,
-      heading: 'A Personal Note For You',
-      salutation: 'Dearest Zara,',
-      paragraphs: [
-        'On this extraordinary day, the world celebrates the brilliance, warmth, and grace you bring into every room you enter.',
-        'Here is to radiant health, timeless memories, and a celebration worthy of royalty.'
-      ],
-      signOff: 'With Endless Love & Warmest Wishes,',
-      senderName: 'Your Loved Ones'
-    },
-    cake: {
-      enabled: true,
-      heading: 'Make a Golden Wish',
-      instruction: 'Close your eyes, make a wish, and blow out the candles!',
-      wishRevealedMessage: '✨ May every secret wish of your heart turn into reality this year! ✨',
-      candleCount: 5
-    },
-    gallery: {
-      enabled: true,
-      heading: 'Cherished Golden Memories',
-      subheading: 'Moments frozen in time that make life sparkle',
-      items: []
-    },
-    timeline: {
-      enabled: true,
-      heading: 'Reasons We Celebrate You',
-      items: []
-    },
-    giftBox: {
-      enabled: true,
-      heading: 'Your Royal Gift Awaits',
-      subtitle: 'Tap the luxury gift box to reveal your special birthday surprise',
-      surpriseTitle: 'VIP Birthday Experience!',
-      surpriseMessage: 'Get ready for an unforgettable celebratory dinner curated exclusively for you!',
-      couponCode: 'ROYAL-BDAY-2026'
-    },
-    wishesWall: {
-      enabled: true,
-      heading: 'Wall of Golden Wishes',
-      allowVisitorPost: true,
-      items: []
-    },
-    footer: {
-      text: 'Crafted with Golden Love & Celebration',
-      showAdminLink: true
-    }
+    pages: []
   };
 }
 
-/* ============================================================================
-   Populate Form Fields from State
-   ============================================================================ */
+/* ---------------------------------------------------------------------------
+   Global fields <-> state
+   --------------------------------------------------------------------------- */
 function bindStateToInputs() {
-  // Hero & Envelope
-  document.getElementById('f-site-title').value = state.meta?.siteTitle || '';
-  document.getElementById('f-hero-badge').value = state.hero?.badge || '';
-  document.getElementById('f-hero-greeting').value = state.hero?.greeting || '';
-  document.getElementById('f-hero-name').value = state.hero?.recipientName || '';
-  document.getElementById('f-hero-age').value = state.hero?.age || '';
-  document.getElementById('f-hero-show-age').checked = state.hero?.showAgeBadge !== false;
-  document.getElementById('f-hero-subtitle').value = state.hero?.subtitle || '';
-  document.getElementById('f-hero-date').value = (state.hero?.birthdayDate || '').slice(0, 16);
-  document.getElementById('f-hero-show-cd').checked = state.hero?.showCountdown !== false;
-  document.getElementById('f-hero-cta').value = state.hero?.ctaText || '';
+  const m = state.meta || (state.meta = {});
+  const pal = m.palette || (m.palette = {});
+  const bal = m.balloons || (m.balloons = {});
+  const gate = m.privateSiteGate || (m.privateSiteGate = {});
 
-  document.getElementById('f-env-enabled').checked = state.envelope?.enabled !== false;
-  document.getElementById('f-env-seal').value = state.envelope?.sealText || '';
-  document.getElementById('f-env-label').value = state.envelope?.frontLabel || '';
-  document.getElementById('f-env-hint').value = state.envelope?.tapHint || '';
+  document.getElementById('g-site-name').value = m.siteName || 'Aik-Din';
+  document.getElementById('g-recipient').value = m.recipientName || 'A---A';
+  document.getElementById('g-site-title').value = m.siteTitle || '';
+  document.getElementById('g-bday-date').value = (m.birthdayDate || '2026-12-25T00:00:00').slice(0, 16);
+  document.getElementById('g-footer-text').value = m.footerText || '';
 
-  // Letter
-  document.getElementById('f-letter-enabled').checked = state.letter?.enabled !== false;
-  document.getElementById('f-letter-heading').value = state.letter?.heading || '';
-  document.getElementById('f-letter-salutation').value = state.letter?.salutation || '';
-  document.getElementById('f-letter-paragraphs').value = (state.letter?.paragraphs || []).join('\n\n');
-  document.getElementById('f-letter-signoff').value = state.letter?.signOff || '';
-  document.getElementById('f-letter-sender').value = state.letter?.senderName || '';
+  document.getElementById('g-balloons-enabled').checked = bal.enabled !== false;
+  document.getElementById('g-balloons-pop').checked = bal.poppable !== false;
+  document.getElementById('g-balloons-count').value = bal.count != null ? bal.count : 14;
+  document.getElementById('g-balloons-speed').value = bal.speed != null ? bal.speed : 1;
 
-  // Cake & Gift Box
-  document.getElementById('f-cake-enabled').checked = state.cake?.enabled !== false;
-  document.getElementById('f-cake-heading').value = state.cake?.heading || '';
-  document.getElementById('f-cake-instruction').value = state.cake?.instruction || '';
-  document.getElementById('f-cake-reveal').value = state.cake?.wishRevealedMessage || '';
-  document.getElementById('f-cake-candles').value = state.cake?.candleCount || 5;
+  document.getElementById('c-red').value = pal.red || '#D90429';
+  document.getElementById('c-black').value = pal.black || '#080808';
+  document.getElementById('c-white').value = pal.white || '#FFFFFF';
+  document.getElementById('c-green').value = pal.green || '#008751';
+  document.getElementById('c-gold').value = pal.gold || '#D4AF37';
 
-  document.getElementById('f-gift-enabled').checked = state.giftBox?.enabled !== false;
-  document.getElementById('f-gift-heading').value = state.giftBox?.heading || '';
-  document.getElementById('f-gift-subtitle').value = state.giftBox?.subtitle || '';
-  document.getElementById('f-gift-title').value = state.giftBox?.surpriseTitle || '';
-  document.getElementById('f-gift-msg').value = state.giftBox?.surpriseMessage || '';
-  document.getElementById('f-gift-coupon').value = state.giftBox?.couponCode || '';
+  document.getElementById('s-admin-pin').value = m.adminPin || '1234';
+  document.getElementById('s-vip-pin').value = gate.accessPin || '2026';
+  document.getElementById('s-vip-enabled').checked = Boolean(gate.enabled);
 
-  // Gallery
-  document.getElementById('f-gallery-enabled').checked = state.gallery?.enabled !== false;
-  document.getElementById('f-gallery-heading').value = state.gallery?.heading || '';
-  document.getElementById('f-gallery-sub').value = state.gallery?.subheading || '';
-  renderGalleryRepeater();
+  const gh = JSON.parse(localStorage.getItem(GH_SETTINGS_KEY) || '{}');
+  if (gh.owner) document.getElementById('gh-owner').value = gh.owner;
+  if (gh.repo) document.getElementById('gh-repo').value = gh.repo;
+  if (gh.branch) document.getElementById('gh-branch').value = gh.branch;
+  if (gh.token) document.getElementById('gh-token').value = gh.token;
 
-  // Timeline / Reasons
-  document.getElementById('f-tl-enabled').checked = state.timeline?.enabled !== false;
-  document.getElementById('f-tl-heading').value = state.timeline?.heading || '';
-  renderTimelineRepeater();
-
-  // Wishes Wall
-  document.getElementById('f-wishes-enabled').checked = state.wishesWall?.enabled !== false;
-  document.getElementById('f-wishes-heading').value = state.wishesWall?.heading || '';
-  document.getElementById('f-wishes-visitor').checked = state.wishesWall?.allowVisitorPost !== false;
-  renderWishesRepeater();
-
-  // Theme & Security
-  document.getElementById('f-theme-gold').value = state.meta?.theme?.primaryGold || '#D4AF37';
-  document.getElementById('f-theme-light').value = state.meta?.theme?.lightGold || '#F7E7CE';
-  document.getElementById('f-theme-bg').value = state.meta?.theme?.darkBg || '#060608';
-  document.getElementById('f-theme-particles').checked = state.meta?.theme?.enableParticles !== false;
-  document.getElementById('f-theme-cursor').checked = state.meta?.theme?.enableCursorTrail !== false;
-  document.getElementById('f-theme-music').checked = state.meta?.theme?.enableMusic !== false;
-  document.getElementById('f-footer-text').value = state.footer?.text || '';
-  document.getElementById('f-footer-admin').checked = state.footer?.showAdminLink !== false;
-  document.getElementById('f-admin-pin').value = state.meta?.adminPin || '1234';
-  document.getElementById('f-private-gate-enabled').checked = state.meta?.privateSiteGate?.enabled === true;
-  document.getElementById('f-private-gate-pin').value = state.meta?.privateSiteGate?.accessPin || '2026';
-
-  // Load saved GitHub Repo Connection settings
-  try {
-    const gh = JSON.parse(localStorage.getItem(GH_SETTINGS_KEY) || '{}');
-    if (gh.owner) document.getElementById('gh-owner').value = gh.owner;
-    if (gh.repo) document.getElementById('gh-repo').value = gh.repo;
-    if (gh.branch) document.getElementById('gh-branch').value = gh.branch;
-    if (gh.token) document.getElementById('gh-token').value = gh.token;
-  } catch {}
+  buildPageSelector();
+  loadActivePageIntoForm();
 }
 
-/* ============================================================================
-   Collect Form Inputs Back Into State Object
-   ============================================================================ */
-function collectInputsToState() {
-  state.meta = state.meta || {};
-  state.meta.siteTitle = document.getElementById('f-site-title').value.trim();
-  state.meta.adminPin = document.getElementById('f-admin-pin').value.trim() || '1234';
-  state.meta.privateSiteGate = {
-    enabled: document.getElementById('f-private-gate-enabled').checked,
-    accessPin: document.getElementById('f-private-gate-pin').value.trim() || '2026'
-  };
-  state.meta.theme = {
-    primaryGold: document.getElementById('f-theme-gold').value,
-    lightGold: document.getElementById('f-theme-light').value,
-    darkBg: document.getElementById('f-theme-bg').value,
-    enableParticles: document.getElementById('f-theme-particles').checked,
-    enableCursorTrail: document.getElementById('f-theme-cursor').checked,
-    enableMusic: document.getElementById('f-theme-music').checked
-  };
+function collectGlobalInputs() {
+  const m = state.meta || (state.meta = {});
+  m.siteName = document.getElementById('g-site-name').value.trim() || 'Aik-Din';
+  m.recipientName = document.getElementById('g-recipient').value.trim() || 'A---A';
+  m.siteTitle = document.getElementById('g-site-title').value.trim();
+  const dt = document.getElementById('g-bday-date').value;
+  m.birthdayDate = dt ? `${dt}:00`.replace(':00:00', ':00') : m.birthdayDate;
+  m.footerText = document.getElementById('g-footer-text').value.trim();
 
-  state.hero = {
-    badge: document.getElementById('f-hero-badge').value.trim(),
-    greeting: document.getElementById('f-hero-greeting').value.trim(),
-    recipientName: document.getElementById('f-hero-name').value.trim(),
-    age: document.getElementById('f-hero-age').value.trim(),
-    showAgeBadge: document.getElementById('f-hero-show-age').checked,
-    subtitle: document.getElementById('f-hero-subtitle').value.trim(),
-    birthdayDate: document.getElementById('f-hero-date').value,
-    showCountdown: document.getElementById('f-hero-show-cd').checked,
-    ctaText: document.getElementById('f-hero-cta').value.trim()
+  m.balloons = m.balloons || {};
+  m.balloons.enabled = document.getElementById('g-balloons-enabled').checked;
+  m.balloons.poppable = document.getElementById('g-balloons-pop').checked;
+  m.balloons.count = Math.max(5, Math.min(28, Number(document.getElementById('g-balloons-count').value) || 14));
+  m.balloons.speed = Math.max(0.4, Math.min(3, Number(document.getElementById('g-balloons-speed').value) || 1));
+
+  m.palette = {
+    red: document.getElementById('c-red').value,
+    black: document.getElementById('c-black').value,
+    white: document.getElementById('c-white').value,
+    green: document.getElementById('c-green').value,
+    gold: document.getElementById('c-gold').value
   };
 
-  state.envelope = {
-    enabled: document.getElementById('f-env-enabled').checked,
-    sealText: document.getElementById('f-env-seal').value.trim(),
-    frontLabel: document.getElementById('f-env-label').value.trim(),
-    tapHint: document.getElementById('f-env-hint').value.trim()
+  m.adminPin = document.getElementById('s-admin-pin').value.trim() || '1234';
+  m.privateSiteGate = {
+    enabled: document.getElementById('s-vip-enabled').checked,
+    accessPin: document.getElementById('s-vip-pin').value.trim() || '2026'
   };
-
-  state.letter = {
-    enabled: document.getElementById('f-letter-enabled').checked,
-    heading: document.getElementById('f-letter-heading').value.trim(),
-    salutation: document.getElementById('f-letter-salutation').value.trim(),
-    paragraphs: document
-      .getElementById('f-letter-paragraphs')
-      .value.split(/\n\s*\n/)
-      .map((p) => p.trim())
-      .filter(Boolean),
-    signOff: document.getElementById('f-letter-signoff').value.trim(),
-    senderName: document.getElementById('f-letter-sender').value.trim()
-  };
-
-  state.cake = {
-    enabled: document.getElementById('f-cake-enabled').checked,
-    heading: document.getElementById('f-cake-heading').value.trim(),
-    instruction: document.getElementById('f-cake-instruction').value.trim(),
-    wishRevealedMessage: document.getElementById('f-cake-reveal').value.trim(),
-    candleCount: Number(document.getElementById('f-cake-candles').value) || 5
-  };
-
-  state.giftBox = {
-    enabled: document.getElementById('f-gift-enabled').checked,
-    heading: document.getElementById('f-gift-heading').value.trim(),
-    subtitle: document.getElementById('f-gift-subtitle').value.trim(),
-    surpriseTitle: document.getElementById('f-gift-title').value.trim(),
-    surpriseMessage: document.getElementById('f-gift-msg').value.trim(),
-    couponCode: document.getElementById('f-gift-coupon').value.trim()
-  };
-
-  state.gallery.enabled = document.getElementById('f-gallery-enabled').checked;
-  state.gallery.heading = document.getElementById('f-gallery-heading').value.trim();
-  state.gallery.subheading = document.getElementById('f-gallery-sub').value.trim();
-
-  state.timeline.enabled = document.getElementById('f-tl-enabled').checked;
-  state.timeline.heading = document.getElementById('f-tl-heading').value.trim();
-
-  state.wishesWall.enabled = document.getElementById('f-wishes-enabled').checked;
-  state.wishesWall.heading = document.getElementById('f-wishes-heading').value.trim();
-  state.wishesWall.allowVisitorPost = document.getElementById('f-wishes-visitor').checked;
-
-  state.footer = {
-    text: document.getElementById('f-footer-text').value.trim(),
-    showAdminLink: document.getElementById('f-footer-admin').checked
-  };
-
-  return state;
 }
 
-/* ============================================================================
-   Dynamic Repeaters (Memories Gallery, Reasons Cards, Wishes Wall)
-   ============================================================================ */
-function escapeAttr(s) {
-  return String(s ?? '').replace(/"/g, '&quot;');
-}
-
-function renderGalleryRepeater() {
-  const wrap = document.getElementById('gallery-repeater-list');
-  const items = state.gallery?.items || [];
-  wrap.innerHTML = items
+/* ---------------------------------------------------------------------------
+   Per-page editing (1 of 24)
+   --------------------------------------------------------------------------- */
+function buildPageSelector() {
+  const sel = document.getElementById('admin-page-selector');
+  const pages = state.pages || [];
+  sel.innerHTML = pages
     .map(
-      (item, idx) => `
-    <div class="repeater-item">
-      <div class="repeater-header">
-        <strong>📸 Memory Card #${idx + 1}</strong>
-        <button type="button" class="btn btn-danger" data-del-gallery="${idx}">Delete</button>
-      </div>
-      <div class="field-grid">
-        <div class="field">
-          <label>Memory Title</label>
-          <input type="text" class="input" value="${escapeAttr(item.title)}" data-g-field="title" data-idx="${idx}" />
-        </div>
-        <div class="field">
-          <label>Date / Moment Label</label>
-          <input type="text" class="input" value="${escapeAttr(item.date)}" data-g-field="date" data-idx="${idx}" />
-        </div>
-      </div>
-      <div class="field">
-        <label>Image URL (or upload photo below)</label>
-        <input type="text" class="input" value="${escapeAttr(item.imageUrl)}" data-g-field="imageUrl" data-idx="${idx}" />
-        <div style="margin-top:8px;display:flex;align-items:center;gap:12px;">
-          <input type="file" accept="image/*" data-g-upload="${idx}" style="font-size:0.8rem;color:#ccc;" />
-        </div>
-      </div>
-      <div class="field" style="margin-bottom:0;">
-        <label>Short Caption</label>
-        <input type="text" class="input" value="${escapeAttr(item.caption)}" data-g-field="caption" data-idx="${idx}" />
-      </div>
-    </div>`
+      (p, i) =>
+        `<option value="${i}">Page ${String(i + 1).padStart(2, '0')} / ${pages.length} — ${escapeAttr(
+          p.title || 'Untitled'
+        )}</option>`
     )
     .join('');
+  sel.value = String(activePageIndex);
+}
 
-  wrap.querySelectorAll('[data-g-field]').forEach((input) => {
+function loadActivePageIntoForm() {
+  const page = (state.pages || [])[activePageIndex];
+  if (!page) return;
+
+  document.getElementById('p-badge').value = page.badge || `PAGE ${String(activePageIndex + 1).padStart(2, '0')} / ${state.pages.length}`;
+  document.getElementById('p-accent').value = page.accent || 'gold';
+  document.getElementById('p-title').value = page.title || '';
+  document.getElementById('p-subtitle').value = page.subtitle || '';
+  document.getElementById('p-story-title').value = page.storyTitle || '';
+  document.getElementById('p-paragraphs').value = (page.paragraphs || []).join('\n\n');
+  document.getElementById('p-quote').value = page.quote || '';
+
+  renderPageMediaList();
+}
+
+function collectActivePageFromForm() {
+  const page = (state.pages || [])[activePageIndex];
+  if (!page) return;
+
+  page.badge = document.getElementById('p-badge').value.trim();
+  page.accent = document.getElementById('p-accent').value;
+  page.title = document.getElementById('p-title').value.trim() || `Page ${activePageIndex + 1}`;
+  page.subtitle = document.getElementById('p-subtitle').value.trim();
+  page.storyTitle = document.getElementById('p-story-title').value.trim();
+  page.paragraphs = document
+    .getElementById('p-paragraphs')
+    .value.split(/\n\s*\n/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  page.quote = document.getElementById('p-quote').value.trim();
+}
+
+/* ---------------------------------------------------------------------------
+   Smart Media Manager with live Image / Video auto-detection
+   --------------------------------------------------------------------------- */
+function renderPageMediaList() {
+  const page = (state.pages || [])[activePageIndex];
+  const wrap = document.getElementById('page-media-list');
+  if (!page || !wrap) return;
+
+  const media = page.media || (page.media = []);
+
+  wrap.innerHTML = media
+    .map((item, i) => {
+      const det = detectMediaType(item.url);
+      let preview = `<div style="padding:22px;text-align:center;color:var(--c-gold);border:1px dashed var(--c-gold);border-radius:12px;">Paste a link below — an <strong>Image</strong> or <strong>Video</strong> preview will appear here instantly.</div>`;
+      if (item.url) {
+        if (det.kind === 'iframe') {
+          preview = `<iframe src="${escapeAttr(det.src)}" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;" allowfullscreen></iframe>`;
+        } else if (det.kind === 'video') {
+          preview = `<video src="${escapeAttr(det.src)}" controls preload="metadata" style="width:100%;max-height:260px;background:#000;border-radius:12px;"></video>`;
+        } else {
+          preview = `<img src="${escapeAttr(det.src)}" alt="preview" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;border:1px solid var(--c-gold);" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div style="display:none;padding:14px;text-align:center;color:var(--c-red);font-weight:700;">⚠️ Link could not load as an image — check the URL.</div>`;
+        }
+      }
+
+      return `
+      <div class="media-editor-item" data-media-idx="${i}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="auto-type-badge ${det.badge}">${det.label}</span>
+          <button type="button" class="btn btn-red" data-del-media="${i}" style="padding:6px 14px;font-size:0.75rem;">✕ Remove</button>
+        </div>
+
+        <div class="field">
+          <label>Paste ANY Link (Image · MP4/WebM · YouTube · Shorts · Vimeo)</label>
+          <input type="text" class="input" data-media-url="${i}" value="${escapeAttr(item.url || '')}"
+                 placeholder="https://... .jpg / .mp4 / youtube.com/watch?v=..." />
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label>Media Title</label>
+            <input type="text" class="input" data-media-title="${i}" value="${escapeAttr(item.title || '')}" placeholder="Royal Cake for A---A" />
+          </div>
+          <div class="field">
+            <label>Caption</label>
+            <input type="text" class="input" data-media-caption="${i}" value="${escapeAttr(item.caption || '')}" placeholder="Click to view full-screen" />
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label style="display:block;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--c-gold);margin-bottom:6px;">Upload From Device (optional)</label>
+          <input type="file" accept="image/*,video/*" data-media-upload="${i}" style="color:var(--c-white);font-size:0.82rem;" />
+        </div>
+
+        <div class="media-preview-slot">${preview}</div>
+      </div>`;
+    })
+    .join('');
+
+  bindMediaListEvents(wrap);
+}
+
+function bindMediaListEvents(wrap) {
+  wrap.querySelectorAll('[data-media-url]').forEach((input) => {
     input.addEventListener('input', (e) => {
-      const i = Number(e.target.dataset.idx);
-      const field = e.target.dataset.gField;
-      state.gallery.items[i][field] = e.target.value;
+      const i = Number(e.target.dataset.mediaUrl);
+      const val = e.target.value.trim();
+      state.pages[activePageIndex].media[i].url = val;
+
+      const itemEl = e.target.closest('.media-editor-item');
+      const badge = itemEl.querySelector('.auto-type-badge');
+      const det = detectMediaType(val);
+      badge.className = `auto-type-badge ${det.badge}`;
+      badge.textContent = det.label;
+
+      const slot = itemEl.querySelector('.media-preview-slot');
+      if (!val) {
+        slot.innerHTML = `<div style="padding:22px;text-align:center;color:var(--c-gold);border:1px dashed var(--c-gold);border-radius:12px;">Paste a link — preview appears instantly.</div>`;
+      } else if (det.kind === 'iframe') {
+        slot.innerHTML = `<iframe src="${escapeAttr(det.src)}" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;" allowfullscreen></iframe>`;
+      } else if (det.kind === 'video') {
+        slot.innerHTML = `<video src="${escapeAttr(det.src)}" controls preload="metadata" style="width:100%;max-height:260px;background:#000;border-radius:12px;"></video>`;
+      } else {
+        slot.innerHTML = `<img src="${escapeAttr(det.src)}" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;border:1px solid var(--c-gold);" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div style="display:none;padding:14px;text-align:center;color:var(--c-red);font-weight:700;">⚠️ Could not load as image — check the URL.</div>`;
+      }
     });
   });
 
-  wrap.querySelectorAll('[data-g-upload]').forEach((fileInput) => {
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
+  wrap.querySelectorAll('[data-media-title]').forEach((input) => {
+    input.addEventListener('input', (e) => {
+      state.pages[activePageIndex].media[Number(e.target.dataset.mediaTitle)].title = e.target.value;
+    });
+  });
+
+  wrap.querySelectorAll('[data-media-caption]').forEach((input) => {
+    input.addEventListener('input', (e) => {
+      state.pages[activePageIndex].media[Number(e.target.dataset.mediaCaption)].caption = e.target.value;
+    });
+  });
+
+  wrap.querySelectorAll('[data-media-upload]').forEach((input) => {
+    input.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const i = Number(e.target.dataset.gUpload);
+      const idx = Number(e.target.dataset.mediaUpload);
       const reader = new FileReader();
       reader.onload = () => {
-        state.gallery.items[i].imageUrl = reader.result;
-        renderGalleryRepeater();
-        showToast('Photo embedded! Click Save Changes to apply.');
+        state.pages[activePageIndex].media[idx].url = String(reader.result);
+        renderPageMediaList();
+        showToast('Media uploaded & auto-detected');
       };
       reader.readAsDataURL(file);
     });
   });
 
-  wrap.querySelectorAll('[data-del-gallery]').forEach((btn) => {
+  wrap.querySelectorAll('[data-del-media]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const i = Number(btn.dataset.delGallery);
-      state.gallery.items.splice(i, 1);
-      renderGalleryRepeater();
+      state.pages[activePageIndex].media.splice(Number(btn.dataset.delMedia), 1);
+      renderPageMediaList();
     });
   });
 }
 
-function renderTimelineRepeater() {
-  const wrap = document.getElementById('tl-repeater-list');
-  const items = state.timeline?.items || [];
-  wrap.innerHTML = items
-    .map(
-      (item, idx) => `
-    <div class="repeater-item">
-      <div class="repeater-header">
-        <strong>✦ Tribute Card #${idx + 1}</strong>
-        <button type="button" class="btn btn-danger" data-del-tl="${idx}">Delete</button>
-      </div>
-      <div class="field-grid">
-        <div class="field">
-          <label>Badge Tag (e.g. 01 • RADIANCE)</label>
-          <input type="text" class="input" value="${escapeAttr(item.tag)}" data-tl-field="tag" data-idx="${idx}" />
-        </div>
-        <div class="field">
-          <label>Headline</label>
-          <input type="text" class="input" value="${escapeAttr(item.title)}" data-tl-field="title" data-idx="${idx}" />
-        </div>
-      </div>
-      <div class="field" style="margin-bottom:0;">
-        <label>Description</label>
-        <input type="text" class="input" value="${escapeAttr(item.description)}" data-tl-field="description" data-idx="${idx}" />
-      </div>
-    </div>`
-    )
-    .join('');
-
-  wrap.querySelectorAll('[data-tl-field]').forEach((input) => {
-    input.addEventListener('input', (e) => {
-      const i = Number(e.target.dataset.idx);
-      state.timeline.items[i][e.target.dataset.tlField] = e.target.value;
-    });
-  });
-
-  wrap.querySelectorAll('[data-del-tl]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.timeline.items.splice(Number(btn.dataset.delTl), 1);
-      renderTimelineRepeater();
-    });
-  });
+/* ---------------------------------------------------------------------------
+   Save / Reset / Export / Import
+   --------------------------------------------------------------------------- */
+function saveToLocal() {
+  collectGlobalInputs();
+  collectActivePageFromForm();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  showToast('✅ Saved! Open index.html to preview all 24 pages.');
 }
 
-function renderWishesRepeater() {
-  const wrap = document.getElementById('wishes-repeater-list');
-  const items = state.wishesWall?.items || [];
-  wrap.innerHTML = items
-    .map(
-      (item, idx) => `
-    <div class="repeater-item">
-      <div class="repeater-header">
-        <strong>💌 Wish #${idx + 1}</strong>
-        <button type="button" class="btn btn-danger" data-del-wish="${idx}">Delete</button>
-      </div>
-      <div class="field-grid">
-        <div class="field">
-          <label>Sender Name</label>
-          <input type="text" class="input" value="${escapeAttr(item.author)}" data-w-field="author" data-idx="${idx}" />
-        </div>
-        <div class="field">
-          <label>Relation</label>
-          <input type="text" class="input" value="${escapeAttr(item.relation)}" data-w-field="relation" data-idx="${idx}" />
-        </div>
-      </div>
-      <div class="field" style="margin-bottom:0;">
-        <label>Wish Message</label>
-        <input type="text" class="input" value="${escapeAttr(item.message)}" data-w-field="message" data-idx="${idx}" />
-      </div>
-    </div>`
-    )
-    .join('');
-
-  wrap.querySelectorAll('[data-w-field]').forEach((input) => {
-    input.addEventListener('input', (e) => {
-      const i = Number(e.target.dataset.idx);
-      state.wishesWall.items[i][e.target.dataset.wField] = e.target.value;
-    });
-  });
-
-  wrap.querySelectorAll('[data-del-wish]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.wishesWall.items.splice(Number(btn.dataset.delWish), 1);
-      renderWishesRepeater();
-    });
-  });
+function resetLocalDraft() {
+  if (!confirm('Discard local draft and reload the published data/config.json?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
 }
 
-/* ============================================================================
-   Direct GitHub Repository Commit Sync (GitHub REST API)
-   ============================================================================ */
+function exportJson() {
+  collectGlobalInputs();
+  collectActivePageFromForm();
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'config.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function importJson(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result));
+      if (!parsed.meta || !Array.isArray(parsed.pages)) throw new Error('Invalid config');
+      state = parsed;
+      activePageIndex = 0;
+      bindStateToInputs();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      showToast('✅ config.json imported');
+    } catch (err) {
+      alert('Invalid config.json file.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------------------------------------------------------------------------
+   Direct GitHub Push (contents API)
+   --------------------------------------------------------------------------- */
 async function publishDirectlyToGitHub() {
-  collectInputsToState();
+  collectGlobalInputs();
+  collectActivePageFromForm();
 
   const owner = document.getElementById('gh-owner').value.trim();
   const repo = document.getElementById('gh-repo').value.trim();
   const branch = document.getElementById('gh-branch').value.trim() || 'main';
   const token = document.getElementById('gh-token').value.trim();
-  const statusEl = document.getElementById('gh-sync-status');
+  const statusEl = document.getElementById('gh-status');
 
   if (!owner || !repo || !token) {
-    statusEl.style.color = '#FCA5A5';
-    statusEl.textContent = '⚠️ Please fill in your GitHub Username, Repo Name, and Personal Access Token.';
+    statusEl.style.color = 'var(--c-red)';
+    statusEl.textContent = '⚠️ Owner, repo and personal access token are required.';
     return;
   }
 
-  // Save connection details locally for convenience
   localStorage.setItem(GH_SETTINGS_KEY, JSON.stringify({ owner, repo, branch, token }));
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-
-  statusEl.style.color = '#FFE082';
-  statusEl.textContent = '⏳ Connecting to GitHub & pushing updated data/config.json...';
+  statusEl.style.color = 'var(--c-gold)';
+  statusEl.textContent = '⏳ Fetching current file SHA…';
 
   const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/data/config.json`;
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json'
+  };
 
   try {
-    // Step 1: Get current file SHA if it exists
-    let sha = undefined;
-    const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/vnd.github+json'
-      }
-    });
-
+    let sha = null;
+    const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
     if (getRes.ok) {
       const existing = await getRes.json();
       sha = existing.sha;
+    } else if (getRes.status !== 404) {
+      throw new Error(`GitHub read failed (${getRes.status})`);
     }
 
-    // Step 2: Commit updated config.json directly to GitHub
-    const prettyJson = JSON.stringify(state, null, 2);
+    statusEl.textContent = '🚀 Pushing all 24 pages…';
     const putRes = await fetch(apiUrl, {
       method: 'PUT',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/vnd.github+json',
-        'Content-Type': 'application/json'
-      },
+      headers: { ...headers, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        message: `✨ Update birthday website content via Admin Studio`,
-        content: encodeBase64Unicode(prettyJson),
+        message: `Aik-Din: update 24 pages & media via Admin Studio (${new Date().toISOString()})`,
+        content: encodeBase64Unicode(JSON.stringify(state, null, 2)),
         branch,
         ...(sha ? { sha } : {})
       })
@@ -523,29 +440,28 @@ async function publishDirectlyToGitHub() {
 
     if (!putRes.ok) {
       const errJson = await putRes.json().catch(() => ({}));
-      throw new Error(errJson.message || `GitHub API returned ${putRes.status}`);
+      throw new Error(errJson.message || `Push failed (${putRes.status})`);
     }
 
-    const liveUrl = `https://${owner}.github.io/${repo}/`;
-    statusEl.style.color = '#34D399';
-    statusEl.innerHTML = `✅ Pushed directly to GitHub! Live URL: <a href="${liveUrl}" target="_blank" style="color:#FFE082;text-decoration:underline;">${liveUrl}</a>`;
-    showToast('🚀 Published directly to your GitHub repository!');
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const liveUrl = `https://${owner.toLowerCase()}.github.io/${repo}/`;
+    statusEl.style.color = 'var(--c-green)';
+    statusEl.innerHTML = `✅ Pushed to GitHub! Live in ~1 minute at <a href="${liveUrl}" target="_blank" style="color:var(--c-gold);">${liveUrl}</a>`;
   } catch (err) {
-    statusEl.style.color = '#FCA5A5';
-    statusEl.textContent = `❌ GitHub Sync Error: ${err.message}`;
+    statusEl.style.color = 'var(--c-red)';
+    statusEl.textContent = `❌ ${err.message}`;
   }
 }
 
-/* ============================================================================
-   Initialization & Event Wiring
-   ============================================================================ */
+/* ---------------------------------------------------------------------------
+   Boot
+   --------------------------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', async () => {
   state = await fetchInitialConfig();
-  bindStateToInputs();
 
-  // Admin PIN Gate Logic
   const pinGate = document.getElementById('pin-gate');
   const expectedPin = String(state.meta?.adminPin || '1234');
+
   if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === 'true') {
     pinGate.classList.add('unlocked');
   }
@@ -557,11 +473,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       sessionStorage.setItem(SESSION_UNLOCK_KEY, 'true');
       pinGate.classList.add('unlocked');
     } else {
-      document.getElementById('pin-error').textContent = 'Incorrect PIN. Default PIN is 1234.';
+      document.getElementById('pin-error').textContent = 'Incorrect PIN. Try 1234.';
     }
   });
 
-  // Sidebar Tab Switching
+  bindStateToInputs();
+
+  // Sidebar tabs
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
@@ -571,105 +489,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   });
 
-  // Add Repeater Items
-  document.getElementById('btn-add-gallery').addEventListener('click', () => {
-    state.gallery.items.push({
-      id: `mem-${Date.now()}`,
-      title: 'New Golden Memory',
-      date: 'Special Day',
-      caption: 'A moment worth celebrating forever.',
-      imageUrl: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=80'
-    });
-    renderGalleryRepeater();
+  // Page selector
+  document.getElementById('admin-page-selector').addEventListener('change', (e) => {
+    collectActivePageFromForm();
+    activePageIndex = Number(e.target.value);
+    loadActivePageIntoForm();
   });
 
-  document.getElementById('btn-add-tl').addEventListener('click', () => {
-    const num = String((state.timeline.items.length || 0) + 1).padStart(2, '0');
-    state.timeline.items.push({
-      id: `tl-${Date.now()}`,
-      tag: `${num} • BRILLIANCE`,
-      title: 'Another Reason You Shine',
-      description: 'Write why this person means the world to you.'
-    });
-    renderTimelineRepeater();
+  document.getElementById('btn-add-media').addEventListener('click', () => {
+    const page = state.pages[activePageIndex];
+    page.media = page.media || [];
+    page.media.push({ title: `Aik-Din Media ${page.media.length + 1}`, caption: 'For A---A', url: '' });
+    renderPageMediaList();
+    showToast('Media slot added — paste your link');
   });
 
-  document.getElementById('btn-add-wish').addEventListener('click', () => {
-    state.wishesWall.items.push({
-      id: `w-${Date.now()}`,
-      author: 'New Friend',
-      relation: 'Close Friend',
-      message: 'Wishing you endless joy, love, and golden memories!'
-    });
-    renderWishesRepeater();
-  });
+  document.getElementById('btn-save-local').addEventListener('click', saveToLocal);
+  document.getElementById('btn-reset-local').addEventListener('click', resetLocalDraft);
+  document.getElementById('btn-export-json').addEventListener('click', exportJson);
+  document.getElementById('btn-push-github').addEventListener('click', publishDirectlyToGitHub);
 
-  // Save Changes Locally & Preview
-  document.getElementById('btn-save-preview').addEventListener('click', () => {
-    collectInputsToState();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    showToast('✨ Saved! Opening live website preview...');
+  document.getElementById('import-json-file').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) importJson(file);
   });
-
-  // Generate Instant Shareable Link (?cfg=...)
-  document.getElementById('btn-copy-share-link').addEventListener('click', async () => {
-    collectInputsToState();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    const encoded = encodeBase64Unicode(JSON.stringify(state));
-    const baseUrl = window.location.href.replace(/admin\.html.*$/, 'index.html');
-    const shareUrl = `${baseUrl}?cfg=${encodeURIComponent(encoded)}`;
-    const outInput = document.getElementById('share-url-output');
-    outInput.value = shareUrl;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      showToast('🔗 Shareable Personalized Link copied to clipboard!');
-    } catch {
-      showToast('🔗 Shareable Link generated below!');
-    }
-  });
-
-  // Download config.json for GitHub repo commit
-  document.getElementById('btn-download-json').addEventListener('click', () => {
-    collectInputsToState();
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'config.json';
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('📥 Downloaded config.json! Place it in data/config.json');
-  });
-
-  // Import config.json
-  document.getElementById('import-json-input').addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        state = JSON.parse(reader.result);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        bindStateToInputs();
-        showToast('✅ Imported config.json successfully!');
-      } catch {
-        showToast('❌ Invalid JSON file.');
-      }
-    };
-    reader.readAsText(file);
-  });
-
-  // Reset Local Draft to Repo Default
-  document.getElementById('btn-reset-default').addEventListener('click', async () => {
-    localStorage.removeItem(STORAGE_KEY);
-    const res = await fetch(`data/config.json?t=${Date.now()}`).catch(() => null);
-    if (res && res.ok) {
-      state = await res.json();
-      bindStateToInputs();
-    }
-    showToast('♻️ Reset to repository default config.json');
-  });
-
-  // Direct GitHub Push Button
-  document.getElementById('btn-github-push').addEventListener('click', publishDirectlyToGitHub);
 });

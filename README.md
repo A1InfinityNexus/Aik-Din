@@ -1,48 +1,41 @@
-# ✨ Royal Black & Gold — Animated Birthday Wish Website + Full Admin Studio
+# Aik-Din — 24-Page Interactive Birthday Celebration for A---A
 
-A luxury **Black & Gold** fully animated birthday celebration website with a built-in **Admin Control Studio (`admin.html`)** and **1-Click Direct GitHub Repository Sync**.
+A grand, long-scroll celebration website built exclusively for **A---A**, using **only 5 colors**:
+**Red `#D90429` · Black `#080808` · White `#FFFFFF` · Green `#008751` · Gold `#D4AF37`**.
 
----
+- 🌐 **Live site:** https://a1infinitynexus.github.io/Aik-Din/
+- ⚙️ **Admin Studio:** https://a1infinitynexus.github.io/Aik-Din/admin.html (PIN `1234`)
 
-## 🌟 Key Features
+## What's inside
 
-1. **Royal Golden Wax-Seal Envelope Intro** — Interactive 3D envelope that opens smoothly with sparkle chimes and golden fireworks.
-2. **Animated Champagne Gold Dust & Cursor Trail** — Dual HTML5 Canvas particle layers with floating champagne bubbles, cursor sparkles, and celebration fireworks.
-3. **Built-in "Happy Birthday" Music Box** — Synthesized polyphonic Web Audio music box (zero external MP3 dependencies!).
-4. **Live Countdown Clock & Age Crest** — Real-time countdown to the birthday moment.
-5. **Interactive 3D Birthday Cake & Candle Blow-Out** — Blow out candles by clicking each flame **or blowing into your microphone**!
-6. **Personal Luxury Letter & Cherished Photo Gallery** — Supports custom image URLs or direct photo uploads inside the Admin Studio.
-7. **3D Surprise Gift Box Unwrap** — Animated gift box reveal with custom surprise message & voucher code.
-8. **Wall of Golden Wishes Guestbook** — Preloaded wishes + visitor wish form.
-9. **Full Admin Control Panel (`/admin.html`)** — PIN-protected (`1234` by default) visual CMS to edit **every single text, photo, color, toggle, and wish**, plus:
-   - **🚀 Direct GitHub Sync**: Enter your GitHub Username, Repo Name, and Personal Access Token once to push edits directly to `data/config.json` in your GitHub repo!
-   - **🔗 Instant Shareable Link**: Generate a custom URL (`?cfg=...`) to send on WhatsApp/Instagram immediately.
-   - **📥 Import / Export `config.json`**.
+| Feature | Details |
+| --- | --- |
+| 24 long pages | `#page-1` … `#page-24`, each a full-length chapter with hero, interactive module, story, quote and media gallery |
+| Windows Screensaver balloons | Glossy 3D radial-shaded balloons float, bounce and collide on **all 24 pages** — click one to pop it with sparkles |
+| Games & ceremonies | Balloon Pop Frenzy, Memory Match, Cake & Gift Catcher, 5-Color Spin Wheel, Aik-Din Quiz, Ignite 24 Candles, Word Unscramble, Royal Piano + candle blow-out, Gift Vault, 24 Blessings, Guestbook, Grand Finale |
+| Cakes, photos & videos | Every page carries cake photography and/or video media |
+| Clickable images | Every image opens a full-screen lightbox |
+| Admin Panel placement | **No Admin link in the public header** — it lives only in the bottom footer |
+| Smart media paste | In Admin, paste **any** link (JPG/PNG/WebP, MP4/WebM/MOV, YouTube, Shorts, Vimeo) and the site auto-detects and renders it as an image or a video, with a live badge + preview |
+| GitHub sync | Admin pushes `data/config.json` straight to `A1InfinityNexus/Aik-Din` via the GitHub contents API — no server, no cost |
 
----
+## Structure
 
-## 🚀 Deploy to Your GitHub Pages in 60 Seconds
-
-### Option A: Upload via GitHub Web Interface (No Terminal Needed)
-1. Create a new repository on [github.com/new](https://github.com/new) named `birthday-wish-website` (set to **Public**).
-2. Upload all files from this folder (`index.html`, `admin.html`, `assets/`, `data/`, `.github/`).
-3. Go to **Settings → Pages** → under **Build and deployment**, select **GitHub Actions** (or **Deploy from a branch → `main` / `/ (root)`**).
-4. Your live website will be published at:
-   `https://<your-github-username>.github.io/birthday-wish-website/`
-   And your Admin Studio will be at:
-   `https://<your-github-username>.github.io/birthday-wish-website/admin.html`
-
-### Option B: Push via Git CLI
-```bash
-git remote add origin https://github.com/<your-username>/birthday-wish-website.git
-git branch -M main
-git push -u origin main
+```
+index.html            public 24-page site
+admin.html            Admin Studio (footer-linked only)
+assets/style.css      5-color public stylesheet
+assets/app.js         24-page engine, balloon screensaver, lightbox, games, media auto-detect
+assets/admin.css      5-color admin stylesheet
+assets/admin.js       Admin logic (aik_din_config_v2), auto-detect, GitHub push
+data/config.json      all content for meta + pages[0..23]
 ```
 
----
+## Editing
 
-## 🔐 Connecting Admin Panel to Your GitHub Repo (Edit Anytime Live!)
-1. Open `/admin.html` (Default PIN: `1234` — change this anytime in **Theme & Security**).
-2. Open the **🚀 GitHub Sync & Share** tab.
-3. Enter your **GitHub Username**, **Repository Name**, and a **Fine-Grained Personal Access Token** (with `Contents: Read and write` permission for this repo).
-4. Click **Save & Push Directly to GitHub Repo** — your changes commit straight to `data/config.json` and update your live site automatically!
+1. Open `admin.html`, unlock with PIN `1234`.
+2. Edit any of the 24 pages, paste image/video links, tweak balloons and palette.
+3. **Save Changes** stores locally as a draft (`aik_din_config_v2`) for instant preview.
+4. Add your GitHub PAT in the *GitHub Direct Push* tab and press **Save & Push** to publish to the live site (~1 minute for GitHub Pages to rebuild).
+
+Keys used by both app and admin: `aik_din_config_v2` (config draft), `aik_din_wishes_v2` (guestbook).

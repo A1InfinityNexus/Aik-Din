@@ -3,255 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Golden Celebration — Happy Birthday</title>
-  <meta name="description" content="An interactive luxury animated birthday celebration experience." />
+  <title>Aik-Din — Celebrating A---A</title>
+  <meta name="description" content="Aik-Din: A 24-page interactive birthday celebration for A---A in Red, Black, White, Green & Gold." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
 
-  <!-- Background Champagne Dust & Fireworks Canvas Layers -->
-  <canvas id="ambient-canvas"></canvas>
+  <!-- Windows Screensaver Style 3D Glossy Floating Balloons (Active on ALL 24 Pages!) -->
+  <canvas id="balloons-canvas"></canvas>
+  <!-- 5-Color Celebration Fireworks Canvas -->
   <canvas id="fireworks-canvas"></canvas>
 
-  <!-- Optional Private Review / VIP Access PIN Gate -->
-  <div id="site-private-gate" class="envelope-overlay" style="z-index:130;display:none;">
-    <div style="width:min(410px,92vw);background:rgba(16,15,22,0.96);border:1px solid var(--gold-primary);border-radius:22px;padding:36px 28px;text-align:center;box-shadow:0 25px 75px rgba(0,0,0,0.9);">
-      <div style="font-size:2.3rem;margin-bottom:10px;">👑</div>
-      <h2 class="gold-text" style="font-family:var(--font-serif);font-size:2rem;margin-bottom:8px;">Private VIP Invitation</h2>
-      <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:20px;">Enter the Private Invitation Code to view this celebration.</p>
+  <!-- Optional Private VIP Passcode Gate (Controlled from Admin Panel) -->
+  <div id="site-private-gate" class="lightbox-modal" style="z-index:250;">
+    <div style="width:min(420px,92vw);background:#080808;border:2px solid #D4AF37;border-radius:22px;padding:38px 28px;text-align:center;">
+      <div class="five-color-dots" style="margin-bottom:14px;">
+        <span class="dot-red"></span><span class="dot-black"></span><span class="dot-white"></span><span class="dot-green"></span><span class="dot-gold"></span>
+      </div>
+      <h2 style="font-family:var(--font-serif);font-size:2.2rem;color:#D4AF37;margin-bottom:8px;">Aik-Din Private Access</h2>
+      <p style="color:#FFFFFF;font-size:0.92rem;margin-bottom:20px;">Enter the VIP Passcode to open this celebration for <strong>A---A</strong>.</p>
       <form id="site-gate-form">
-        <input id="site-gate-input" type="password" class="luxury-input" placeholder="Enter VIP Code" style="text-align:center;letter-spacing:0.25em;font-size:1.08rem;margin-bottom:12px;" required />
-        <p id="site-gate-error" style="color:#FCA5A5;font-size:0.82rem;margin-bottom:10px;"></p>
-        <button type="submit" class="btn-royal" style="width:100%;justify-content:center;">Unlock Celebration</button>
+        <input id="site-gate-input" type="password" style="width:100%;background:#080808;border:2px solid #D4AF37;color:#FFFFFF;padding:13px;border-radius:12px;text-align:center;font-size:1.1rem;letter-spacing:0.25em;margin-bottom:12px;" placeholder="Enter VIP Code" required />
+        <p id="site-gate-error" style="color:#D90429;font-weight:700;font-size:0.85rem;margin-bottom:10px;"></p>
+        <button type="submit" class="btn-action" style="width:100%;justify-content:center;">Enter Aik-Din</button>
       </form>
     </div>
   </div>
 
-  <!-- 1. Royal Golden Wax-Seal Envelope Intro -->
-  <div id="envelope-overlay" class="envelope-overlay">
-    <div class="envelope-stage">
-      <div id="luxury-envelope" class="luxury-envelope" role="button" tabindex="0" aria-label="Open Birthday Invitation">
-        <div class="envelope-flap"></div>
-        <div class="envelope-card-preview">
-          <span>Royal Invitation</span>
-          <h3 id="env-preview-name">Happy Birthday!</h3>
+  <!-- Full-Screen Clickable Image Lightbox Viewer -->
+  <div id="image-lightbox" class="lightbox-modal" role="dialog" aria-modal="true">
+    <button id="lightbox-close-btn" type="button" class="lightbox-close" aria-label="Close">✕</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Full view" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <!-- Top Sticky 24-Page Navigator (Zero Admin Links in Public Top View!) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#page-1" id="brand-home-link" class="brand-logo">
+        <div class="brand-crest">AD</div>
+        <div class="brand-titles">
+          <strong id="header-site-name">Aik-Din</strong>
+          <small>For <span id="header-recipient-name">A---A</span></small>
         </div>
-        <div class="envelope-pocket">
-          <span id="env-front-label" class="envelope-front-label">Exclusively For You</span>
-        </div>
-        <div id="env-seal-letter" class="wax-seal">Z</div>
+      </a>
+
+      <div class="page-nav-bar">
+        <button id="btn-prev-page" type="button" class="nav-btn">← Prev</button>
+        <select id="page-jump-select" class="page-select" aria-label="Jump to any of the 24 pages"></select>
+        <button id="btn-next-page" type="button" class="nav-btn">Next →</button>
+        <button id="btn-music-toggle" type="button" class="nav-btn btn-green">🎵 Music</button>
+        <button id="btn-fireworks-burst" type="button" class="nav-btn btn-red">🎆 Salute</button>
       </div>
-      <p id="env-tap-hint" class="envelope-hint">Click the Golden Wax Seal to Open</p>
     </div>
-  </div>
 
-  <!-- Floating Top Controls (Music Box + Fireworks + Admin Studio) -->
-  <nav class="top-controls" aria-label="Quick Actions">
-    <button id="music-toggle-btn" class="glass-pill-btn" type="button">
-      <span class="music-bars">
-        <span></span><span></span><span></span>
-      </span>
-      <span id="music-btn-label">Play Melody</span>
-    </button>
-    <button id="celebrate-now-btn" class="glass-pill-btn" type="button" title="Launch Golden Fireworks">
-      <span>✨ Fireworks</span>
-    </button>
-    <a id="top-admin-link" href="admin.html" class="glass-pill-btn" title="Open Admin Control Panel">
-      <span>⚙️ Admin Panel</span>
-    </a>
-  </nav>
+    <!-- 1 to 24 Quick Page Number Strip -->
+    <div id="page-pills-strip" class="page-pills-strip"></div>
+  </header>
 
-  <!-- Local Admin Draft Indicator -->
-  <div id="local-preview-banner" class="preview-banner">
-    <span>⚡ Viewing your custom Admin edits</span>
-    <a href="admin.html" style="color:#FFE082;font-weight:600;text-decoration:underline;">Edit in Admin</a>
-    <button id="clear-local-preview-btn" type="button" style="background:none;border:none;color:#aaa;cursor:pointer;font-size:0.8rem;">Reset to Repo Default</button>
-  </div>
+  <!-- Dynamic Long Page Container (Renders Current Page 1..24) -->
+  <main id="page-stage"></main>
 
-  <!-- Main Birthday Experience -->
-  <main>
+  <!-- Site Footer (With Discrete Admin Panel Link ONLY Down Here in Footer!) -->
+  <footer class="site-footer">
+    <div class="five-color-dots">
+      <span class="dot-red"></span>
+      <span class="dot-black"></span>
+      <span class="dot-white"></span>
+      <span class="dot-green"></span>
+      <span class="dot-gold"></span>
+    </div>
+    <h3 id="footer-brand-heading" style="font-family:var(--font-serif);font-size:1.9rem;color:#D4AF37;margin-top:8px;">
+      Aik-Din • Celebrating A---A
+    </h3>
+    <p id="footer-copy-text" style="color:#FFFFFF;opacity:0.85;font-size:0.92rem;margin-top:4px;">
+      24 Grand Chapters of Celebration in Red, Black, White, Green & Gold
+    </p>
 
-    <!-- 2. Hero Celebration Section -->
-    <section class="hero-section">
-      <div class="hero-halo"></div>
-
-      <div id="hero-badge" class="hero-badge">✦ A ROYAL CELEBRATION ✦</div>
-      <p id="hero-greeting" class="hero-greeting">Happy Birthday</p>
-
-      <div class="hero-name-wrap">
-        <h1 id="hero-name" class="hero-name gold-text">Zara</h1>
-        <div id="hero-age-crest" class="age-crest">
-          <strong id="hero-age-num">24</strong>
-          <small>Years</small>
-        </div>
-      </div>
-
-      <p id="hero-subtitle" class="hero-subtitle">
-        May your year ahead shimmer with golden moments, boundless joy, and unforgettable elegance.
-      </p>
-
-      <!-- Live Countdown -->
-      <div id="countdown-wrap" class="countdown-wrap">
-        <div class="countdown-box">
-          <span id="cd-days" class="countdown-num">00</span>
-          <span class="countdown-label">Days</span>
-        </div>
-        <div class="countdown-box">
-          <span id="cd-hours" class="countdown-num">00</span>
-          <span class="countdown-label">Hours</span>
-        </div>
-        <div class="countdown-box">
-          <span id="cd-mins" class="countdown-num">00</span>
-          <span class="countdown-label">Minutes</span>
-        </div>
-        <div class="countdown-box">
-          <span id="cd-secs" class="countdown-num">00</span>
-          <span class="countdown-label">Seconds</span>
-        </div>
-      </div>
-      <p id="countdown-status-note" style="color:var(--gold-bright);font-family:var(--font-serif);font-size:1.3rem;margin-bottom:22px;"></p>
-
-      <div class="hero-actions">
-        <a id="hero-cta-btn" href="#section-letter" class="btn-royal">Unwrap Your Surprise</a>
-        <a href="#section-cake" class="btn-outline-gold">🎂 Make a Wish</a>
-      </div>
-    </section>
-
-    <div class="gold-divider"><span>✦</span></div>
-
-    <!-- 3. Personal Luxury Letter -->
-    <section id="section-letter" class="section reveal">
-      <div class="section-header">
-        <span class="section-eyebrow">Heartfelt Tribute</span>
-        <h2 id="letter-heading" class="section-title gold-text">A Personal Note For You</h2>
-      </div>
-
-      <div class="letter-card">
-        <span class="letter-corner tl"></span>
-        <span class="letter-corner tr"></span>
-        <span class="letter-corner bl"></span>
-        <span class="letter-corner br"></span>
-
-        <h3 id="letter-salutation" class="letter-salutation">Dearest Zara,</h3>
-        <div id="letter-paragraphs" class="letter-body"></div>
-
-        <div class="letter-signature">
-          <p id="letter-signoff" class="letter-signoff">With Endless Love & Warmest Wishes,</p>
-          <p id="letter-sender" class="letter-sender">Your Loved Ones</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Interactive Birthday Cake & Candle Blow-Out -->
-    <section id="section-cake" class="section reveal">
-      <div class="section-header">
-        <span class="section-eyebrow">Interactive Ritual</span>
-        <h2 id="cake-heading" class="section-title gold-text">Make a Golden Wish</h2>
-        <p id="cake-instruction" class="section-subtitle">
-          Close your eyes, make a wish, and blow out the candles!
-        </p>
-      </div>
-
-      <div class="cake-stage-card">
-        <div class="cake-illustration">
-          <div id="candles-row" class="candles-row"></div>
-          <div class="cake-tier-top"></div>
-          <div class="cake-tier-bottom"></div>
-          <div class="cake-stand"></div>
-        </div>
-
-        <div class="cake-controls">
-          <button id="btn-blow-all" type="button" class="btn-royal">🌬️ Blow Out Candles</button>
-          <button id="btn-mic-blow" type="button" class="btn-outline-gold">🎙️ Use Microphone to Blow</button>
-          <button id="btn-relight" type="button" class="glass-pill-btn">🔥 Relight</button>
-        </div>
-
-        <div id="wish-revealed-banner" class="wish-revealed-banner">
-          <p id="wish-revealed-msg">✨ May every secret wish of your heart turn into reality this year! ✨</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Cherished Memories Gallery -->
-    <section id="section-gallery" class="section reveal">
-      <div class="section-header">
-        <span class="section-eyebrow">Timeless Snapshots</span>
-        <h2 id="gallery-heading" class="section-title gold-text">Cherished Golden Memories</h2>
-        <p id="gallery-subheading" class="section-subtitle">Moments frozen in time that make life sparkle</p>
-      </div>
-
-      <div id="gallery-grid" class="gallery-grid"></div>
-    </section>
-
-    <!-- 6. Reasons We Celebrate You -->
-    <section id="section-timeline" class="section reveal">
-      <div class="section-header">
-        <span class="section-eyebrow">Pure Gold Qualities</span>
-        <h2 id="timeline-heading" class="section-title gold-text">Reasons We Celebrate You</h2>
-      </div>
-
-      <div id="timeline-grid" class="timeline-grid"></div>
-    </section>
-
-    <!-- 7. Interactive 3D Surprise Gift Box -->
-    <section id="section-gift" class="section reveal">
-      <div class="gift-stage">
-        <span class="section-eyebrow">Special Reveal</span>
-        <h2 id="gift-heading" class="section-title gold-text">Your Royal Gift Awaits</h2>
-        <p id="gift-subtitle" class="section-subtitle">
-          Tap the luxury gift box below to unwrap your birthday surprise
-        </p>
-
-        <div id="gift-box-interactive" class="gift-box-container" role="button" tabindex="0" aria-label="Unwrap Gift Box">
-          <div class="gift-lid"></div>
-          <div class="gift-body"></div>
-        </div>
-
-        <div id="gift-reveal-card" class="gift-reveal-card">
-          <h3 id="gift-surprise-title" class="gold-text" style="font-family:var(--font-serif);font-size:2rem;margin-bottom:8px;">
-            VIP Birthday Experience!
-          </h3>
-          <p id="gift-surprise-msg" style="color:#EAE4D8;font-size:1.05rem;"></p>
-          <div id="gift-coupon-code" class="coupon-pill">ROYAL-BDAY-2026</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Wall of Golden Wishes & Visitor Guestbook -->
-    <section id="section-wishes" class="section reveal">
-      <div class="section-header">
-        <span class="section-eyebrow">Celebration Guestbook</span>
-        <h2 id="wishes-heading" class="section-title gold-text">Wall of Golden Wishes</h2>
-      </div>
-
-      <div id="wishes-grid" class="wishes-grid"></div>
-
-      <div id="visitor-wish-form-card" class="wish-form-card">
-        <h3>Leave a Golden Birthday Wish ✨</h3>
-        <form id="visitor-wish-form">
-          <div class="form-row">
-            <input id="wish-input-name" type="text" class="luxury-input" placeholder="Your Name *" required />
-            <input id="wish-input-relation" type="text" class="luxury-input" placeholder="Relation (e.g. Best Friend)" />
-          </div>
-          <textarea id="wish-input-message" class="luxury-textarea" placeholder="Write your heartfelt birthday message..." required></textarea>
-          <div style="text-align:center;">
-            <button type="submit" class="btn-royal">Post Birthday Wish</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- 9. Luxury Footer -->
-  <footer class="luxury-footer">
-    <div class="gold-divider" style="margin-bottom:20px;"><span>✦</span></div>
-    <p id="footer-text">Crafted with Golden Love & Celebration</p>
+    <!-- Admin Panel Link strictly in the down footer -->
     <div>
-      <a id="footer-admin-link" href="admin.html" class="footer-admin-link">⚙️ Open Admin Control Studio</a>
+      <a href="admin.html" class="footer-admin-link">⚙️ Admin Panel</a>
     </div>
   </footer>
 

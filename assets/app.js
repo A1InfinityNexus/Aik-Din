@@ -1,457 +1,388 @@
 /**
  * ============================================================================
- * Royal Black & Gold Luxury Birthday Website — Core Interactive Engine
- * Supports:
- * 1. Config resolution: Shareable URL (?cfg=...) -> Local Admin Draft -> data/config.json
- * 2. Golden Champagne Dust & Cursor Sparkle Trail Canvas
- * 3. Golden Fireworks & Confetti Cannon Canvas
- * 4. Web Audio Synthesizer ("Happy Birthday" Music Box Chime + Celebration SFX)
- * 5. 3D Wax-Seal Envelope Intro, Cake Candle Blow-Out (Click + Mic), 3D Gift Box
+ * Aik-Din — 24-Page Long-Scroll Animated Celebration Engine for A---A
+ * STRICT 5-COLOR PALETTE: Red, Black, White, Green, Gold
+ * Features:
+ * 1. Windows Vista/7 Screensaver-Style 3D Glossy Floating & Bouncing Balloons
+ *    active on ALL 24 pages (plus pop-on-click!)
+ * 2. 24 Full-Length Pages with Hash Routing (#page-1 .. #page-24)
+ * 3. Smart Auto-Media Detector: Paste ANY link (YouTube, Shorts, Vimeo, MP4,
+ *    WebM, or Image URL/DataURI) in Admin and Aik-Din renders video or photo!
+ * 4. Every Single Image is Clickable -> Opens Full-Screen Lightbox
+ * 5. 8 Interactive Mini-Games & Widgets across the 24 Pages
  * ============================================================================
  */
 
-const STORAGE_KEY = 'royal_bday_custom_config_v1';
-const LOCAL_WISHES_KEY = 'royal_bday_visitor_wishes_v1';
+const STORAGE_KEY = 'aik_din_config_v2';
+const GUESTBOOK_KEY = 'aik_din_wishes_v2';
 
-// Built-in fallback config so the HTML also works standalone offline
-const FALLBACK_CONFIG = {
-  meta: {
-    siteTitle: "A Golden Celebration — Happy Birthday",
-    adminPin: "1234",
-    theme: {
-      primaryGold: "#D4AF37",
-      lightGold: "#F7E7CE",
-      darkBg: "#060608",
-      enableParticles: true,
-      enableCursorTrail: true,
-      enableMusic: true
-    }
-  },
-  hero: {
-    badge: "A ROYAL CELEBRATION",
-    greeting: "Happy Birthday",
-    recipientName: "Zara",
-    age: "24",
-    showAgeBadge: true,
-    subtitle: "May your year ahead shimmer with golden moments, boundless joy, and unforgettable elegance.",
-    birthdayDate: "2026-12-25T00:00:00",
-    showCountdown: true,
-    ctaText: "Explore Your Surprise"
-  },
-  envelope: {
-    enabled: true,
-    sealText: "Z",
-    frontLabel: "Exclusively For You",
-    tapHint: "Click the Golden Wax Seal to Unveil"
-  },
-  letter: {
-    enabled: true,
-    heading: "A Personal Note For You",
-    salutation: "Dearest Zara,",
-    paragraphs: [
-      "On this extraordinary day, the world celebrates the brilliance, warmth, and grace you bring into every room you enter.",
-      "Every laugh shared, every milestone conquered, and every quiet moment of kindness makes your story truly one of a kind. May this chapter bring bold dreams to life and surround you with endless love.",
-      "Here is to radiant health, timeless memories, and a celebration worthy of royalty."
-    ],
-    signOff: "With Endless Love & Warmest Wishes,",
-    senderName: "Your Loved Ones"
-  },
-  cake: {
-    enabled: true,
-    heading: "Make a Golden Wish",
-    instruction: "Close your eyes, make a wish, and blow out the candles (click each flame or use your microphone!)",
-    wishRevealedMessage: "✨ May every secret wish of your heart turn into reality this year! ✨",
-    candleCount: 5
-  },
-  gallery: {
-    enabled: true,
-    heading: "Cherished Golden Memories",
-    subheading: "Moments frozen in time that make life sparkle",
-    items: [
-      {
-        id: "mem-1",
-        title: "Golden Hour Glow",
-        date: "Summer Memories",
-        caption: "Laughter that lights up even the quietest evenings.",
-        imageUrl: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: "mem-2",
-        title: "Midnight Toast",
-        date: "Unforgettable Night",
-        caption: "Celebrating milestones under a canopy of city lights.",
-        imageUrl: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: "mem-3",
-        title: "Sweetest Celebrations",
-        date: "Pure Joy",
-        caption: "Every year gets brighter, bolder, and sweeter.",
-        imageUrl: "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: "mem-4",
-        title: "Sparkling Horizons",
-        date: "New Adventures",
-        caption: "Here is to all the places you have yet to conquer.",
-        imageUrl: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=900&q=80"
-      }
-    ]
-  },
-  timeline: {
-    enabled: true,
-    heading: "Reasons We Celebrate You",
-    items: [
-      {
-        id: "tl-1",
-        tag: "01 • RADIANCE",
-        title: "Unmatched Warmth & Grace",
-        description: "You have a rare gift of making everyone around you feel valued, heard, and inspired."
-      },
-      {
-        id: "tl-2",
-        tag: "02 • AMBITION",
-        title: "Fearless Pursuit of Dreams",
-        description: "Watching your dedication turn visions into reality inspires everyone lucky enough to know you."
-      },
-      {
-        id: "tl-3",
-        tag: "03 • LOYALTY",
-        title: "A Heart of Pure Gold",
-        description: "Through every season of life, your kindness and genuine spirit remain timeless."
-      }
-    ]
-  },
-  giftBox: {
-    enabled: true,
-    heading: "Your Royal Gift Awaits",
-    subtitle: "Tap the luxury gift box to reveal your special birthday surprise",
-    surpriseTitle: "VIP Birthday Experience!",
-    surpriseMessage: "Get ready for an unforgettable celebratory dinner & surprise treat curated exclusively for you!",
-    couponCode: "ROYAL-BDAY-2026"
-  },
-  wishesWall: {
-    enabled: true,
-    heading: "Wall of Golden Wishes",
-    allowVisitorPost: true,
-    items: [
-      {
-        id: "w-1",
-        author: "Ahsan",
-        relation: "Best Friend",
-        message: "Wishing you the happiest of birthdays! May this year bring nonstop success and happiness."
-      },
-      {
-        id: "w-2",
-        author: "Sara",
-        relation: "Sister",
-        message: "Happy Birthday to the brightest star in our family! Keep shining effortlessly."
-      },
-      {
-        id: "w-3",
-        author: "Bilal",
-        relation: "Colleague",
-        message: "Cheers to another year of greatness, laughter, and big wins!"
-      }
-    ]
-  },
-  footer: {
-    text: "Crafted with Golden Love & Celebration",
-    showAdminLink: true
-  }
-};
-
-let APP_CONFIG = null;
-let countdownTimer = null;
+let CONFIG = null;
+let currentPageNum = 1;
+let activeGameInterval = null;
+let activeCountdownInterval = null;
 
 /* ============================================================================
-   1. Configuration Loader (URL ?cfg -> LocalStorage Draft -> data/config.json)
+   1. Smart Auto-Media Link Detector (Image vs YouTube vs Vimeo vs Direct Video)
    ============================================================================ */
-function decodeBase64Unicode(str) {
-  try {
-    return decodeURIComponent(
-      Array.prototype.map
-        .call(atob(str), (c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-        .join('')
-    );
-  } catch (e) {
-    return null;
+function detectMediaType(rawUrl) {
+  const url = String(rawUrl || '').trim();
+  if (!url) return { kind: 'image', src: '' };
+
+  // YouTube standard, youtu.be, Shorts, Embed
+  const ytMatch = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i
+  );
+  if (ytMatch) {
+    return {
+      kind: 'iframe',
+      src: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`
+    };
   }
+
+  // Vimeo
+  const vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+  if (vimeoMatch) {
+    return {
+      kind: 'iframe',
+      src: `https://player.vimeo.com/video/${vimeoMatch[1]}`
+    };
+  }
+
+  // Direct HTML5 Video (.mp4, .webm, .ogg, .mov or data:video)
+  if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) || /^data:video\//i.test(url)) {
+    return { kind: 'video', src: url };
+  }
+
+  // Otherwise treat as Image (Unsplash, .jpg, .png, .webp, .gif, data:image, etc.)
+  return { kind: 'image', src: url };
 }
 
-async function loadSiteConfig() {
-  const params = new URLSearchParams(window.location.search);
-
-  // 1. Check URL ?cfg= encoded shareable config
-  if (params.has('cfg')) {
-    const raw = decodeBase64Unicode(params.get('cfg'));
-    if (raw) {
-      try {
-        return { config: JSON.parse(raw), source: 'url' };
-      } catch (e) {
-        console.warn('Invalid URL cfg parameter, falling back.');
-      }
-    }
-  }
-
-  // 2. Check LocalStorage preview/override (unless ?source=repo is set)
-  if (params.get('source') !== 'repo') {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      try {
-        return { config: JSON.parse(saved), source: 'local' };
-      } catch (e) {
-        console.warn('Corrupt local config, falling back to repo config.json');
-      }
-    }
-  }
-
-  // 3. Fetch data/config.json from repository
-  try {
-    const res = await fetch(`data/config.json?t=${Date.now()}`);
-    if (res.ok) {
-      const json = await res.json();
-      return { config: json, source: 'repo' };
-    }
-  } catch (e) {
-    // Offline file:// fallback
-  }
-
-  return { config: FALLBACK_CONFIG, source: 'fallback' };
+function escapeHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 /* ============================================================================
-   2. Web Audio Music Box Synthesizer ("Happy Birthday" + Sparkle Chimes)
+   2. Web Audio Synthesizer ("Happy Birthday" + Balloon Pop + Arcade SFX)
    ============================================================================ */
-class RoyalMusicBox {
+class AikDinSoundEngine {
   constructor() {
     this.ctx = null;
-    this.isPlaying = false;
-    this.loopTimeout = null;
-    this.noteIndex = 0;
-
-    // Classic "Happy Birthday" melody in F Major (luxury music-box register)
+    this.playing = false;
+    this.timer = null;
+    this.idx = 0;
     this.melody = [
-      { f: 523.25, d: 0.35 }, // C5
-      { f: 523.25, d: 0.20 }, // C5
-      { f: 587.33, d: 0.55 }, // D5
-      { f: 523.25, d: 0.55 }, // C5
-      { f: 698.46, d: 0.55 }, // F5
-      { f: 659.25, d: 1.05 }, // E5
-
-      { f: 523.25, d: 0.35 }, // C5
-      { f: 523.25, d: 0.20 }, // C5
-      { f: 587.33, d: 0.55 }, // D5
-      { f: 523.25, d: 0.55 }, // C5
-      { f: 783.99, d: 0.55 }, // G5
-      { f: 698.46, d: 1.05 }, // F5
-
-      { f: 523.25, d: 0.35 }, // C5
-      { f: 523.25, d: 0.20 }, // C5
-      { f: 1046.5, d: 0.55 }, // C6
-      { f: 880.00, d: 0.55 }, // A5
-      { f: 698.46, d: 0.55 }, // F5
-      { f: 659.25, d: 0.55 }, // E5
-      { f: 587.33, d: 0.95 }, // D5
-
-      { f: 932.33, d: 0.35 }, // Bb5
-      { f: 932.33, d: 0.20 }, // Bb5
-      { f: 880.00, d: 0.55 }, // A5
-      { f: 698.46, d: 0.55 }, // F5
-      { f: 783.99, d: 0.55 }, // G5
-      { f: 698.46, d: 1.25 }  // F5
+      [523.25, 0.32], [523.25, 0.2], [587.33, 0.5], [523.25, 0.5], [698.46, 0.5], [659.25, 0.95],
+      [523.25, 0.32], [523.25, 0.2], [587.33, 0.5], [523.25, 0.5], [783.99, 0.5], [698.46, 0.95],
+      [523.25, 0.32], [523.25, 0.2], [1046.5, 0.5], [880.0, 0.5], [698.46, 0.5], [659.25, 0.5], [587.33, 0.9],
+      [932.33, 0.32], [932.33, 0.2], [880.0, 0.5], [698.46, 0.5], [783.99, 0.5], [698.46, 1.15]
     ];
   }
 
-  ensureContext() {
+  init() {
     if (!this.ctx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtx) this.ctx = new AudioCtx();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
     }
-    if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume();
-    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
   }
 
-  playBellNote(freq, duration = 0.6, volume = 0.1) {
-    this.ensureContext();
+  note(freq, dur = 0.45, vol = 0.09) {
+    this.init();
     if (!this.ctx) return;
-
     const now = this.ctx.currentTime;
     const osc = this.ctx.createOscillator();
-    const harmonic = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
-
-    osc.type = 'sine';
+    osc.type = 'triangle';
     osc.frequency.setValueAtTime(freq, now);
-
-    harmonic.type = 'triangle';
-    harmonic.frequency.setValueAtTime(freq * 2, now);
-
-    const harmGain = this.ctx.createGain();
-    harmGain.gain.setValueAtTime(volume * 0.22, now);
-    harmGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.8);
-
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(volume, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration * 1.45);
-
+    gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
     osc.connect(gain);
-    harmonic.connect(harmGain);
-    harmGain.connect(gain);
     gain.connect(this.ctx.destination);
-
     osc.start(now);
-    harmonic.start(now);
-    osc.stop(now + duration * 1.5);
-    harmonic.stop(now + duration * 1.5);
+    osc.stop(now + dur + 0.05);
   }
 
-  playSparkleChord() {
-    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-    notes.forEach((n, idx) => {
-      setTimeout(() => this.playBellNote(n, 0.85, 0.08), idx * 75);
+  popSound() {
+    this.init();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(360, now);
+    osc.frequency.exponentialRampToValueAtTime(80, now + 0.11);
+    gain.gain.setValueAtTime(0.16, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.13);
+  }
+
+  fanfare() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      setTimeout(() => this.note(f, 0.6, 0.09), i * 80);
     });
   }
 
-  startMelody() {
-    if (this.isPlaying) return;
-    this.ensureContext();
-    this.isPlaying = true;
-    this.stepMelody();
-  }
-
-  stepMelody() {
-    if (!this.isPlaying) return;
-    const note = this.melody[this.noteIndex];
-    this.playBellNote(note.f, note.d, 0.085);
-
-    this.noteIndex = (this.noteIndex + 1) % this.melody.length;
-    const pause = this.noteIndex === 0 ? 1400 : note.d * 1000;
-    this.loopTimeout = setTimeout(() => this.stepMelody(), pause);
-  }
-
-  stopMelody() {
-    this.isPlaying = false;
-    if (this.loopTimeout) clearTimeout(this.loopTimeout);
-  }
-
-  toggle() {
-    if (this.isPlaying) {
-      this.stopMelody();
+  toggleMusic() {
+    if (this.playing) {
+      this.playing = false;
+      if (this.timer) clearTimeout(this.timer);
       return false;
-    } else {
-      this.startMelody();
-      return true;
     }
+    this.playing = true;
+    this.loop();
+    return true;
+  }
+
+  loop() {
+    if (!this.playing) return;
+    const [f, d] = this.melody[this.idx];
+    this.note(f, d * 1.2, 0.08);
+    this.idx = (this.idx + 1) % this.melody.length;
+    this.timer = setTimeout(() => this.loop(), this.idx === 0 ? 1300 : d * 1000);
   }
 }
 
-const musicBox = new RoyalMusicBox();
+const sfx = new AikDinSoundEngine();
 
 /* ============================================================================
-   3. Ambient Golden Champagne Dust & Cursor Trail Canvas
+   3. Windows Screensaver Style 3D Glossy Balloons Engine (All 24 Pages!)
+   Strictly in the 5 Colors: Red, Black, White, Green, Gold
    ============================================================================ */
-function initAmbientCanvas(themeConfig = {}) {
-  const canvas = document.getElementById('ambient-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+class WindowsScreensaverBalloons {
+  constructor() {
+    this.canvas = document.getElementById('balloons-canvas');
+    this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
+    this.balloons = [];
+    this.enabled = true;
+    this.poppable = true;
+    this.speedMult = 1.0;
 
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
+    // 5-Color Glossy 3D Shading Definitions
+    this.styles = [
+      { name: 'red', highlight: '#FFFFFF', mid: '#D90429', dark: '#59000E', rim: '#D4AF37' },
+      { name: 'gold', highlight: '#FFF6D0', mid: '#E8C34A', dark: '#8A6A12', rim: '#FFFFFF' },
+      { name: 'green', highlight: '#FFFFFF', mid: '#008751', dark: '#003820', rim: '#D4AF37' },
+      { name: 'white', highlight: '#FFFFFF', mid: '#F2F2F2', dark: '#999999', rim: '#D4AF37' },
+      { name: 'black', highlight: '#FFFFFF', mid: '#2C2C2C', dark: '#080808', rim: '#D4AF37' }
+    ];
 
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
+    if (this.canvas) {
+      this.resize();
+      window.addEventListener('resize', () => this.resize());
+      this.bindPopClick();
+    }
+  }
 
-  const enableParticles = themeConfig.enableParticles !== false;
-  const enableCursor = themeConfig.enableCursorTrail !== false;
+  resize() {
+    if (!this.canvas) return;
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+  }
 
-  const dust = [];
-  const count = enableParticles ? Math.min(75, Math.floor(width / 18)) : 0;
+  configure(balloonCfg = {}) {
+    this.enabled = balloonCfg.enabled !== false;
+    this.poppable = balloonCfg.poppable !== false;
+    this.speedMult = Number(balloonCfg.speed) || 1.0;
+    const count = Math.min(28, Math.max(5, Number(balloonCfg.count) || 14));
 
-  for (let i = 0; i < count; i++) {
-    dust.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 2.2 + 0.5,
-      vy: -(Math.random() * 0.45 + 0.12),
-      vx: (Math.random() - 0.5) * 0.3,
-      alpha: Math.random() * 0.65 + 0.15,
-      pulse: Math.random() * Math.PI * 2
+    this.balloons = [];
+    for (let i = 0; i < count; i++) {
+      this.balloons.push(this.createBalloon(true));
+    }
+    if (!this._animating) {
+      this._animating = true;
+      this.animate();
+    }
+  }
+
+  createBalloon(randomY = false) {
+    const w = window.innerWidth || 1200;
+    const h = window.innerHeight || 800;
+    const r = Math.random() * 18 + 30; // 30px - 48px plump 3D sphere/oval
+    const style = this.styles[Math.floor(Math.random() * this.styles.length)];
+    return {
+      x: Math.random() * (w - r * 2) + r,
+      y: randomY ? Math.random() * h : h + r * 2,
+      vx: ((Math.random() - 0.5) * 1.7 || 0.7) * this.speedMult,
+      vy: -(Math.random() * 1.15 + 0.65) * this.speedMult,
+      r,
+      style,
+      wobble: Math.random() * Math.PI * 2,
+      wobbleSpeed: Math.random() * 0.03 + 0.015
+    };
+  }
+
+  bindPopClick() {
+    window.addEventListener('click', (e) => {
+      if (!this.enabled || !this.poppable) return;
+      // Do not intercept clicks on interactive UI elements
+      if (e.target.closest('button, a, input, select, textarea, video, iframe, .clickable-photo, .mem-tile, .piano-key')) {
+        return;
+      }
+      const mx = e.clientX;
+      const my = e.clientY;
+      for (let i = this.balloons.length - 1; i >= 0; i--) {
+        const b = this.balloons[i];
+        const dx = mx - b.x;
+        const dy = my - b.y;
+        if (dx * dx + dy * dy <= b.r * b.r * 1.2) {
+          sfx.popSound();
+          fireworks.burst(b.x, b.y, 26);
+          this.balloons[i] = this.createBalloon(false);
+          break;
+        }
+      }
     });
   }
 
-  const cursorSparkles = [];
-  if (enableCursor) {
-    window.addEventListener('mousemove', (e) => {
-      if (Math.random() > 0.45) return;
-      cursorSparkles.push({
-        x: e.clientX,
-        y: e.clientY,
-        vx: (Math.random() - 0.5) * 1.4,
-        vy: (Math.random() - 0.5) * 1.4 + 0.4,
-        r: Math.random() * 2.4 + 1,
-        life: 1
-      });
-    });
+  drawGlossyBalloon(ctx, b) {
+    const { x, y, r, style, wobble } = b;
+    const rx = r * 0.92;
+    const ry = r * 1.1;
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.sin(wobble) * 0.08);
+
+    // 1. Wavy Ribbon String below balloon
+    ctx.beginPath();
+    ctx.moveTo(0, ry + 5);
+    ctx.bezierCurveTo(
+      Math.sin(wobble) * 12, ry + 26,
+      -Math.sin(wobble) * 12, ry + 48,
+      Math.sin(wobble) * 6, ry + 68
+    );
+    ctx.strokeStyle = style.rim;
+    ctx.lineWidth = 1.5;
+    ctx.globalAlpha = 0.75;
+    ctx.stroke();
+
+    // 2. Main 3D Windows-Screensaver Radial Sphere Shading
+    ctx.globalAlpha = 0.88;
+    const grad = ctx.createRadialGradient(-rx * 0.34, -ry * 0.36, r * 0.06, 0, 0, ry * 1.15);
+    grad.addColorStop(0, style.highlight);
+    grad.addColorStop(0.22, style.mid);
+    grad.addColorStop(0.82, style.dark);
+    grad.addColorStop(1, style.rim);
+
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Subtle Rim Outline
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+    ctx.stroke();
+
+    // 3. Crisp Windows Screensaver Glass Specular Highlight Window
+    ctx.beginPath();
+    ctx.ellipse(-rx * 0.35, -ry * 0.38, rx * 0.22, ry * 0.13, -0.55, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+    ctx.fill();
+
+    // Secondary tiny sparkle dot
+    ctx.beginPath();
+    ctx.arc(-rx * 0.16, -ry * 0.56, r * 0.06, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.fill();
+
+    // 4. Balloon Tie Knot
+    ctx.beginPath();
+    ctx.moveTo(-5, ry - 1);
+    ctx.lineTo(5, ry - 1);
+    ctx.lineTo(0, ry + 7);
+    ctx.closePath();
+    ctx.fillStyle = style.mid;
+    ctx.fill();
+
+    ctx.restore();
   }
 
-  function animate() {
-    ctx.clearRect(0, 0, width, height);
+  animate() {
+    if (!this.ctx) return;
+    const w = this.canvas.width;
+    const h = this.canvas.height;
+    this.ctx.clearRect(0, 0, w, h);
 
-    // Floating Champagne Bubbles / Gold Dust
-    for (const p of dust) {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.pulse += 0.03;
+    if (this.enabled) {
+      // Soft balloon-to-balloon elastic bounce (just like Windows 3D Balloons screensaver!)
+      for (let i = 0; i < this.balloons.length; i++) {
+        const a = this.balloons[i];
+        a.wobble += a.wobbleSpeed;
+        a.x += a.vx + Math.sin(a.wobble) * 0.35;
+        a.y += a.vy;
 
-      if (p.y < -10) {
-        p.y = height + 10;
-        p.x = Math.random() * width;
+        // Bounce off left/right screen edges
+        if (a.x - a.r < 0) {
+          a.x = a.r;
+          a.vx = Math.abs(a.vx);
+        } else if (a.x + a.r > w) {
+          a.x = w - a.r;
+          a.vx = -Math.abs(a.vx);
+        }
+
+        // Elastic bounce off the top edge (true Windows Screensaver behaviour)
+        if (a.y - a.r * 1.1 < 0) {
+          a.y = a.r * 1.1;
+          a.vy = Math.abs(a.vy) * 0.92;
+        }
+
+        // Elastic bounce off the bottom edge so balloons stay in view forever
+        if (a.y + a.r * 1.1 > h) {
+          a.y = h - a.r * 1.1;
+          a.vy = -Math.abs(a.vy) * 0.92;
+        }
+
+        for (let j = i + 1; j < this.balloons.length; j++) {
+          const b = this.balloons[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const minDist = a.r + b.r;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > 0 && distSq < minDist * minDist) {
+            const dist = Math.sqrt(distSq);
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const overlap = (minDist - dist) * 0.5;
+            a.x -= nx * overlap;
+            a.y -= ny * overlap;
+            b.x += nx * overlap;
+            b.y += ny * overlap;
+            const swapVx = a.vx;
+            a.vx = b.vx;
+            b.vx = swapVx;
+          }
+        }
+
+        this.drawGlossyBalloon(this.ctx, a);
       }
-      if (p.x < -10) p.x = width + 10;
-      if (p.x > width + 10) p.x = -10;
-
-      const glowAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.pulse));
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(245, 222, 147, ${glowAlpha})`;
-      ctx.fill();
     }
 
-    // Cursor Sparkle Trail
-    for (let i = cursorSparkles.length - 1; i >= 0; i--) {
-      const s = cursorSparkles[i];
-      s.x += s.vx;
-      s.y += s.vy;
-      s.life -= 0.028;
-      if (s.life <= 0) {
-        cursorSparkles.splice(i, 1);
-        continue;
-      }
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 228, 132, ${s.life})`;
-      ctx.fill();
-    }
-
-    requestAnimationFrame(animate);
+    requestAnimationFrame(() => this.animate());
   }
-
-  animate();
 }
 
+const balloonsEngine = new WindowsScreensaverBalloons();
+
 /* ============================================================================
-   4. Golden Fireworks & Confetti Celebration Engine
+   4. Strictly 5-Color Celebration Fireworks Engine
    ============================================================================ */
-class CelebrationEngine {
+class FiveColorFireworks {
   constructor() {
     this.canvas = document.getElementById('fireworks-canvas');
     this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
     this.particles = [];
     this.running = false;
+    this.colors = ['#D90429', '#FFFFFF', '#008751', '#D4AF37'];
 
     if (this.canvas) {
       this.resize();
@@ -465,558 +396,1163 @@ class CelebrationEngine {
     this.canvas.height = window.innerHeight;
   }
 
-  burst(x, y, count = 75) {
+  burst(x, y, count = 65) {
     if (!this.ctx) return;
-    const palette = ['#D4AF37', '#FCF6BA', '#FFE082', '#F59E0B', '#FFFFFF', '#E6C27A'];
-
     for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-      const speed = Math.random() * 6.5 + 2.2;
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+      const spd = Math.random() * 6 + 2;
       this.particles.push({
         x,
         y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 1.2,
-        gravity: 0.09,
-        drag: 0.985,
-        size: Math.random() * 4 + 2,
-        color: palette[Math.floor(Math.random() * palette.length)],
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1,
+        size: Math.random() * 4.5 + 2.5,
+        color: this.colors[Math.floor(Math.random() * this.colors.length)],
         alpha: 1,
-        decay: Math.random() * 0.014 + 0.01,
-        tilt: Math.random() * Math.PI
+        decay: Math.random() * 0.015 + 0.012
       });
     }
-
     if (!this.running) {
       this.running = true;
       this.loop();
     }
   }
 
-  grandSalute() {
+  salute() {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    this.burst(w * 0.5, h * 0.35, 95);
-    setTimeout(() => this.burst(w * 0.25, h * 0.42, 70), 260);
-    setTimeout(() => this.burst(w * 0.75, h * 0.40, 70), 520);
-    setTimeout(() => this.burst(w * 0.5, h * 0.28, 110), 820);
+    this.burst(w * 0.5, h * 0.32, 85);
+    setTimeout(() => this.burst(w * 0.25, h * 0.4, 65), 250);
+    setTimeout(() => this.burst(w * 0.75, h * 0.38, 65), 500);
   }
 
   loop() {
     if (!this.ctx) return;
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-
     for (let i = this.particles.length - 1; i >= 0; i--) {
       const p = this.particles[i];
-      p.vx *= p.drag;
-      p.vy *= p.drag;
-      p.vy += p.gravity;
       p.x += p.vx;
       p.y += p.vy;
-      p.tilt += 0.1;
+      p.vy += 0.09;
       p.alpha -= p.decay;
-
       if (p.alpha <= 0) {
         this.particles.splice(i, 1);
         continue;
       }
-
-      this.ctx.save();
       this.ctx.globalAlpha = p.alpha;
-      this.ctx.translate(p.x, p.y);
-      this.ctx.rotate(p.tilt);
       this.ctx.fillStyle = p.color;
-      this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-      this.ctx.restore();
+      this.ctx.fillRect(p.x, p.y, p.size, p.size);
     }
-
-    if (this.particles.length > 0) {
-      requestAnimationFrame(() => this.loop());
-    } else {
-      this.running = false;
-    }
+    this.ctx.globalAlpha = 1;
+    if (this.particles.length > 0) requestAnimationFrame(() => this.loop());
+    else this.running = false;
   }
 }
 
-const fireworks = new CelebrationEngine();
+const fireworks = new FiveColorFireworks();
 
 /* ============================================================================
-   5. Render Website Sections Dynamically from Config
+   5. Lightbox Image Viewer (Every Single Image on All 24 Pages is Clickable!)
    ============================================================================ */
-function applyThemeColors(theme = {}) {
-  const root = document.documentElement;
-  if (theme.primaryGold) root.style.setProperty('--gold-primary', theme.primaryGold);
-  if (theme.lightGold) root.style.setProperty('--gold-light', theme.lightGold);
-  if (theme.darkBg) root.style.setProperty('--bg-deep', theme.darkBg);
+function openLightbox(src, title) {
+  const modal = document.getElementById('image-lightbox');
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-caption').textContent = title || 'Aik-Din • A---A';
+  modal.classList.add('open');
 }
 
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+function initLightbox() {
+  const modal = document.getElementById('image-lightbox');
+  document.getElementById('lightbox-close-btn').addEventListener('click', () => {
+    modal.classList.remove('open');
+  });
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest('.clickable-photo');
+    if (img) {
+      openLightbox(img.src, img.dataset.caption || img.alt);
+    }
+  });
 }
 
-function renderSite(cfg, source) {
-  APP_CONFIG = cfg;
-  document.title = cfg.meta?.siteTitle || 'Happy Birthday';
-  applyThemeColors(cfg.meta?.theme);
+/* ============================================================================
+   6. Render Media Cards (Auto-Picks Image vs Video vs YouTube/Vimeo!)
+   ============================================================================ */
+function renderMediaGridHTML(mediaItems = []) {
+  if (!mediaItems.length) return '';
+  const cards = mediaItems
+    .map((m) => {
+      const detected = detectMediaType(m.url);
+      let thumbHtml = '';
+      if (detected.kind === 'iframe') {
+        thumbHtml = `<iframe class="media-iframe" src="${escapeHtml(detected.src)}" allowfullscreen loading="lazy"></iframe>`;
+      } else if (detected.kind === 'video') {
+        thumbHtml = `<video class="media-video-player" src="${escapeHtml(detected.src)}" controls playsinline preload="metadata"></video>`;
+      } else {
+        thumbHtml = `
+          <img class="clickable-photo" src="${escapeHtml(detected.src)}"
+               alt="${escapeHtml(m.title)}"
+               data-caption="${escapeHtml(m.title)} — ${escapeHtml(m.caption || '')}"
+               loading="lazy"
+               onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22550%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23080808%22 stroke=%22%23D4AF37%22 stroke-width=%228%22/><text x=%2250%25%22 y=%2246%25%22 fill=%22%23D4AF37%22 font-family=%22Georgia%22 font-size=%2236%22 text-anchor=%22middle%22>🎂 Aik-Din Cake &amp; Media</text><text x=%2250%25%22 y=%2258%25%22 fill=%22%23FFFFFF%22 font-family=%22sans-serif%22 font-size=%2220%22 text-anchor=%22middle%22>For A---A (Click to View)</text></svg>'" />
+          <span class="zoom-badge">🔍 Click to Enlarge</span>`;
+      }
 
-  // Show local preview indicator if user saved local changes not yet pushed to GitHub
-  const previewBanner = document.getElementById('local-preview-banner');
-  if (previewBanner && source === 'local') {
-    previewBanner.style.display = 'inline-flex';
+      return `
+      <article class="media-card">
+        <div class="media-thumb-wrap">${thumbHtml}</div>
+        <div class="media-info">
+          <h4>${escapeHtml(m.title || 'Aik-Din Celebration')}</h4>
+          <p>${escapeHtml(m.caption || 'Exclusively for A---A')}</p>
+        </div>
+      </article>`;
+    })
+    .join('');
+
+  return `<div class="media-grid">${cards}</div>`;
+}
+
+/* ============================================================================
+   7. Render Interactive Feature / Game Modules Per Page Type
+   ============================================================================ */
+function renderInteractiveFeatureHTML(page) {
+  const recipient = escapeHtml(CONFIG.meta?.recipientName || 'A---A');
+
+  switch (page.type) {
+    case 'hero':
+    case 'countdown-page':
+      return `
+        <div class="long-section-block border-green" style="text-align:center;">
+          <h2 class="block-heading">⏳ Live Aik-Din Celebration Chronometer For ${recipient}</h2>
+          <p style="margin-bottom:14px;">Counting every golden moment leading to ${recipient}'s celebration:</p>
+          <div class="countdown-row">
+            <div class="cd-card"><strong id="cd-d">00</strong><span>Days</span></div>
+            <div class="cd-card"><strong id="cd-h">00</strong><span>Hours</span></div>
+            <div class="cd-card"><strong id="cd-m">00</strong><span>Minutes</span></div>
+            <div class="cd-card"><strong id="cd-s">00</strong><span>Seconds</span></div>
+          </div>
+          <p id="cd-note" style="color:var(--c-gold);font-weight:700;margin-top:10px;"></p>
+        </div>`;
+
+    case 'envelope':
+      return `
+        <div class="long-section-block border-red" style="text-align:center;">
+          <h2 class="block-heading">✉️ Tap To Break The Golden Seal For ${recipient}</h2>
+          <div id="interactive-scroll-box" style="max-width:520px;margin:24px auto;padding:38px 26px;border:3px solid var(--c-gold);border-radius:22px;background:var(--c-red);cursor:pointer;transition:transform 0.3s ease;">
+            <div style="width:74px;height:74px;border-radius:50%;background:var(--c-gold);color:var(--c-black);font-family:var(--font-serif);font-size:1.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;border:3px solid var(--c-white);">AD</div>
+            <h3 style="font-family:var(--font-serif);font-size:2rem;color:var(--c-white);">Official Aik-Din Royal Scroll</h3>
+            <p id="scroll-reveal-text" style="margin-top:10px;color:var(--c-white);font-weight:600;">Click here to break the seal & unveil ${recipient}'s royal proclamation!</p>
+          </div>
+        </div>`;
+
+    case 'cake-ceremony':
+      return `
+        <div class="long-section-block">
+          <h2 class="block-heading" style="text-align:center;">🎂 Ceremonial 5-Color Cake For ${recipient}</h2>
+          <p style="text-align:center;margin-bottom:10px;">Click each candle flame — or use your microphone — to blow out the candles!</p>
+          <div class="royal-cake-box">
+            <div id="ceremony-candles" class="cake-candles-wrap">
+              ${[1, 2, 3, 4, 5].map(() => `<div class="cake-candle"><div class="cake-flame"></div></div>`).join('')}
+            </div>
+            <div class="tier-1"></div>
+            <div class="tier-2">AIK-DIN ROYAL CAKE</div>
+            <div class="tier-3">${recipient}</div>
+            <div class="cake-platter"></div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <button id="btn-blow-cake" type="button" class="btn-action red">🌬️ Blow All Candles</button>
+            <button id="btn-mic-cake" type="button" class="btn-action green">🎙️ Blow With Mic</button>
+            <button id="btn-relight-cake" type="button" class="btn-action outline">🔥 Relight</button>
+          </div>
+          <p id="cake-wish-msg" style="display:none;text-align:center;margin-top:20px;padding:16px;border:2px solid var(--c-gold);border-radius:14px;color:var(--c-gold);font-family:var(--font-serif);font-size:1.6rem;">
+            ✨ Happy Birthday ${recipient}! May every wish of Aik-Din come true! ✨
+          </p>
+        </div>`;
+
+    case 'game-balloon':
+      return `
+        <div class="long-section-block border-red">
+          <div class="game-arena">
+            <h2 class="block-heading">🎈 Arcade Game #1: Balloon Pop Frenzy</h2>
+            <div class="game-hud">
+              <span class="hud-pill">Score: <strong id="bp-score" style="color:var(--c-gold);">0</strong></span>
+              <span class="hud-pill">Time Left: <strong id="bp-time" style="color:var(--c-red);">30s</strong></span>
+            </div>
+            <canvas id="bp-game-canvas" width="760" height="380" style="width:100%;max-width:760px;background:#080808;border:2px solid var(--c-gold);border-radius:16px;cursor:crosshair;"></canvas>
+            <div style="margin-top:16px;">
+              <button id="bp-start-btn" type="button" class="btn-action">▶ Start 30s Balloon Challenge</button>
+            </div>
+          </div>
+        </div>`;
+
+    case 'game-memory':
+      return `
+        <div class="long-section-block">
+          <div class="game-arena">
+            <h2 class="block-heading">🃏 Arcade Game #2: Aik-Din Royal Memory Match</h2>
+            <div class="game-hud">
+              <span class="hud-pill">Moves: <strong id="mm-moves" style="color:var(--c-gold);">0</strong></span>
+              <span class="hud-pill">Matched: <strong id="mm-pairs" style="color:var(--c-green);">0 / 8</strong></span>
+            </div>
+            <div id="mm-board" class="memory-board"></div>
+            <button id="mm-reset-btn" type="button" class="btn-action outline">🔄 Shuffle New Board</button>
+          </div>
+        </div>`;
+
+    case 'game-catcher':
+      return `
+        <div class="long-section-block border-green">
+          <div class="game-arena">
+            <h2 class="block-heading">🍰 Arcade Game #3: Royal Cake & Gift Catcher</h2>
+            <p style="margin-bottom:12px;">Move your mouse or finger inside the arena to catch cakes (🎂 +15) & gifts (🎁 +20) for ${recipient}!</p>
+            <div class="game-hud">
+              <span class="hud-pill">Score: <strong id="cc-score" style="color:var(--c-gold);">0</strong></span>
+              <span class="hud-pill">Time: <strong id="cc-time" style="color:var(--c-green);">30s</strong></span>
+            </div>
+            <canvas id="cc-canvas" width="760" height="380" style="width:100%;max-width:760px;background:#080808;border:2px solid var(--c-green);border-radius:16px;touch-action:none;"></canvas>
+            <div style="margin-top:16px;">
+              <button id="cc-start-btn" type="button" class="btn-action green">▶ Start Cake Catcher</button>
+            </div>
+          </div>
+        </div>`;
+
+    case 'game-wheel':
+      return `
+        <div class="long-section-block border-red">
+          <div class="game-arena">
+            <h2 class="block-heading">🎡 Arcade Game #4: Spin The 5-Color Royal Wheel</h2>
+            <div style="position:relative;width:300px;height:300px;margin:20px auto;">
+              <div style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:5;font-size:2rem;color:var(--c-gold);">▼</div>
+              <canvas id="wheel-canvas" width="300" height="300" style="transition:transform 3.6s cubic-bezier(0.18, 0.89, 0.24, 1);border-radius:50%;border:4px solid var(--c-gold);"></canvas>
+            </div>
+            <button id="wheel-spin-btn" type="button" class="btn-action red">🎡 Spin For ${recipient}</button>
+            <p id="wheel-result" style="margin-top:18px;font-family:var(--font-serif);font-size:1.6rem;color:var(--c-gold);min-height:2.2rem;"></p>
+          </div>
+        </div>`;
+
+    case 'game-quiz':
+      return `
+        <div class="long-section-block">
+          <div class="game-arena" id="quiz-arena">
+            <h2 class="block-heading">🏆 Arcade Game #5: The Aik-Din Celebration Quiz</h2>
+            <div id="quiz-box" style="max-width:620px;margin:0 auto;"></div>
+          </div>
+        </div>`;
+
+    case 'game-candles':
+      return `
+        <div class="long-section-block border-green">
+          <div class="game-arena">
+            <h2 class="block-heading">🕯️ Arcade Game #6: Ignite All 24 Flames For ${recipient}</h2>
+            <p style="margin-bottom:14px;">Click every unlit candle below to ignite all 24 chapters of Aik-Din!</p>
+            <div class="game-hud">
+              <span class="hud-pill">Lit: <strong id="c24-count" style="color:var(--c-gold);">0 / 24</strong></span>
+            </div>
+            <div id="c24-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:12px;max-width:680px;margin:18px auto;"></div>
+            <button id="c24-reset" type="button" class="btn-action outline">Reset 24 Candles</button>
+          </div>
+        </div>`;
+
+    case 'gift-vault': {
+      const chests = page.giftChests || [
+        { color: 'red', label: 'Crimson Chest', title: 'Royal Passion', message: `Endless joy for ${recipient}!` },
+        { color: 'green', label: 'Emerald Chest', title: 'Royal Peace', message: `Boundless prosperity for ${recipient}!` },
+        { color: 'gold', label: 'Golden Chest', title: 'VIP Honor', message: `All 24 chapters shine for ${recipient}!` }
+      ];
+      return `
+        <div class="long-section-block">
+          <h2 class="block-heading" style="text-align:center;">🎁 Click Each Royal Chest To Unwrap</h2>
+          <div class="media-grid" style="margin-top:20px;">
+            ${chests
+              .map(
+                (c, idx) => `
+              <div class="gift-chest-card" data-chest="${idx}" style="border:2px solid var(--c-${c.color === 'red' ? 'red' : c.color === 'green' ? 'green' : 'gold'});border-radius:20px;padding:28px;text-align:center;cursor:pointer;background:#080808;">
+                <div style="font-size:3.2rem;margin-bottom:10px;">🎁</div>
+                <h3 style="font-family:var(--font-serif);font-size:1.6rem;color:var(--c-gold);">${escapeHtml(c.label)}</h3>
+                <p class="chest-hint" style="margin-top:8px;font-size:0.9rem;">Tap to Unwrap Surprise</p>
+                <div class="chest-secret" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--c-gold);">
+                  <strong style="color:var(--c-gold);display:block;margin-bottom:6px;">${escapeHtml(c.title)}</strong>
+                  <p>${escapeHtml(c.message)}</p>
+                </div>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </div>`;
+    }
+
+    case 'game-word':
+      return `
+        <div class="long-section-block border-red">
+          <div class="game-arena">
+            <h2 class="block-heading">🔤 Arcade Game #7: Celebration Word Unscramble</h2>
+            <p>Unscramble the birthday word below:</p>
+            <div id="ws-scrambled" style="font-family:var(--font-serif);font-size:2.8rem;letter-spacing:0.28em;color:var(--c-gold);margin:18px 0;"></div>
+            <p id="ws-hint" style="color:var(--c-white);margin-bottom:14px;"></p>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+              <input id="ws-input" type="text" placeholder="Type answer..." style="background:#080808;border:2px solid var(--c-gold);color:#FFFFFF;padding:12px 18px;border-radius:99px;font-size:1rem;text-align:center;text-transform:uppercase;" />
+              <button id="ws-check-btn" type="button" class="btn-action green">Check</button>
+              <button id="ws-next-btn" type="button" class="btn-action outline">Next Word</button>
+            </div>
+            <p id="ws-feedback" style="margin-top:14px;font-weight:700;color:var(--c-gold);"></p>
+          </div>
+        </div>`;
+
+    case 'piano':
+      return `
+        <div class="long-section-block">
+          <div class="game-arena">
+            <h2 class="block-heading">🎹 Arcade Game #8: Aik-Din Royal Synthesizer</h2>
+            <p>Click the 5-color keys below or press keys <strong>1–8</strong> on your keyboard!</p>
+            <div class="piano-keys" id="royal-piano">
+              ${[
+                ['C', 523.25], ['D', 587.33], ['E', 659.25], ['F', 698.46],
+                ['G', 783.99], ['A', 880.0], ['B', 987.77], ['C+', 1046.5]
+              ]
+                .map(
+                  ([lbl, f], idx) =>
+                    `<button type="button" class="piano-key" data-freq="${f}"><span>${lbl}</span><small>[${idx + 1}]</small></button>`
+                )
+                .join('')}
+            </div>
+            <button id="piano-autoplay" type="button" class="btn-action red">🎶 Auto-Play Happy Birthday For ${recipient}</button>
+          </div>
+        </div>`;
+
+    case 'blessings': {
+      const list = Array.from({ length: 24 }, (_, i) => [
+        'Radiant Health', 'Unstoppable Joy', 'Golden Prosperity', 'Deep Serenity',
+        'Bold Courage', 'True Laughter', 'Creative Spark', 'Timeless Grace',
+        'Loyal Companions', 'Peaceful Mornings', 'Victorious Goals', 'Sweet Memories',
+        'Endless Inspiration', 'Warm Kindness', 'Fearless Dreams', 'Bright Horizons',
+        'Inner Strength', 'Pure Gratitude', 'Festive Spirit', 'Abundant Energy',
+        'Clear Wisdom', 'Elevated Purpose', 'Unforgettable Celebrations', `A Legendary Year For ${recipient}`
+      ][i]);
+      return `
+        <div class="long-section-block border-red">
+          <h2 class="block-heading" style="text-align:center;">✨ Click Any Of The 24 Blessings To Illuminate</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px;">
+            ${list
+              .map(
+                (b, idx) => `
+              <div class="blessing-tile" style="padding:18px;border:1.5px solid var(--c-gold);border-radius:14px;cursor:pointer;text-align:center;transition:all 0.25s ease;">
+                <strong style="color:var(--c-gold);display:block;font-size:0.8rem;">WISH #${String(idx + 1).padStart(2, '0')}</strong>
+                <span style="font-family:var(--font-serif);font-size:1.3rem;">${escapeHtml(b)}</span>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </div>`;
+    }
+
+    case 'guestbook':
+      return `
+        <div class="long-section-block border-green">
+          <h2 class="block-heading" style="text-align:center;">🥂 Aik-Din Tribute Wall For ${recipient}</h2>
+          <div id="guestbook-cards" class="media-grid" style="margin-bottom:28px;"></div>
+          <form id="guestbook-form" style="max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:12px;">
+            <input id="gb-author" type="text" placeholder="Your Title / Initials *" required style="background:#080808;border:2px solid var(--c-gold);color:#FFFFFF;padding:13px 16px;border-radius:12px;" />
+            <textarea id="gb-msg" placeholder="Write your birthday wish for ${recipient}..." required style="background:#080808;border:2px solid var(--c-gold);color:#FFFFFF;padding:13px 16px;border-radius:12px;min-height:95px;"></textarea>
+            <button type="submit" class="btn-action">Post Wish To Aik-Din Wall</button>
+          </form>
+        </div>`;
+
+    case 'finale':
+      return `
+        <div class="long-section-block" style="text-align:center;">
+          <h2 class="block-heading">🎆 Launch The Grand 5-Color Finale Sky Show!</h2>
+          <p style="margin-bottom:22px;">Celebrate ${recipient} with a multi-wave burst of Red, White, Green & Gold fireworks!</p>
+          <button id="btn-mega-finale" type="button" class="btn-action red" style="font-size:1.05rem;padding:18px 36px;">
+            🎆 Launch Grand Aik-Din Sky Salute For ${recipient}
+          </button>
+        </div>`;
+
+    default:
+      return '';
+  }
+}
+
+/* ============================================================================
+   8. Render Full Long Page (1 of 24) + Activate Interactive Logic
+   ============================================================================ */
+function renderPage(pageNum) {
+  if (activeGameInterval) {
+    clearInterval(activeGameInterval);
+    activeGameInterval = null;
+  }
+  if (activeCountdownInterval) {
+    clearInterval(activeCountdownInterval);
+    activeCountdownInterval = null;
   }
 
-  // Optional Private VIP Access Gate
-  const siteGate = document.getElementById('site-private-gate');
-  if (siteGate && cfg.meta?.privateSiteGate?.enabled) {
-    const unlocked = sessionStorage.getItem('royal_bday_vip_unlocked') === 'true';
-    if (!unlocked) {
-      siteGate.style.display = 'flex';
-      const gateForm = document.getElementById('site-gate-form');
-      gateForm.onsubmit = (ev) => {
-        ev.preventDefault();
-        const entered = document.getElementById('site-gate-input').value.trim();
-        if (entered === String(cfg.meta.privateSiteGate.accessPin || '2026')) {
-          sessionStorage.setItem('royal_bday_vip_unlocked', 'true');
-          siteGate.style.display = 'none';
+  const total = CONFIG.pages.length;
+  currentPageNum = Math.min(total, Math.max(1, Number(pageNum) || 1));
+  const page = CONFIG.pages[currentPageNum - 1];
+  const recipient = escapeHtml(CONFIG.meta?.recipientName || 'A---A');
+
+  // Update URL hash cleanly without jumping mid-scroll
+  if (window.location.hash !== `#page-${currentPageNum}`) {
+    history.replaceState(null, '', `#page-${currentPageNum}`);
+  }
+
+  // Sync top dropdown & pills
+  document.getElementById('page-jump-select').value = String(currentPageNum);
+  document.querySelectorAll('.page-pill').forEach((pill) => {
+    pill.classList.toggle('active', Number(pill.dataset.p) === currentPageNum);
+  });
+
+  const stage = document.getElementById('page-stage');
+  const prevNum = currentPageNum > 1 ? currentPageNum - 1 : total;
+  const nextNum = currentPageNum < total ? currentPageNum + 1 : 1;
+
+  stage.innerHTML = `
+    <div class="aik-page-wrapper accent-${escapeHtml(page.accent || 'gold')}">
+
+      <!-- Section 1: Tall Luxury Hero Banner -->
+      <section class="page-hero-banner">
+        <span class="eyebrow-pill">${escapeHtml(page.badge || `PAGE ${currentPageNum} / ${total}`)}</span>
+        <h1 class="page-main-title">${escapeHtml(page.title)}</h1>
+        <p class="page-main-subtitle">${escapeHtml(page.subtitle)}</p>
+
+        <div class="five-color-dots">
+          <span class="dot-red"></span>
+          <span class="dot-black"></span>
+          <span class="dot-white"></span>
+          <span class="dot-green"></span>
+          <span class="dot-gold"></span>
+        </div>
+
+        <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+          <a href="#chapter-interactive" class="btn-action">Explore Page ${currentPageNum} ↓</a>
+          ${
+            currentPageNum < total
+              ? `<button type="button" class="btn-action outline" data-goto="${nextNum}">Next: Page ${nextNum} →</button>`
+              : `<button type="button" class="btn-action green" data-goto="1">↺ Back to Page 1</button>`
+          }
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Game / Ceremony / Feature Module -->
+      <div id="chapter-interactive">
+        ${renderInteractiveFeatureHTML(page)}
+      </div>
+
+      <!-- Section 3: Long Editorial Story Block -->
+      <section class="long-section-block">
+        <span class="eyebrow-pill" style="margin-bottom:14px;">AIK-DIN CHAPTER ${String(currentPageNum).padStart(2, '0')} STORY</span>
+        <h2 class="block-heading">${escapeHtml(page.storyTitle || `Celebrating ${recipient}`)}</h2>
+        <div class="story-paragraphs">
+          ${(page.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+        </div>
+      </section>
+
+      <!-- Section 4: Royal Quote Callout -->
+      ${
+        page.quote
+          ? `<section class="royal-quote-banner"><blockquote>${escapeHtml(page.quote)}</blockquote></section>`
+          : ''
+      }
+
+      <!-- Section 5: Clickable Cakes, Photos & Auto-Detected Videos Showcase -->
+      <section class="long-section-block border-red">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;">
+          <div>
+            <span class="eyebrow-pill" style="margin-bottom:8px;">CLICK ANY PHOTO TO ZOOM • VIDEOS READY</span>
+            <h2 class="block-heading" style="margin-bottom:0;">🎂 Cakes, Snapshots & Videos — Page ${currentPageNum}</h2>
+          </div>
+        </div>
+        ${renderMediaGridHTML(page.media || [])}
+      </section>
+
+      <!-- Section 6: Chapter Bottom Pagination -->
+      <nav class="chapter-pagination-bar" aria-label="Chapter Navigation">
+        <button type="button" class="btn-action outline" data-goto="${prevNum}">← Page ${prevNum}</button>
+        <div style="text-align:center;">
+          <strong style="color:var(--c-gold);font-family:var(--font-serif);font-size:1.35rem;">
+            Aik-Din • Page ${currentPageNum} of ${total}
+          </strong>
+          <div style="font-size:0.82rem;opacity:0.8;">Dedicated to ${recipient}</div>
+        </div>
+        <button type="button" class="btn-action red" data-goto="${nextNum}">Page ${nextNum} →</button>
+      </nav>
+
+    </div>
+  `;
+
+  // Bind data-goto buttons inside stage
+  stage.querySelectorAll('[data-goto]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      renderPage(Number(btn.dataset.goto));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  bindPageInteractiveWidgets(page);
+}
+
+/* ============================================================================
+   9. Interactive Mini-Games & Ceremony Logic Binding
+   ============================================================================ */
+function bindPageInteractiveWidgets(page) {
+  const recipient = CONFIG.meta?.recipientName || 'A---A';
+
+  // Countdown
+  if (page.type === 'hero' || page.type === 'countdown-page') {
+    const tick = () => {
+      const target = new Date(CONFIG.meta?.birthdayDate || '2026-12-25T00:00:00').getTime();
+      const diff = target - Date.now();
+      const dEl = document.getElementById('cd-d');
+      if (!dEl) return;
+      if (isNaN(target) || diff <= 0) {
+        dEl.textContent = '00';
+        document.getElementById('cd-h').textContent = '00';
+        document.getElementById('cd-m').textContent = '00';
+        document.getElementById('cd-s').textContent = '00';
+        document.getElementById('cd-note').textContent = `🎉 Today is Aik-Din — Happy Birthday ${recipient}! 🎉`;
+        return;
+      }
+      dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-h').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    };
+    tick();
+    activeCountdownInterval = setInterval(tick, 1000);
+  }
+
+  // Royal Envelope Scroll
+  const scrollBox = document.getElementById('interactive-scroll-box');
+  if (scrollBox) {
+    scrollBox.addEventListener('click', () => {
+      sfx.fanfare();
+      fireworks.salute();
+      scrollBox.style.background = '#008751';
+      document.getElementById('scroll-reveal-text').innerHTML =
+        `✨ <strong>SEAL BROKEN!</strong> Hear ye! Today is officially proclaimed <strong>Aik-Din</strong> in celebration of <strong>${escapeHtml(recipient)}</strong>! ✨`;
+    });
+  }
+
+  // Cake Ceremony
+  const candlesWrap = document.getElementById('ceremony-candles');
+  if (candlesWrap) {
+    const checkDone = () => {
+      if (!candlesWrap.querySelector('.cake-candle:not(.out)')) {
+        document.getElementById('cake-wish-msg').style.display = 'block';
+        sfx.fanfare();
+        fireworks.salute();
+      }
+    };
+    candlesWrap.querySelectorAll('.cake-candle').forEach((c) => {
+      c.addEventListener('click', () => {
+        c.classList.add('out');
+        sfx.popSound();
+        checkDone();
+      });
+    });
+    document.getElementById('btn-blow-cake').addEventListener('click', () => {
+      candlesWrap.querySelectorAll('.cake-candle').forEach((c, i) => {
+        setTimeout(() => {
+          c.classList.add('out');
+          if (i === 4) checkDone();
+        }, i * 100);
+      });
+    });
+    document.getElementById('btn-relight-cake').addEventListener('click', () => {
+      candlesWrap.querySelectorAll('.cake-candle').forEach((c) => c.classList.remove('out'));
+      document.getElementById('cake-wish-msg').style.display = 'none';
+    });
+    document.getElementById('btn-mic-cake').addEventListener('click', async () => {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        document.getElementById('btn-blow-cake').click();
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        const src = ac.createMediaStreamSource(stream);
+        const an = ac.createAnalyser();
+        an.fftSize = 256;
+        src.connect(an);
+        const buf = new Uint8Array(an.frequencyBinCount);
+        const poll = () => {
+          an.getByteFrequencyData(buf);
+          const avg = buf.reduce((a, b) => a + b, 0) / buf.length;
+          if (avg > 45) {
+            document.getElementById('btn-blow-cake').click();
+            stream.getTracks().forEach((t) => t.stop());
+            ac.close();
+          } else requestAnimationFrame(poll);
+        };
+        poll();
+      } catch {
+        document.getElementById('btn-blow-cake').click();
+      }
+    });
+  }
+
+  // Game 1: Balloon Pop Frenzy
+  const bpCanvas = document.getElementById('bp-game-canvas');
+  if (bpCanvas) {
+    const ctx = bpCanvas.getContext('2d');
+    let score = 0;
+    let timeLeft = 30;
+    let targets = [];
+    let running = false;
+    const colors = ['#D90429', '#008751', '#D4AF37', '#FFFFFF'];
+
+    const spawn = () => ({
+      x: Math.random() * 680 + 40,
+      y: 410,
+      r: Math.random() * 14 + 22,
+      vy: -(Math.random() * 2.6 + 1.8),
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+
+    const drawLoop = () => {
+      if (!running || !document.getElementById('bp-game-canvas')) return;
+      ctx.clearRect(0, 0, bpCanvas.width, bpCanvas.height);
+      targets.forEach((t, idx) => {
+        t.y += t.vy;
+        if (t.y < -40) targets[idx] = spawn();
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+        ctx.fillStyle = t.color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#D4AF37';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(t.x - t.r * 0.3, t.y - t.r * 0.3, t.r * 0.22, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.fill();
+      });
+      requestAnimationFrame(drawLoop);
+    };
+
+    bpCanvas.addEventListener('click', (e) => {
+      if (!running) return;
+      const rect = bpCanvas.getBoundingClientRect();
+      const sx = bpCanvas.width / rect.width;
+      const sy = bpCanvas.height / rect.height;
+      const mx = (e.clientX - rect.left) * sx;
+      const my = (e.clientY - rect.top) * sy;
+      for (let i = targets.length - 1; i >= 0; i--) {
+        const t = targets[i];
+        if ((mx - t.x) ** 2 + (my - t.y) ** 2 <= t.r ** 2 * 1.3) {
+          score += t.color === '#D4AF37' ? 25 : 10;
+          document.getElementById('bp-score').textContent = score;
+          sfx.popSound();
+          targets[i] = spawn();
+          break;
+        }
+      }
+    });
+
+    document.getElementById('bp-start-btn').addEventListener('click', () => {
+      score = 0;
+      timeLeft = 30;
+      document.getElementById('bp-score').textContent = '0';
+      document.getElementById('bp-time').textContent = '30s';
+      targets = Array.from({ length: 9 }, spawn);
+      running = true;
+      drawLoop();
+      if (activeGameInterval) clearInterval(activeGameInterval);
+      activeGameInterval = setInterval(() => {
+        timeLeft--;
+        const tEl = document.getElementById('bp-time');
+        if (tEl) tEl.textContent = `${timeLeft}s`;
+        if (timeLeft <= 0) {
+          running = false;
+          clearInterval(activeGameInterval);
+          sfx.fanfare();
+          fireworks.salute();
+        }
+      }, 1000);
+    });
+  }
+
+  // Game 2: Memory Match
+  const mmBoard = document.getElementById('mm-board');
+  if (mmBoard) {
+    const icons = ['🎂', '👑', '🎁', '🎈', '🕯️', '🎆', '🍰', '🥂'];
+    let flipped = [];
+    let moves = 0;
+    let pairs = 0;
+
+    const setupMemory = () => {
+      flipped = [];
+      moves = 0;
+      pairs = 0;
+      document.getElementById('mm-moves').textContent = '0';
+      document.getElementById('mm-pairs').textContent = '0 / 8';
+      const deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
+      mmBoard.innerHTML = deck
+        .map((ic, i) => `<button type="button" class="mem-tile" data-ic="${ic}" data-i="${i}">✦</button>`)
+        .join('');
+
+      mmBoard.querySelectorAll('.mem-tile').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          if (flipped.length >= 2 || tile.classList.contains('flipped') || tile.classList.contains('matched')) return;
+          tile.classList.add('flipped');
+          tile.textContent = tile.dataset.ic;
+          sfx.note(600, 0.15, 0.06);
+          flipped.push(tile);
+          if (flipped.length === 2) {
+            moves++;
+            document.getElementById('mm-moves').textContent = moves;
+            const [a, b] = flipped;
+            if (a.dataset.ic === b.dataset.ic) {
+              a.classList.add('matched');
+              b.classList.add('matched');
+              flipped = [];
+              pairs++;
+              document.getElementById('mm-pairs').textContent = `${pairs} / 8`;
+              if (pairs === 8) {
+                sfx.fanfare();
+                fireworks.salute();
+              }
+            } else {
+              setTimeout(() => {
+                a.classList.remove('flipped');
+                b.classList.remove('flipped');
+                a.textContent = '✦';
+                b.textContent = '✦';
+                flipped = [];
+              }, 650);
+            }
+          }
+        });
+      });
+    };
+    setupMemory();
+    document.getElementById('mm-reset-btn').addEventListener('click', setupMemory);
+  }
+
+  // Game 3: Cake & Gift Catcher
+  const ccCanvas = document.getElementById('cc-canvas');
+  if (ccCanvas) {
+    const ctx = ccCanvas.getContext('2d');
+    let trayX = 320;
+    let score = 0;
+    let secs = 30;
+    let running = false;
+    let items = [];
+
+    const moveTray = (clientX) => {
+      const rect = ccCanvas.getBoundingClientRect();
+      trayX = ((clientX - rect.left) * (ccCanvas.width / rect.width)) - 55;
+      trayX = Math.max(0, Math.min(ccCanvas.width - 110, trayX));
+    };
+    ccCanvas.addEventListener('mousemove', (e) => moveTray(e.clientX));
+    ccCanvas.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) moveTray(e.touches[0].clientX);
+    });
+
+    const spawnDrop = () => ({
+      x: Math.random() * 700 + 30,
+      y: -20,
+      vy: Math.random() * 2.5 + 2.2,
+      emoji: Math.random() > 0.2 ? (Math.random() > 0.5 ? '🎂' : '🎁') : '💥',
+      bad: false
+    });
+
+    const loop = () => {
+      if (!running || !document.getElementById('cc-canvas')) return;
+      ctx.clearRect(0, 0, ccCanvas.width, ccCanvas.height);
+      // Golden Platter
+      ctx.fillStyle = '#D4AF37';
+      ctx.fillRect(trayX, 345, 110, 16);
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.strokeRect(trayX, 345, 110, 16);
+
+      ctx.font = '28px serif';
+      items.forEach((it, idx) => {
+        it.y += it.vy;
+        ctx.fillText(it.emoji, it.x, it.y);
+        if (it.y >= 335 && it.y <= 365 && it.x >= trayX - 15 && it.x <= trayX + 110) {
+          if (it.emoji === '💥') score = Math.max(0, score - 10);
+          else score += 15;
+          document.getElementById('cc-score').textContent = score;
+          sfx.popSound();
+          items[idx] = spawnDrop();
+        } else if (it.y > 390) {
+          items[idx] = spawnDrop();
+        }
+      });
+      requestAnimationFrame(loop);
+    };
+
+    document.getElementById('cc-start-btn').addEventListener('click', () => {
+      score = 0;
+      secs = 30;
+      document.getElementById('cc-score').textContent = '0';
+      document.getElementById('cc-time').textContent = '30s';
+      items = Array.from({ length: 6 }, spawnDrop);
+      running = true;
+      loop();
+      if (activeGameInterval) clearInterval(activeGameInterval);
+      activeGameInterval = setInterval(() => {
+        secs--;
+        const el = document.getElementById('cc-time');
+        if (el) el.textContent = `${secs}s`;
+        if (secs <= 0) {
+          running = false;
+          clearInterval(activeGameInterval);
+          sfx.fanfare();
+          fireworks.salute();
+        }
+      }, 1000);
+    });
+  }
+
+  // Game 4: 5-Color Royal Wheel
+  const wheelCanvas = document.getElementById('wheel-canvas');
+  if (wheelCanvas) {
+    const wctx = wheelCanvas.getContext('2d');
+    const slices = [
+      { label: 'GOLDEN YEAR', bg: '#D4AF37', fg: '#080808', msg: `✨ Royal Gold Blessing for ${recipient}: Unstoppable Victory!` },
+      { label: 'CRIMSON JOY', bg: '#D90429', fg: '#FFFFFF', msg: `❤️ Crimson Blessing for ${recipient}: Boundless Joy & Passion!` },
+      { label: 'EMERALD PEACE', bg: '#008751', fg: '#FFFFFF', msg: `💚 Emerald Blessing for ${recipient}: Prosperity & Serenity!` },
+      { label: 'PURE LIGHT', bg: '#FFFFFF', fg: '#080808', msg: `🤍 Pure Light Blessing for ${recipient}: Clarity & Brilliant Milestones!` },
+      { label: 'ROYAL CROWN', bg: '#080808', fg: '#D4AF37', msg: `👑 Obsidian Crown Blessing for ${recipient}: Timeless Strength!` }
+    ];
+    const arc = (Math.PI * 2) / slices.length;
+    slices.forEach((s, i) => {
+      wctx.beginPath();
+      wctx.moveTo(150, 150);
+      wctx.arc(150, 150, 146, i * arc, (i + 1) * arc);
+      wctx.fillStyle = s.bg;
+      wctx.fill();
+      wctx.strokeStyle = '#D4AF37';
+      wctx.lineWidth = 2;
+      wctx.stroke();
+      wctx.save();
+      wctx.translate(150, 150);
+      wctx.rotate(i * arc + arc / 2);
+      wctx.fillStyle = s.fg;
+      wctx.font = 'bold 12px sans-serif';
+      wctx.fillText(s.label, 42, 5);
+      wctx.restore();
+    });
+
+    let deg = 0;
+    document.getElementById('wheel-spin-btn').addEventListener('click', () => {
+      deg += 1440 + Math.floor(Math.random() * 360);
+      wheelCanvas.style.transform = `rotate(${deg}deg)`;
+      sfx.note(523.25, 0.3, 0.08);
+      setTimeout(() => {
+        const pick = slices[Math.floor(Math.random() * slices.length)];
+        document.getElementById('wheel-result').textContent = pick.msg;
+        sfx.fanfare();
+        fireworks.salute();
+      }, 3650);
+    });
+  }
+
+  // Game 5: Celebration Quiz
+  const quizBox = document.getElementById('quiz-box');
+  if (quizBox) {
+    const qs = [
+      { q: 'What is the official title of this 24-page royal website?', opts: ['Aik-Din', 'Ordinary Day', 'Midnight Club'], ans: 0 },
+      { q: 'Who is the exclusive star celebrated across all 24 chapters?', opts: [recipient, 'Nobody', 'Random Guest'], ans: 0 },
+      { q: 'Which 5 signature royal colors power Aik-Din?', opts: ['Red, Black, White, Green & Gold', 'Pink & Blue', 'Grey & Brown'], ans: 0 },
+      { q: 'How many full-length celebration chapters are inside Aik-Din?', opts: ['24 Grand Pages', '3 Pages', '10 Pages'], ans: 0 },
+      { q: `What do we wish for ${recipient} today?`, opts: ['Health, Joy, Victory & Golden Memories!', 'Homework', 'Traffic Jams'], ans: 0 }
+    ];
+    let qi = 0;
+    let qScore = 0;
+    const renderQ = () => {
+      if (qi >= qs.length) {
+        quizBox.innerHTML = `<h3 style="font-family:var(--font-serif);font-size:2rem;color:var(--c-gold);margin-bottom:12px;">🏆 Perfect Score: ${qScore} / ${qs.length}!</h3><p style="margin-bottom:16px;">You are an official Aik-Din Champion for ${escapeHtml(recipient)}!</p><button type="button" id="q-restart" class="btn-action">Play Again</button>`;
+        sfx.fanfare();
+        fireworks.salute();
+        document.getElementById('q-restart').onclick = () => { qi = 0; qScore = 0; renderQ(); };
+        return;
+      }
+      const cur = qs[qi];
+      quizBox.innerHTML = `
+        <p style="color:var(--c-gold);font-weight:700;margin-bottom:8px;">Question ${qi + 1} of ${qs.length}</p>
+        <h3 style="font-size:1.35rem;margin-bottom:18px;">${escapeHtml(cur.q)}</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${cur.opts.map((o, idx) => `<button type="button" class="btn-action outline q-opt" data-idx="${idx}" style="justify-content:center;">${escapeHtml(o)}</button>`).join('')}
+        </div>`;
+      quizBox.querySelectorAll('.q-opt').forEach((b) => {
+        b.onclick = () => {
+          if (Number(b.dataset.idx) === cur.ans) qScore++;
+          sfx.popSound();
+          qi++;
+          renderQ();
+        };
+      });
+    };
+    renderQ();
+  }
+
+  // Game 6: Light 24 Candles
+  const c24Grid = document.getElementById('c24-grid');
+  if (c24Grid) {
+    const build24 = () => {
+      let lit = 0;
+      document.getElementById('c24-count').textContent = '0 / 24';
+      c24Grid.innerHTML = Array.from(
+        { length: 24 },
+        (_, i) =>
+          `<button type="button" class="c24-btn" style="padding:14px 6px;background:#080808;border:1.5px solid var(--c-gold);border-radius:12px;color:#FFFFFF;cursor:pointer;font-weight:700;">🕯️ #${i + 1}</button>`
+      ).join('');
+      c24Grid.querySelectorAll('.c24-btn').forEach((btn) => {
+        btn.onclick = () => {
+          if (btn.dataset.lit) return;
+          btn.dataset.lit = '1';
+          btn.style.background = '#D4AF37';
+          btn.style.color = '#080808';
+          btn.textContent = '🔥 LIT';
+          lit++;
+          sfx.note(440 + lit * 22, 0.2, 0.06);
+          document.getElementById('c24-count').textContent = `${lit} / 24`;
+          if (lit === 24) {
+            sfx.fanfare();
+            fireworks.salute();
+          }
+        };
+      });
+    };
+    build24();
+    document.getElementById('c24-reset').onclick = build24;
+  }
+
+  // Gift Vault Chests
+  document.querySelectorAll('.gift-chest-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const secret = card.querySelector('.chest-secret');
+      secret.style.display = 'block';
+      card.querySelector('.chest-hint').textContent = '✨ Unwrapped! ✨';
+      sfx.fanfare();
+      fireworks.salute();
+    });
+  });
+
+  // Game 7: Word Unscramble
+  const wsScrambled = document.getElementById('ws-scrambled');
+  if (wsScrambled) {
+    const words = [
+      { w: 'AIKDIN', h: 'Hint: The official name of this 24-page celebration!' },
+      { w: 'BALLOONS', h: 'Hint: Glossy 3D spheres floating on every page!' },
+      { w: 'BIRTHDAY', h: `Hint: Today's special occasion for ${recipient}!` },
+      { w: 'GOLDEN', h: 'Hint: The royal metallic color in our 5-color palette!' }
+    ];
+    let wi = 0;
+    const loadW = () => {
+      const cur = words[wi % words.length];
+      wsScrambled.textContent = cur.w.split('').sort(() => Math.random() - 0.5).join('');
+      document.getElementById('ws-hint').textContent = cur.h;
+      document.getElementById('ws-input').value = '';
+      document.getElementById('ws-feedback').textContent = '';
+    };
+    loadW();
+    document.getElementById('ws-check-btn').onclick = () => {
+      const val = document.getElementById('ws-input').value.trim().toUpperCase().replace(/[^A-Z]/g, '');
+      if (val === words[wi % words.length].w) {
+        document.getElementById('ws-feedback').textContent = '🎉 Correct! Royal Genius!';
+        sfx.fanfare();
+        fireworks.salute();
+      } else {
+        document.getElementById('ws-feedback').textContent = 'Try again! Check the hint above.';
+      }
+    };
+    document.getElementById('ws-next-btn').onclick = () => {
+      wi++;
+      loadW();
+    };
+  }
+
+  // Game 8: Royal Piano
+  const piano = document.getElementById('royal-piano');
+  if (piano) {
+    const keys = piano.querySelectorAll('.piano-key');
+    keys.forEach((k) => {
+      k.addEventListener('click', () => {
+        sfx.note(Number(k.dataset.freq), 0.5, 0.11);
+      });
+    });
+    document.getElementById('piano-autoplay').onclick = () => {
+      sfx.melody.slice(0, 12).forEach(([f], idx) => {
+        setTimeout(() => sfx.note(f, 0.4, 0.1), idx * 360);
+      });
+    };
+  }
+
+  // Page 22: Blessings Illuminate
+  document.querySelectorAll('.blessing-tile').forEach((tile) => {
+    tile.addEventListener('click', () => {
+      tile.style.background = '#008751';
+      tile.style.borderColor = '#FFFFFF';
+      sfx.popSound();
+    });
+  });
+
+  // Page 23: Guestbook Wall
+  const gbCards = document.getElementById('guestbook-cards');
+  if (gbCards) {
+    const renderGB = () => {
+      const saved = JSON.parse(localStorage.getItem(GUESTBOOK_KEY) || '[]');
+      const all = [...(page.wishes || []), ...saved];
+      gbCards.innerHTML = all
+        .map(
+          (w) => `
+        <div style="border:2px solid var(--c-gold);border-radius:18px;padding:22px;background:#080808;">
+          <p style="font-style:italic;margin-bottom:12px;">"${escapeHtml(w.message)}"</p>
+          <strong style="color:var(--c-gold);">${escapeHtml(w.author)}</strong>
+        </div>`
+        )
+        .join('');
+    };
+    renderGB();
+    document.getElementById('guestbook-form').onsubmit = (e) => {
+      e.preventDefault();
+      const author = document.getElementById('gb-author').value.trim();
+      const message = document.getElementById('gb-msg').value.trim();
+      if (!author || !message) return;
+      const saved = JSON.parse(localStorage.getItem(GUESTBOOK_KEY) || '[]');
+      saved.push({ author, message });
+      localStorage.setItem(GUESTBOOK_KEY, JSON.stringify(saved));
+      renderGB();
+      e.target.reset();
+      sfx.fanfare();
+      fireworks.salute();
+    };
+  }
+
+  // Page 24: Grand Finale Button
+  const finaleBtn = document.getElementById('btn-mega-finale');
+  if (finaleBtn) {
+    finaleBtn.onclick = () => {
+      sfx.fanfare();
+      fireworks.salute();
+      setTimeout(() => fireworks.salute(), 700);
+      setTimeout(() => fireworks.salute(), 1400);
+    };
+  }
+}
+
+/* ============================================================================
+   10. Load Configuration & Boot All 24 Pages
+   ============================================================================ */
+async function loadConfig() {
+  const local = localStorage.getItem(STORAGE_KEY);
+  if (local) {
+    try {
+      return JSON.parse(local);
+    } catch {}
+  }
+  try {
+    const res = await fetch(`data/config.json?t=${Date.now()}`);
+    if (res.ok) return await res.json();
+  } catch {}
+  return { meta: { siteName: 'Aik-Din', recipientName: 'A---A' }, pages: [] };
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  CONFIG = await loadConfig();
+
+  // Apply Branding & Strictly 5-Color Variables
+  const pal = CONFIG.meta?.palette || {};
+  const root = document.documentElement;
+  if (pal.red) root.style.setProperty('--c-red', pal.red);
+  if (pal.black) root.style.setProperty('--c-black', pal.black);
+  if (pal.white) root.style.setProperty('--c-white', pal.white);
+  if (pal.green) root.style.setProperty('--c-green', pal.green);
+  if (pal.gold) root.style.setProperty('--c-gold', pal.gold);
+
+  const siteName = CONFIG.meta?.siteName || 'Aik-Din';
+  const recipient = CONFIG.meta?.recipientName || 'A---A';
+  document.title = CONFIG.meta?.siteTitle || `${siteName} — ${recipient}`;
+  document.getElementById('header-site-name').textContent = siteName;
+  document.getElementById('header-recipient-name').textContent = recipient;
+  document.getElementById('footer-brand-heading').textContent = `${siteName} • Celebrating ${recipient}`;
+  document.getElementById('footer-copy-text').textContent =
+    CONFIG.meta?.footerText || `${siteName} • 24 Grand Pages Crafted For ${recipient}`;
+
+  // Private VIP Gate Check
+  const gate = document.getElementById('site-private-gate');
+  if (CONFIG.meta?.privateSiteGate?.enabled) {
+    if (sessionStorage.getItem('aik_din_vip_unlocked') !== 'true') {
+      gate.classList.add('open');
+      document.getElementById('site-gate-form').onsubmit = (e) => {
+        e.preventDefault();
+        const code = document.getElementById('site-gate-input').value.trim();
+        if (code === String(CONFIG.meta.privateSiteGate.accessPin || '2026')) {
+          sessionStorage.setItem('aik_din_vip_unlocked', 'true');
+          gate.classList.remove('open');
         } else {
-          document.getElementById('site-gate-error').textContent = 'Invalid VIP Access Code.';
+          document.getElementById('site-gate-error').textContent = 'Incorrect VIP Code';
         }
       };
     }
   }
 
-  // 1. Envelope Overlay
-  const envOverlay = document.getElementById('envelope-overlay');
-  if (cfg.envelope?.enabled === false) {
-    envOverlay.classList.add('opened');
-  } else {
-    document.getElementById('env-seal-letter').textContent =
-      cfg.envelope?.sealText || (cfg.hero?.recipientName || 'B').charAt(0).toUpperCase();
-    document.getElementById('env-preview-name').textContent =
-      `${cfg.hero?.greeting || 'Happy Birthday'}, ${cfg.hero?.recipientName || 'You'}!`;
-    document.getElementById('env-front-label').textContent =
-      cfg.envelope?.frontLabel || 'Exclusively For You';
-    document.getElementById('env-tap-hint').textContent =
-      cfg.envelope?.tapHint || 'Click the Golden Wax Seal to Open';
-  }
+  // Start Windows Screensaver 3D Glossy Balloons across ALL 24 pages
+  balloonsEngine.configure(CONFIG.meta?.balloons);
+  initLightbox();
 
-  // 2. Hero Section
-  document.getElementById('hero-badge').textContent = `✦  ${cfg.hero?.badge || 'A ROYAL CELEBRATION'}  ✦`;
-  document.getElementById('hero-greeting').textContent = cfg.hero?.greeting || 'Happy Birthday';
-  document.getElementById('hero-name').textContent = cfg.hero?.recipientName || 'Dear Friend';
-  document.getElementById('hero-subtitle').textContent = cfg.hero?.subtitle || '';
-  document.getElementById('hero-cta-btn').textContent = cfg.hero?.ctaText || 'Explore Your Surprise';
-
-  const ageCrest = document.getElementById('hero-age-crest');
-  if (cfg.hero?.showAgeBadge && cfg.hero?.age) {
-    ageCrest.style.display = 'inline-flex';
-    document.getElementById('hero-age-num').textContent = cfg.hero.age;
-  } else {
-    ageCrest.style.display = 'none';
-  }
-
-  // Countdown
-  const countdownEl = document.getElementById('countdown-wrap');
-  if (cfg.hero?.showCountdown && cfg.hero?.birthdayDate) {
-    countdownEl.style.display = 'flex';
-    startCountdown(cfg.hero.birthdayDate);
-  } else {
-    countdownEl.style.display = 'none';
-  }
-
-  // 3. Personal Letter Section
-  const letterSec = document.getElementById('section-letter');
-  if (cfg.letter?.enabled === false) {
-    letterSec.style.display = 'none';
-  } else {
-    letterSec.style.display = 'block';
-    document.getElementById('letter-heading').textContent = cfg.letter?.heading || 'A Personal Note For You';
-    document.getElementById('letter-salutation').textContent = cfg.letter?.salutation || 'Dearest,';
-    const bodyEl = document.getElementById('letter-paragraphs');
-    bodyEl.innerHTML = (cfg.letter?.paragraphs || [])
-      .map((p) => `<p>${escapeHtml(p)}</p>`)
-      .join('');
-    document.getElementById('letter-signoff').textContent = cfg.letter?.signOff || 'With Warmest Wishes,';
-    document.getElementById('letter-sender').textContent = cfg.letter?.senderName || 'Your Loved Ones';
-  }
-
-  // 4. Interactive Cake Section
-  const cakeSec = document.getElementById('section-cake');
-  if (cfg.cake?.enabled === false) {
-    cakeSec.style.display = 'none';
-  } else {
-    cakeSec.style.display = 'block';
-    document.getElementById('cake-heading').textContent = cfg.cake?.heading || 'Make a Golden Wish';
-    document.getElementById('cake-instruction').textContent = cfg.cake?.instruction || '';
-    document.getElementById('wish-revealed-msg').textContent =
-      cfg.cake?.wishRevealedMessage || '✨ May all your wishes come true! ✨';
-    renderCandles(Math.min(9, Math.max(1, Number(cfg.cake?.candleCount) || 5)));
-  }
-
-  // 5. Memories Gallery Section
-  const gallerySec = document.getElementById('section-gallery');
-  if (cfg.gallery?.enabled === false) {
-    gallerySec.style.display = 'none';
-  } else {
-    gallerySec.style.display = 'block';
-    document.getElementById('gallery-heading').textContent = cfg.gallery?.heading || 'Golden Memories';
-    document.getElementById('gallery-subheading').textContent = cfg.gallery?.subheading || '';
-    const grid = document.getElementById('gallery-grid');
-    grid.innerHTML = (cfg.gallery?.items || [])
-      .map(
-        (item) => `
-      <article class="memory-card">
-        <div class="memory-img-wrap">
-          <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" loading="lazy"
-               onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%2314121a%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23D4AF37%22 font-family=%22Georgia%22 font-size=%2224%22 text-anchor=%22middle%22>✦ Golden Memory ✦</text></svg>'" />
-          ${item.date ? `<span class="memory-date-tag">${escapeHtml(item.date)}</span>` : ''}
-        </div>
-        <div class="memory-content">
-          <h3 class="memory-title">${escapeHtml(item.title)}</h3>
-          <p class="memory-caption">${escapeHtml(item.caption)}</p>
-        </div>
-      </article>`
-      )
-      .join('');
-  }
-
-  // 6. Reasons / Timeline Tribute Section
-  const timelineSec = document.getElementById('section-timeline');
-  if (cfg.timeline?.enabled === false) {
-    timelineSec.style.display = 'none';
-  } else {
-    timelineSec.style.display = 'block';
-    document.getElementById('timeline-heading').textContent =
-      cfg.timeline?.heading || 'Reasons We Celebrate You';
-    const tlGrid = document.getElementById('timeline-grid');
-    tlGrid.innerHTML = (cfg.timeline?.items || [])
-      .map(
-        (t) => `
-      <div class="tribute-card">
-        <span class="tribute-tag">${escapeHtml(t.tag)}</span>
-        <h3 class="tribute-title">${escapeHtml(t.title)}</h3>
-        <p class="tribute-desc">${escapeHtml(t.description)}</p>
-      </div>`
-      )
-      .join('');
-  }
-
-  // 7. Surprise Gift Box Section
-  const giftSec = document.getElementById('section-gift');
-  if (cfg.giftBox?.enabled === false) {
-    giftSec.style.display = 'none';
-  } else {
-    giftSec.style.display = 'block';
-    document.getElementById('gift-heading').textContent = cfg.giftBox?.heading || 'Your Royal Gift Awaits';
-    document.getElementById('gift-subtitle').textContent = cfg.giftBox?.subtitle || '';
-    document.getElementById('gift-surprise-title').textContent = cfg.giftBox?.surpriseTitle || 'Surprise!';
-    document.getElementById('gift-surprise-msg').textContent = cfg.giftBox?.surpriseMessage || '';
-    const couponEl = document.getElementById('gift-coupon-code');
-    if (cfg.giftBox?.couponCode) {
-      couponEl.style.display = 'inline-block';
-      couponEl.textContent = cfg.giftBox.couponCode;
-    } else {
-      couponEl.style.display = 'none';
-    }
-  }
-
-  // 8. Wishes Wall Section
-  const wishesSec = document.getElementById('section-wishes');
-  if (cfg.wishesWall?.enabled === false) {
-    wishesSec.style.display = 'none';
-  } else {
-    wishesSec.style.display = 'block';
-    document.getElementById('wishes-heading').textContent =
-      cfg.wishesWall?.heading || 'Wall of Golden Wishes';
-    renderWishesList(cfg.wishesWall?.items || []);
-    const formCard = document.getElementById('visitor-wish-form-card');
-    formCard.style.display = cfg.wishesWall?.allowVisitorPost !== false ? 'block' : 'none';
-  }
-
-  // 9. Footer
-  document.getElementById('footer-text').textContent =
-    cfg.footer?.text || 'Crafted with Golden Love & Celebration';
-  const adminBtnTop = document.getElementById('top-admin-link');
-  const adminBtnFooter = document.getElementById('footer-admin-link');
-  const showAdmin = cfg.footer?.showAdminLink !== false;
-  if (adminBtnTop) adminBtnTop.style.display = showAdmin ? 'inline-flex' : 'none';
-  if (adminBtnFooter) adminBtnFooter.style.display = showAdmin ? 'inline-block' : 'none';
-}
-
-/* ============================================================================
-   6. Live Countdown Timer
-   ============================================================================ */
-function startCountdown(dateStr) {
-  if (countdownTimer) clearInterval(countdownTimer);
-
-  const update = () => {
-    const target = new Date(dateStr).getTime();
-    const now = Date.now();
-    let diff = target - now;
-
-    // If birthday date has already arrived or passed today, show celebratory zeroes or next occurrence
-    if (isNaN(target) || diff <= 0) {
-      document.getElementById('cd-days').textContent = '00';
-      document.getElementById('cd-hours').textContent = '00';
-      document.getElementById('cd-mins').textContent = '00';
-      document.getElementById('cd-secs').textContent = '00';
-      document.getElementById('countdown-status-note').textContent = "🎉 Today is the Celebration Day! 🎉";
-      return;
-    }
-
-    document.getElementById('countdown-status-note').textContent = '';
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const mins = Math.floor((diff / (1000 * 60)) % 60);
-    const secs = Math.floor((diff / 1000) % 60);
-
-    document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-    document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-    document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
-  };
-
-  update();
-  countdownTimer = setInterval(update, 1000);
-}
-
-/* ============================================================================
-   7. Interactive Candles & Microphone Blow-Out Detection
-   ============================================================================ */
-function renderCandles(count) {
-  const row = document.getElementById('candles-row');
-  const banner = document.getElementById('wish-revealed-banner');
-  banner.classList.remove('active');
-
-  row.innerHTML = '';
-  for (let i = 0; i < count; i++) {
-    const candle = document.createElement('div');
-    candle.className = 'candle';
-    candle.title = 'Click to blow out candle';
-    candle.innerHTML = `
-      <div class="candle-wick"></div>
-      <div class="flame"></div>
-      <div class="smoke"></div>
-    `;
-    candle.addEventListener('click', () => blowOutSingleCandle(candle));
-    row.appendChild(candle);
-  }
-}
-
-function blowOutSingleCandle(candleEl) {
-  if (candleEl.classList.contains('blown')) return;
-  candleEl.classList.add('blown');
-  musicBox.playBellNote(783.99 + Math.random() * 250, 0.35, 0.07);
-  checkAllCandlesBlown();
-}
-
-function blowOutAllCandles() {
-  const candles = document.querySelectorAll('#candles-row .candle');
-  candles.forEach((c, idx) => {
-    setTimeout(() => {
-      c.classList.add('blown');
-      if (idx === candles.length - 1) checkAllCandlesBlown();
-    }, idx * 110);
-  });
-}
-
-function checkAllCandlesBlown() {
-  const remaining = document.querySelectorAll('#candles-row .candle:not(.blown)');
-  if (remaining.length === 0) {
-    const banner = document.getElementById('wish-revealed-banner');
-    banner.classList.add('active');
-    musicBox.playSparkleChord();
-    fireworks.grandSalute();
-  }
-}
-
-let micStream = null;
-async function enableMicBlowDetection() {
-  const micBtn = document.getElementById('btn-mic-blow');
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    blowOutAllCandles();
-    return;
-  }
-
-  try {
-    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    micBtn.textContent = '🎙️ Blow Gently Into Mic Now...';
-
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const source = audioCtx.createMediaStreamSource(micStream);
-    const analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 256;
-    source.connect(analyser);
-
-    const data = new Uint8Array(analyser.frequencyBinCount);
-
-    const checkVolume = () => {
-      if (!micStream) return;
-      analyser.getByteFrequencyData(data);
-      const avg = data.reduce((a, b) => a + b, 0) / data.length;
-
-      if (avg > 48) {
-        blowOutAllCandles();
-        micStream.getTracks().forEach((t) => t.stop());
-        micStream = null;
-        micBtn.textContent = '✨ Candles Blown! ✨';
-        audioCtx.close();
-        return;
-      }
-      requestAnimationFrame(checkVolume);
-    };
-
-    checkVolume();
-  } catch (err) {
-    // Fallback if mic permission declined in sandbox/browser
-    blowOutAllCandles();
-  }
-}
-
-/* ============================================================================
-   8. Visitor Wishes Wall (Merged Config + Visitor Submissions)
-   ============================================================================ */
-function getLocalVisitorWishes() {
-  try {
-    return JSON.parse(localStorage.getItem(LOCAL_WISHES_KEY) || '[]');
-  } catch {
-    return [];
-  }
-}
-
-function renderWishesList(baseItems) {
-  const grid = document.getElementById('wishes-grid');
-  const visitorItems = getLocalVisitorWishes();
-  const combined = [...baseItems, ...visitorItems];
-
-  grid.innerHTML = combined
-    .map((w) => {
-      const initial = (w.author || 'G').trim().charAt(0).toUpperCase();
-      return `
-      <div class="wish-card">
-        <p class="wish-msg">"${escapeHtml(w.message)}"</p>
-        <div class="wish-author-row">
-          <div class="wish-avatar">${escapeHtml(initial)}</div>
-          <div class="wish-author-meta">
-            <strong>${escapeHtml(w.author)}</strong>
-            <span>${escapeHtml(w.relation || 'Celebration Guest')}</span>
-          </div>
-        </div>
-      </div>`;
-    })
+  // Populate 24-Page Dropdown & Number Pills
+  const select = document.getElementById('page-jump-select');
+  const strip = document.getElementById('page-pills-strip');
+  select.innerHTML = CONFIG.pages
+    .map((p) => `<option value="${p.id}">Page ${String(p.id).padStart(2, '0')} / 24 — ${escapeHtml(p.title)}</option>`)
     .join('');
-}
+  strip.innerHTML = CONFIG.pages
+    .map((p) => `<button type="button" class="page-pill" data-p="${p.id}" title="${escapeHtml(p.title)}">${p.id}</button>`)
+    .join('');
 
-/* ============================================================================
-   9. Event Listeners & Lifecycle Initialization
-   ============================================================================ */
-document.addEventListener('DOMContentLoaded', async () => {
-  const { config, source } = await loadSiteConfig();
-  renderSite(config, source);
-  initAmbientCanvas(config.meta?.theme);
-
-  // Scroll Reveal Observer
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    },
-    { threshold: 0.14 }
-  );
-  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-  // Music Toggle Button
-  const musicBtn = document.getElementById('music-toggle-btn');
-  const musicLabel = document.getElementById('music-btn-label');
-  musicBtn.addEventListener('click', () => {
-    const playing = musicBox.toggle();
-    musicBtn.classList.toggle('playing', playing);
-    musicLabel.textContent = playing ? 'Pause Melody' : 'Play Melody';
+  select.addEventListener('change', () => {
+    renderPage(Number(select.value));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  strip.querySelectorAll('.page-pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      renderPage(Number(pill.dataset.p));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   });
 
-  // Fireworks Trigger Button
-  document.getElementById('celebrate-now-btn').addEventListener('click', () => {
-    musicBox.playSparkleChord();
-    fireworks.grandSalute();
+  document.getElementById('btn-prev-page').addEventListener('click', () => {
+    const prev = currentPageNum > 1 ? currentPageNum - 1 : CONFIG.pages.length;
+    renderPage(prev);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-
-  // Envelope Wax Seal Unveil
-  const envelopeBox = document.getElementById('luxury-envelope');
-  const envelopeOverlay = document.getElementById('envelope-overlay');
-  envelopeBox.addEventListener('click', () => {
-    if (envelopeBox.classList.contains('opening')) return;
-    envelopeBox.classList.add('opening');
-    musicBox.playSparkleChord();
-
-    if (APP_CONFIG?.meta?.theme?.enableMusic !== false) {
-      setTimeout(() => {
-        musicBox.startMelody();
-        musicBtn.classList.add('playing');
-        musicLabel.textContent = 'Pause Melody';
-      }, 650);
-    }
-
-    setTimeout(() => {
-      envelopeOverlay.classList.add('opened');
-      fireworks.grandSalute();
-    }, 1050);
+  document.getElementById('btn-next-page').addEventListener('click', () => {
+    const next = currentPageNum < CONFIG.pages.length ? currentPageNum + 1 : 1;
+    renderPage(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-
-  // Cake Controls
-  document.getElementById('btn-blow-all').addEventListener('click', () => blowOutAllCandles());
-  document.getElementById('btn-mic-blow').addEventListener('click', () => enableMicBlowDetection());
-  document.getElementById('btn-relight').addEventListener('click', () => {
-    renderCandles(Number(APP_CONFIG?.cake?.candleCount) || 5);
-  });
-
-  // Gift Box Unwrap
-  const giftBox = document.getElementById('gift-box-interactive');
-  const giftReveal = document.getElementById('gift-reveal-card');
-  giftBox.addEventListener('click', () => {
-    if (giftBox.classList.contains('unwrapped')) return;
-    giftBox.classList.add('unwrapped');
-    giftReveal.classList.add('active');
-    musicBox.playSparkleChord();
-    const rect = giftBox.getBoundingClientRect();
-    fireworks.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 95);
-  });
-
-  // Visitor Wish Submission
-  const wishForm = document.getElementById('visitor-wish-form');
-  wishForm.addEventListener('submit', (e) => {
+  document.getElementById('brand-home-link').addEventListener('click', (e) => {
     e.preventDefault();
-    const author = document.getElementById('wish-input-name').value.trim();
-    const relation = document.getElementById('wish-input-relation').value.trim();
-    const message = document.getElementById('wish-input-message').value.trim();
-    if (!author || !message) return;
-
-    const current = getLocalVisitorWishes();
-    current.push({
-      id: `vw-${Date.now()}`,
-      author,
-      relation: relation || 'Friend',
-      message
-    });
-    localStorage.setItem(LOCAL_WISHES_KEY, JSON.stringify(current));
-    renderWishesList(APP_CONFIG?.wishesWall?.items || []);
-    wishForm.reset();
-    musicBox.playSparkleChord();
-    fireworks.burst(window.innerWidth / 2, window.innerHeight * 0.6, 60);
+    renderPage(1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // Clear local preview button
-  const resetPreviewBtn = document.getElementById('clear-local-preview-btn');
-  if (resetPreviewBtn) {
-    resetPreviewBtn.addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEY);
-      window.location.reload();
-    });
-  }
+  // Music & Fireworks Header Buttons
+  const musicBtn = document.getElementById('btn-music-toggle');
+  musicBtn.addEventListener('click', () => {
+    const on = sfx.toggleMusic();
+    musicBtn.textContent = on ? '⏸ Pause' : '🎵 Music';
+  });
+  document.getElementById('btn-fireworks-burst').addEventListener('click', () => {
+    sfx.fanfare();
+    fireworks.salute();
+  });
+
+  // Read initial hash (#page-1 .. #page-24)
+  const hashMatch = window.location.hash.match(/#page-(\d+)/);
+  const startPage = hashMatch ? Number(hashMatch[1]) : 1;
+  renderPage(startPage);
+
+  window.addEventListener('hashchange', () => {
+    const m = window.location.hash.match(/#page-(\d+)/);
+    if (m && Number(m[1]) !== currentPageNum) {
+      renderPage(Number(m[1]));
+    }
+  });
 });
