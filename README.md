@@ -1,49 +1,28 @@
-# Aik-Din — 24-Page Interactive Birthday Celebration for A---A
+# Aik-Din — A Celebration In Twenty-Four Chapters
 
-A grand, long-scroll celebration website built exclusively for **A---A**, using **only 5 colors**:
-**Red `#D90429` · Black `#080808` · White `#FFFFFF` · Green `#008751` · Gold `#D4AF37`**.
+A fully animated, long-form celebration site made for **A---A**, in **Red, Black and White** with **Green and Gold** as accents.
 
-- 🌐 **Live site:** https://a1infinitynexus.github.io/Aik-Din/
-- ⚙️ **Admin Studio:** https://a1infinitynexus.github.io/Aik-Din/admin.html (PIN `1234`)
+- **Site:** https://a1infinitynexus.github.io/Aik-Din/
+- **Control Room (admin):** https://a1infinitynexus.github.io/Aik-Din/admin-panel-aikdin.html — PIN `1234`
+- (`admin.html` redirects there for older bookmarks.)
 
-## First visit flow
+## Entry flow
+1. **Passcode** (default `2026`) — changeable in the Control Room.
+2. **The sealed letter** — the website lives inside it.
+3. **Twenty-four chapters**, each one long and different.
 
-1. **Passcode screen** — the “first password” (default `2026`, changeable in Admin).
-2. **Sealed letter** — a letter written for A---A; *the whole website lives inside it*.
-3. **The celebration** — the long interactive pages open after pressing the letter's button.
+## What every chapter has
+- Animated hero with badge, title, date line and subtitle
+- An **interactive module** (one of 18 types: cake ceremony, sealed decree, galleries, video rooms, guestbook, quiz, and nine arcade games)
+- A five-paragraph editorial story with a drop cap
+- A royal quote banner, an optional timeline, and optional "details" facts
+- A gallery of cakes / photographs / videos — every image opens full screen
+- End-of-chapter **Previous / Next** plus a 1–24 chapter dot strip (nothing in the header)
 
-## What's inside
+## Animation layer
+Animated aurora background, scroll progress bar, scroll-reveal sections, floating SVG crest logo, transparent glass balloons that drift above content on every chapter and can be popped, fireworks canvas, candle flicker, card hover lifts.
 
-| Feature | Details |
-| --- | --- |
-| Long editorial pages | `#page-1` … `#page-24`, styled after A1InfinityNexus.com: white background, Times headline with red italic second line, full-width sections and tidy 24px gutters |
-| One date, everywhere | Admin has a single *Birthday Day / Month / Year* control — every headline, badge, letter line and countdown follows it automatically |
-| Windows Screensaver balloons | Glossy 3D radial-shaded balloons float, bounce and collide on **all 24 pages** — click one to pop it with sparkles |
-| Games & ceremonies | Balloon Pop Frenzy, Memory Match, Cake & Gift Catcher, 5-Color Spin Wheel, Aik-Din Quiz, Ignite 24 Candles, Word Unscramble, Royal Piano + candle blow-out, Gift Vault, 24 Blessings, Guestbook, Grand Finale |
-| Cakes, photos & videos | Every page carries cake photography and/or video media |
-| Clickable images | Every image opens a full-screen lightbox |
-| Admin Panel placement | **No Admin link in the public header** — it lives only in the bottom footer |
-| No number strip | The public header has only Brand · Previous · Page x / y · Next · Music · Salute |
-| Smart media paste | In Admin, paste **any** link (JPG/PNG/WebP, MP4/WebM/MOV, YouTube, Shorts, Vimeo) and the site auto-detects and renders it as an image or a video, with a live badge + preview |
-| GitHub sync | Admin pushes `data/config.json` straight to `A1InfinityNexus/Aik-Din` via the GitHub contents API — no server, no cost |
+## Admin (Control Room)
+Edits **everything**: logo/wordmark/recipient, tab title, footer line, one birthday date (day/month/year) that drives every headline, letter text and countdown, passcode, balloon & animation settings, the five palette colours, admin PIN, and per chapter: type, accent, badge, title, subtitle, story heading, paragraphs, quote, timeline steps, facts, and any number of media items (paste any link — image, MP4/WebM, YouTube, Shorts, Vimeo — or upload a file). Changes save locally for instant preview, export to JSON, or push straight to GitHub with one click.
 
-## Structure
-
-```
-index.html            public 24-page site
-admin.html            Admin Studio (footer-linked only)
-assets/style.css      A1InfinityNexus-style public stylesheet (Red/White/Black lead, Green/Gold accents)
-assets/app.js         24-page engine, balloon screensaver, lightbox, games, media auto-detect
-assets/admin.css      5-color admin stylesheet
-assets/admin.js       Admin logic (aik_din_config_v2), auto-detect, GitHub push
-data/config.json      all content for meta + pages[0..23]
-```
-
-## Editing
-
-1. Open `admin.html`, unlock with PIN `1234`.
-2. Edit any of the 24 pages, paste image/video links, tweak balloons and palette.
-3. **Save Changes** stores locally as a draft (`aik_din_config_v2`) for instant preview.
-4. Add your GitHub PAT in the *GitHub Direct Push* tab and press **Save & Push** to publish to the live site (~1 minute for GitHub Pages to rebuild).
-
-Keys used by both app and admin: `aik_din_config_v2` (config draft), `aik_din_wishes_v2` (guestbook).
+Files: `index.html`, `admin-panel-aikdin.html`, `assets/{style,admin}.css`, `assets/{app,admin}.js`, `assets/logo.svg`, `data/config.json`.

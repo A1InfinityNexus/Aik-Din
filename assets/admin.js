@@ -1,391 +1,362 @@
 /**
- * ============================================================================
- * Aik-Din — 24-Page Admin Control Studio
- * Manages the SAME schema as assets/app.js:
- *   STORAGE_KEY  = 'aik_din_config_v2'
- * Strict 5-Color Palette: Red, Black, White, Green, Gold
- * Smart Media Manager: paste ANY link -> auto-detect Image / Video / YouTube
- * ============================================================================
+ * Aik-Din Control Room — full editing for every part of the site.
+ * Reads/writes the same config the public site uses.
  */
-
-const STORAGE_KEY = 'aik_din_config_v2';
-const GH_SETTINGS_KEY = 'aik_din_github_sync_v2';
-const SESSION_UNLOCK_KEY = 'aik_din_admin_unlocked_v2';
+const STORAGE_KEY = 'aik_din_config_v3';
+const GH_KEY = 'aik_din_github_v3';
+const UNLOCK_KEY = 'aik_din_admin_unlocked_v3';
 
 let state = null;
-let activePageIndex = 0;
+let pageIndex = 0;
 
-/* ---------------------------------------------------------------------------
-   Helpers
-   --------------------------------------------------------------------------- */
-function showToast(message) {
-  const toast = document.getElementById('admin-toast');
-  toast.textContent = message;
-  toast.classList.add('show');
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => toast.classList.remove('show'), 2800);
+const TYPES = [
+  ['hero', 'Hero + countdown'],
+  ['envelope', 'Sealed decree (click to open)'],
+  ['letter-page', 'Letter / note page'],
+  ['cake-ceremony', 'Cake + candles ceremony'],
+  ['gallery-page', 'Photo gallery'],
+  ['video-page', 'Video screening'],
+  ['list-page', 'Editorial list'],
+  ['quiz-page', 'Quiz game'],
+  ['game-balloon', 'Game: balloon pop'],
+  ['game-memory', 'Game: memory match'],
+  ['game-catcher', 'Game: cake catcher'],
+  ['game-wheel', 'Game: spin wheel'],
+  ['game-candles', 'Game: light the candles'],
+  ['game-piano', 'Game: royal piano'],
+  ['game-scramble', 'Game: word scramble'],
+  ['game-vault', 'Game: gift vault'],
+  ['guestbook-page', 'Guestbook'],
+  ['finale', 'Fireworks finale']
+];
+
+const $ = (id) => document.getElementById(id);
+
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), 2400);
 }
 
-function escapeAttr(s) {
-  return String(s == null ? '' : s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+function esc(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function encodeBase64Unicode(str) {
+function b64(str) {
   return btoa(unescape(encodeURIComponent(str)));
 }
 
-/** Same auto-detector as the public site so previews always match. */
-function detectMediaType(rawUrl) {
-  const url = String(rawUrl || '').trim();
-  if (!url) return { kind: 'image', label: '🖼️ IMAGE', badge: 'badge-img' };
-
-  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
-  if (yt) {
-    return {
-      kind: 'iframe',
-      label: '🎬 YOUTUBE VIDEO',
-      badge: 'badge-vid',
-      src: `https://www.youtube.com/embed/${yt[1]}?rel=0`
-    };
+function detect(url) {
+  const u = String(url || '').trim();
+  if (!u) return { kind: 'img', label: 'IMAGE', cls: 'img' };
+  if (/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i.test(u)) {
+    const id = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i)[1];
+    return { kind: 'iframe', label: 'YOUTUBE', cls: 'vid', src: `https://www.youtube.com/embed/${id}?rel=0` };
   }
-  const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
-  if (vm) {
-    return {
-      kind: 'iframe',
-      label: '🎬 VIMEO VIDEO',
-      badge: 'badge-vid',
-      src: `https://player.vimeo.com/video/${vm[1]}`
-    };
-  }
-  if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) || /^data:video\//i.test(url)) {
-    return { kind: 'video', label: '🎬 VIDEO FILE', badge: 'badge-vid', src: url };
-  }
-  return { kind: 'image', label: '🖼️ IMAGE', badge: 'badge-img', src: url };
+  const vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+  if (vm) return { kind: 'iframe', label: 'VIMEO', cls: 'vid', src: `https://player.vimeo.com/video/${vm[1]}` };
+  if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u) || /^data:video\//i.test(u)) return { kind: 'video', label: 'VIDEO', cls: 'vid', src: u };
+  return { kind: 'img', label: 'IMAGE', cls: 'img', src: u };
 }
 
-/* ---------------------------------------------------------------------------
-   Load config (local draft first, then data/config.json)
-   --------------------------------------------------------------------------- */
-async function fetchInitialConfig() {
+/* ---------------- load ---------------- */
+async function loadConfig() {
   const local = localStorage.getItem(STORAGE_KEY);
   if (local) {
-    try {
-      return JSON.parse(local);
-    } catch (e) {
-      /* ignore corrupted draft */
-    }
+    try { return JSON.parse(local); } catch (e) { /* ignore */ }
   }
   try {
     const res = await fetch(`data/config.json?t=${Date.now()}`);
     if (res.ok) return await res.json();
-  } catch (e) {
-    /* offline */
-  }
-  return {
-    meta: {
-      siteName: 'Aik-Din',
-      siteTitle: 'Aik-Din — 24-Page Celebration for A---A',
-      recipientName: 'A---A',
-      adminPin: '1234',
-      privateSiteGate: { enabled: false, accessPin: '2026' },
-      palette: { red: '#D90429', black: '#080808', white: '#FFFFFF', green: '#008751', gold: '#D4AF37' },
-      balloons: { enabled: true, count: 14, speed: 1, poppable: true },
-      birthdayDay: 25,
-      birthdayMonth: 'December',
-      birthdayDate: '2026-12-25T00:00:00',
-      letterTitle: 'A Sealed Letter For A---A',
-      letterBody: '',
-      letterButton: 'Open the Celebration →',
-      footerText: 'Aik-Din • Crafted Exclusively For A---A'
-    },
-    pages: []
-  };
+  } catch (e) { /* offline */ }
+  return { meta: {}, pages: [] };
 }
 
-/* ---------------------------------------------------------------------------
-   Global fields <-> state
-   --------------------------------------------------------------------------- */
-function bindStateToInputs() {
+/* ---------------- global bindings ---------------- */
+function bindGlobals() {
   const m = state.meta || (state.meta = {});
   const pal = m.palette || (m.palette = {});
   const bal = m.balloons || (m.balloons = {});
+  const anim = m.animations || (m.animations = {});
   const gate = m.privateSiteGate || (m.privateSiteGate = {});
 
-  document.getElementById('g-site-name').value = m.siteName || 'Aik-Din';
-  document.getElementById('g-recipient').value = m.recipientName || 'A---A';
-  document.getElementById('g-site-title').value = m.siteTitle || '';
-  document.getElementById('g-footer-text').value = m.footerText || '';
+  $('g-siteName').value = m.siteName || 'Aik-Din';
+  $('g-logoWordmark').value = m.logoWordmark || 'Aik-Din';
+  $('g-logoUrl').value = m.logoUrl || 'assets/logo.svg';
+  $('logo-preview').src = m.logoUrl || 'assets/logo.svg';
+  $('g-recipientName').value = m.recipientName || 'A---A';
+  $('g-siteTitle').value = m.siteTitle || '';
+  $('g-footerText').value = m.footerText || '';
 
-  document.getElementById('g-bday-day').value = m.birthdayDay || 25;
-  document.getElementById('g-bday-month').value = m.birthdayMonth || 'December';
-  const yearFromDate = m.birthdayDate ? Number(String(m.birthdayDate).slice(0, 4)) : new Date().getFullYear();
-  document.getElementById('g-bday-year').value = yearFromDate || new Date().getFullYear();
+  $('g-birthdayDay').value = m.birthdayDay || 25;
+  $('g-birthdayMonth').value = m.birthdayMonth || 'December';
+  $('g-year').value = m.birthdayDate ? Number(String(m.birthdayDate).slice(0, 4)) : new Date().getFullYear();
 
-  document.getElementById('g-letter-title').value = m.letterTitle || '';
-  document.getElementById('g-letter-body').value = m.letterBody || '';
-  document.getElementById('g-letter-button').value = m.letterButton || 'Open the Celebration →';
-  document.getElementById('s-vip-pin-2').value = m.privateSiteGate?.accessPin || '2026';
-  document.getElementById('s-vip-enabled-2').value = m.privateSiteGate?.enabled ? 'yes' : 'no';
+  $('g-gatePin').value = gate.accessPin || '2026';
+  $('g-gateEnabled').value = gate.enabled ? 'yes' : 'no';
+  $('g-letterTitle').value = m.letterTitle || '';
+  $('g-letterBody').value = m.letterBody || '';
+  $('g-letterButton').value = m.letterButton || 'Open the Celebration →';
 
-  document.getElementById('g-balloons-enabled').checked = bal.enabled !== false;
-  document.getElementById('g-balloons-pop').checked = bal.poppable !== false;
-  document.getElementById('g-balloons-count').value = bal.count != null ? bal.count : 14;
-  document.getElementById('g-balloons-speed').value = bal.speed != null ? bal.speed : 1;
+  $('g-balloonsEnabled').checked = bal.enabled !== false;
+  $('g-balloonsPoppable').checked = bal.poppable !== false;
+  $('g-balloonsCount').value = bal.count || 12;
+  $('g-balloonsSpeed').value = bal.speed || 0.9;
+  $('g-animEnabled').checked = anim.enabled !== false;
+  $('g-animIntensity').value = anim.intensity || 'rich';
 
-  document.getElementById('c-red').value = pal.red || '#D90429';
-  document.getElementById('c-black').value = pal.black || '#080808';
-  document.getElementById('c-white').value = pal.white || '#FFFFFF';
-  document.getElementById('c-green').value = pal.green || '#008751';
-  document.getElementById('c-gold').value = pal.gold || '#D4AF37';
+  $('c-red').value = pal.red || '#D90429';
+  $('c-black').value = pal.black || '#080808';
+  $('c-white').value = pal.white || '#FFFFFF';
+  $('c-green').value = pal.green || '#008751';
+  $('c-gold').value = pal.gold || '#D4AF37';
 
-  document.getElementById('s-admin-pin').value = m.adminPin || '1234';
+  $('g-adminPin').value = m.adminPin || '1234';
 
-  const gh = JSON.parse(localStorage.getItem(GH_SETTINGS_KEY) || '{}');
-  if (gh.owner) document.getElementById('gh-owner').value = gh.owner;
-  if (gh.repo) document.getElementById('gh-repo').value = gh.repo;
-  if (gh.branch) document.getElementById('gh-branch').value = gh.branch;
-  if (gh.token) document.getElementById('gh-token').value = gh.token;
+  const gh = JSON.parse(localStorage.getItem(GH_KEY) || '{}');
+  $('gh-owner').value = gh.owner || 'A1InfinityNexus';
+  $('gh-repo').value = gh.repo || 'Aik-Din';
+  $('gh-branch').value = gh.branch || 'main';
+  $('gh-token').value = gh.token || '';
 
-  buildPageSelector();
-  loadActivePageIntoForm();
+  buildSelector();
+  renderPageEditor();
 }
 
-function collectGlobalInputs() {
+function collectGlobals() {
   const m = state.meta || (state.meta = {});
-  m.siteName = document.getElementById('g-site-name').value.trim() || 'Aik-Din';
-  m.recipientName = document.getElementById('g-recipient').value.trim() || 'A---A';
-  m.siteTitle = document.getElementById('g-site-title').value.trim();
-  m.footerText = document.getElementById('g-footer-text').value.trim();
+  m.siteName = $('g-siteName').value.trim() || 'Aik-Din';
+  m.logoWordmark = $('g-logoWordmark').value.trim() || m.siteName;
+  m.logoUrl = $('g-logoUrl').value.trim() || 'assets/logo.svg';
+  m.recipientName = $('g-recipientName').value.trim() || 'A---A';
+  m.siteTitle = $('g-siteTitle').value.trim();
+  m.footerText = $('g-footerText').value.trim();
 
-  const day = Math.max(1, Math.min(31, Number(document.getElementById('g-bday-day').value) || 25));
-  const month = document.getElementById('g-bday-month').value || 'December';
-  const year = Number(document.getElementById('g-bday-year').value) || new Date().getFullYear();
-  const monthIdx = new Date(`${month} 1, ${year}`).getMonth();
+  const day = Math.max(1, Math.min(31, Number($('g-birthdayDay').value) || 25));
+  const month = $('g-birthdayMonth').value || 'December';
+  const year = Number($('g-year').value) || new Date().getFullYear();
+  const mIdx = new Date(`${month} 1, ${year}`).getMonth();
   const pad = (n) => String(n).padStart(2, '0');
 
   m.birthdayDay = day;
   m.birthdayMonth = month;
-  m.birthdayDate = `${year}-${pad(monthIdx + 1)}-${pad(day)}T00:00:00`;
+  m.birthdayDate = `${year}-${pad(mIdx + 1)}-${pad(day)}T00:00:00`;
 
-  m.letterTitle = document.getElementById('g-letter-title').value.trim();
-  m.letterBody = document.getElementById('g-letter-body').value;
-  m.letterButton = document.getElementById('g-letter-button').value.trim() || 'Open the Celebration →';
+  m.privateSiteGate = { enabled: $('g-gateEnabled').value === 'yes', accessPin: $('g-gatePin').value.trim() || '2026' };
+  m.letterTitle = $('g-letterTitle').value.trim();
+  m.letterBody = $('g-letterBody').value;
+  m.letterButton = $('g-letterButton').value.trim();
 
-  m.balloons = m.balloons || {};
-  m.balloons.enabled = document.getElementById('g-balloons-enabled').checked;
-  m.balloons.poppable = document.getElementById('g-balloons-pop').checked;
-  m.balloons.count = Math.max(5, Math.min(28, Number(document.getElementById('g-balloons-count').value) || 14));
-  m.balloons.speed = Math.max(0.4, Math.min(3, Number(document.getElementById('g-balloons-speed').value) || 1));
+  m.balloons = {
+    enabled: $('g-balloonsEnabled').checked,
+    poppable: $('g-balloonsPoppable').checked,
+    count: Math.max(5, Math.min(28, Number($('g-balloonsCount').value) || 12)),
+    speed: Math.max(0.4, Math.min(3, Number($('g-balloonsSpeed').value) || 0.9))
+  };
+  m.animations = { enabled: $('g-animEnabled').checked, intensity: $('g-animIntensity').value };
 
   m.palette = {
-    red: document.getElementById('c-red').value,
-    black: document.getElementById('c-black').value,
-    white: document.getElementById('c-white').value,
-    green: document.getElementById('c-green').value,
-    gold: document.getElementById('c-gold').value
+    red: $('c-red').value,
+    black: $('c-black').value,
+    white: $('c-white').value,
+    green: $('c-green').value,
+    gold: $('c-gold').value
   };
-
-  m.adminPin = document.getElementById('s-admin-pin').value.trim() || '1234';
-  m.privateSiteGate = {
-    enabled: document.getElementById('s-vip-enabled-2').value === 'yes',
-    accessPin: document.getElementById('s-vip-pin-2').value.trim() || '2026'
-  };
+  m.adminPin = $('g-adminPin').value.trim() || '1234';
 }
 
-/* ---------------------------------------------------------------------------
-   Per-page editing (1 of 24)
-   --------------------------------------------------------------------------- */
-function buildPageSelector() {
-  const sel = document.getElementById('admin-page-selector');
-  const pages = state.pages || [];
-  sel.innerHTML = pages
-    .map(
-      (p, i) =>
-        `<option value="${i}">Page ${String(i + 1).padStart(2, '0')} / ${pages.length} — ${escapeAttr(
-          p.title || 'Untitled'
-        )}</option>`
-    )
+/* ---------------- chapter editor ---------------- */
+function buildSelector() {
+  const sel = $('page-selector');
+  sel.innerHTML = state.pages
+    .map((p, i) => `<option value="${i}">${String(i + 1).padStart(2, '0')} — ${esc(p.title || 'Untitled')}</option>`)
     .join('');
-  sel.value = String(activePageIndex);
+  sel.value = String(pageIndex);
 }
 
-function loadActivePageIntoForm() {
-  const page = (state.pages || [])[activePageIndex];
-  if (!page) return;
+function renderPageEditor() {
+  const page = state.pages[pageIndex];
+  if (!page) { $('page-editor').innerHTML = '<p class="muted">No chapters in config.</p>'; return; }
+  page.media = page.media || [];
+  page.paragraphs = page.paragraphs || [];
 
-  document.getElementById('p-badge').value = page.badge || `PAGE ${String(activePageIndex + 1).padStart(2, '0')} / ${state.pages.length}`;
-  document.getElementById('p-accent').value = page.accent || 'gold';
-  document.getElementById('p-title').value = page.title || '';
-  document.getElementById('p-subtitle').value = page.subtitle || '';
-  document.getElementById('p-story-title').value = page.storyTitle || '';
-  document.getElementById('p-paragraphs').value = (page.paragraphs || []).join('\n\n');
-  document.getElementById('p-quote').value = page.quote || '';
+  $('page-editor').innerHTML = `
+    <div class="grid2">
+      <div class="field">
+        <label>Interactive module type</label>
+        <select id="pe-type" class="select">
+          ${TYPES.map(([v, l]) => `<option value="${v}" ${page.type === v ? 'selected' : ''}>${l}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field">
+        <label>Accent colour</label>
+        <select id="pe-accent" class="select">
+          ${['gold', 'red', 'green'].map((a) => `<option value="${a}" ${page.accent === a ? 'selected' : ''}>${a}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Badge / kicker</label><input id="pe-badge" class="input" type="text" value="${esc(page.badge)}" /></div>
+    <div class="field"><label>Title</label><input id="pe-title" class="input" type="text" value="${esc(page.title)}" /></div>
+    <div class="field"><label>Subtitle</label><textarea id="pe-subtitle" class="textarea">${esc(page.subtitle)}</textarea></div>
+    <div class="field"><label>Story heading</label><input id="pe-storyTitle" class="input" type="text" value="${esc(page.storyTitle)}" /></div>
+    <div class="field">
+      <label>Story paragraphs — one per line</label>
+      <textarea id="pe-paragraphs" class="textarea" style="min-height:190px;">${esc(page.paragraphs.join('\n'))}</textarea>
+    </div>
+    <div class="field"><label>Quote</label><input id="pe-quote" class="input" type="text" value="${esc(page.quote)}" /></div>
 
-  renderPageMediaList();
+    <div class="field">
+      <label>Timeline steps (label + description)</label>
+      <div id="pe-timeline"></div>
+      <button class="btn outline" id="pe-add-timeline" type="button">+ Add step</button>
+    </div>
+
+    <div class="field">
+      <label>Details / facts (one per line)</label>
+      <textarea id="pe-facts" class="textarea" style="min-height:90px;">${esc((page.funFacts || []).join('\n'))}</textarea>
+    </div>
+
+    <div class="field">
+      <label>Media — paste any image, MP4/WebM, YouTube, Shorts or Vimeo link</label>
+      <div id="pe-media"></div>
+      <button class="btn green" id="pe-add-media" type="button">+ Add media item</button>
+    </div>
+  `;
+
+  renderTimeline(); renderMedia(); bindPageEditor();
 }
 
-function collectActivePageFromForm() {
-  const page = (state.pages || [])[activePageIndex];
-  if (!page) return;
+function renderTimeline() {
+  const page = state.pages[pageIndex];
+  page.timeline = page.timeline || [];
+  const wrap = $('pe-timeline');
+  wrap.innerHTML = page.timeline
+    .map((t, i) => `
+      <div class="row-item">
+        <input class="input" data-tl-a="${i}" value="${esc(t[0])}" placeholder="Label" />
+        <input class="input" data-tl-b="${i}" value="${esc(t[1])}" placeholder="Description" />
+        <button class="del-btn" data-tl-del="${i}" type="button">✕</button>
+      </div>`)
+    .join('');
 
-  page.badge = document.getElementById('p-badge').value.trim();
-  page.accent = document.getElementById('p-accent').value;
-  page.title = document.getElementById('p-title').value.trim() || `Page ${activePageIndex + 1}`;
-  page.subtitle = document.getElementById('p-subtitle').value.trim();
-  page.storyTitle = document.getElementById('p-story-title').value.trim();
-  page.paragraphs = document
-    .getElementById('p-paragraphs')
-    .value.split(/\n\s*\n/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-  page.quote = document.getElementById('p-quote').value.trim();
+  wrap.querySelectorAll('[data-tl-a]').forEach((el) => el.addEventListener('input', (e) => {
+    state.pages[pageIndex].timeline[Number(e.target.dataset.tlA)][0] = e.target.value;
+  }));
+  wrap.querySelectorAll('[data-tl-b]').forEach((el) => el.addEventListener('input', (e) => {
+    state.pages[pageIndex].timeline[Number(e.target.dataset.tlB)][1] = e.target.value;
+  }));
+  wrap.querySelectorAll('[data-tl-del]').forEach((el) => el.addEventListener('click', (e) => {
+    state.pages[pageIndex].timeline.splice(Number(e.target.dataset.tlDel), 1);
+    renderTimeline();
+  }));
 }
 
-/* ---------------------------------------------------------------------------
-   Smart Media Manager with live Image / Video auto-detection
-   --------------------------------------------------------------------------- */
-function renderPageMediaList() {
-  const page = (state.pages || [])[activePageIndex];
-  const wrap = document.getElementById('page-media-list');
-  if (!page || !wrap) return;
-
-  const media = page.media || (page.media = []);
-
-  wrap.innerHTML = media
-    .map((item, i) => {
-      const det = detectMediaType(item.url);
-      let preview = `<div style="padding:22px;text-align:center;color:var(--c-gold);border:1px dashed var(--c-gold);border-radius:12px;">Paste a link below — an <strong>Image</strong> or <strong>Video</strong> preview will appear here instantly.</div>`;
-      if (item.url) {
-        if (det.kind === 'iframe') {
-          preview = `<iframe src="${escapeAttr(det.src)}" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;" allowfullscreen></iframe>`;
-        } else if (det.kind === 'video') {
-          preview = `<video src="${escapeAttr(det.src)}" controls preload="metadata" style="width:100%;max-height:260px;background:#000;border-radius:12px;"></video>`;
-        } else {
-          preview = `<img src="${escapeAttr(det.src)}" alt="preview" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;border:1px solid var(--c-gold);" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div style="display:none;padding:14px;text-align:center;color:var(--c-red);font-weight:700;">⚠️ Link could not load as an image — check the URL.</div>`;
-        }
+function renderMedia() {
+  const page = state.pages[pageIndex];
+  const wrap = $('pe-media');
+  wrap.innerHTML = page.media
+    .map((m, i) => {
+      const d = detect(m.url);
+      let preview = '<p class="tiny">Paste a link to see a live preview.</p>';
+      if (m.url) {
+        if (d.kind === 'iframe') preview = `<iframe src="${esc(d.src)}" allowfullscreen></iframe>`;
+        else if (d.kind === 'video') preview = `<video src="${esc(d.src)}" controls preload="metadata"></video>`;
+        else preview = `<img src="${esc(d.src)}" alt="preview" onerror="this.style.opacity=.3" />`;
       }
-
       return `
-      <div class="media-editor-item" data-media-idx="${i}">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
-          <span class="auto-type-badge ${det.badge}">${det.label}</span>
-          <button type="button" class="btn btn-red" data-del-media="${i}" style="padding:6px 14px;font-size:0.75rem;">✕ Remove</button>
+      <div class="media-item">
+        <div class="media-head">
+          <span class="badge ${d.cls}">${d.label}</span>
+          <button class="del-btn" data-media-del="${i}" type="button">Remove</button>
         </div>
-
-        <div class="field">
-          <label>Paste ANY Link (Image · MP4/WebM · YouTube · Shorts · Vimeo)</label>
-          <input type="text" class="input" data-media-url="${i}" value="${escapeAttr(item.url || '')}"
-                 placeholder="https://... .jpg / .mp4 / youtube.com/watch?v=..." />
+        <div class="field"><label>Link</label><input class="input" data-media-url="${i}" value="${esc(m.url)}" placeholder="https://…" /></div>
+        <div class="grid2">
+          <div class="field"><label>Title</label><input class="input" data-media-title="${i}" value="${esc(m.title)}" /></div>
+          <div class="field"><label>Caption</label><input class="input" data-media-caption="${i}" value="${esc(m.caption)}" /></div>
         </div>
-
-        <div class="field-grid">
-          <div class="field">
-            <label>Media Title</label>
-            <input type="text" class="input" data-media-title="${i}" value="${escapeAttr(item.title || '')}" placeholder="Royal Cake for A---A" />
-          </div>
-          <div class="field">
-            <label>Caption</label>
-            <input type="text" class="input" data-media-caption="${i}" value="${escapeAttr(item.caption || '')}" placeholder="Click to view full-screen" />
-          </div>
-        </div>
-
-        <div style="margin-bottom:12px;">
-          <label style="display:block;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--c-gold);margin-bottom:6px;">Upload From Device (optional)</label>
-          <input type="file" accept="image/*,video/*" data-media-upload="${i}" style="color:var(--c-white);font-size:0.82rem;" />
-        </div>
-
-        <div class="media-preview-slot">${preview}</div>
+        <div class="field"><label>Or upload a file</label><input type="file" data-media-file="${i}" accept="image/*,video/*" /></div>
+        <div class="media-preview">${preview}</div>
       </div>`;
     })
     .join('');
 
-  bindMediaListEvents(wrap);
+  wrap.querySelectorAll('[data-media-url]').forEach((el) => el.addEventListener('input', (e) => {
+    const i = Number(e.target.dataset.mediaUrl);
+    state.pages[pageIndex].media[i].url = e.target.value.trim();
+    const d = detect(e.target.value);
+    const item = e.target.closest('.media-item');
+    const badge = item.querySelector('.badge');
+    badge.textContent = d.label;
+    badge.className = `badge ${d.cls}`;
+    const slot = item.querySelector('.media-preview');
+    if (!e.target.value.trim()) slot.innerHTML = '<p class="tiny">Paste a link to see a live preview.</p>';
+    else if (d.kind === 'iframe') slot.innerHTML = `<iframe src="${esc(d.src)}" allowfullscreen></iframe>`;
+    else if (d.kind === 'video') slot.innerHTML = `<video src="${esc(d.src)}" controls preload="metadata"></video>`;
+    else slot.innerHTML = `<img src="${esc(d.src)}" alt="preview" onerror="this.style.opacity=.3" />`;
+  }));
+  wrap.querySelectorAll('[data-media-title]').forEach((el) => el.addEventListener('input', (e) => {
+    state.pages[pageIndex].media[Number(e.target.dataset.mediaTitle)].title = e.target.value;
+  }));
+  wrap.querySelectorAll('[data-media-caption]').forEach((el) => el.addEventListener('input', (e) => {
+    state.pages[pageIndex].media[Number(e.target.dataset.mediaCaption)].caption = e.target.value;
+  }));
+  wrap.querySelectorAll('[data-media-file]').forEach((el) => el.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const i = Number(e.target.dataset.mediaFile);
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.pages[pageIndex].media[i].url = String(reader.result);
+      renderMedia();
+      toast('File attached');
+    };
+    reader.readAsDataURL(file);
+  }));
+  wrap.querySelectorAll('[data-media-del]').forEach((el) => el.addEventListener('click', (e) => {
+    state.pages[pageIndex].media.splice(Number(e.target.dataset.mediaDel), 1);
+    renderMedia();
+  }));
 }
 
-function bindMediaListEvents(wrap) {
-  wrap.querySelectorAll('[data-media-url]').forEach((input) => {
-    input.addEventListener('input', (e) => {
-      const i = Number(e.target.dataset.mediaUrl);
-      const val = e.target.value.trim();
-      state.pages[activePageIndex].media[i].url = val;
-
-      const itemEl = e.target.closest('.media-editor-item');
-      const badge = itemEl.querySelector('.auto-type-badge');
-      const det = detectMediaType(val);
-      badge.className = `auto-type-badge ${det.badge}`;
-      badge.textContent = det.label;
-
-      const slot = itemEl.querySelector('.media-preview-slot');
-      if (!val) {
-        slot.innerHTML = `<div style="padding:22px;text-align:center;color:var(--c-gold);border:1px dashed var(--c-gold);border-radius:12px;">Paste a link — preview appears instantly.</div>`;
-      } else if (det.kind === 'iframe') {
-        slot.innerHTML = `<iframe src="${escapeAttr(det.src)}" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;" allowfullscreen></iframe>`;
-      } else if (det.kind === 'video') {
-        slot.innerHTML = `<video src="${escapeAttr(det.src)}" controls preload="metadata" style="width:100%;max-height:260px;background:#000;border-radius:12px;"></video>`;
-      } else {
-        slot.innerHTML = `<img src="${escapeAttr(det.src)}" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;border:1px solid var(--c-gold);" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div style="display:none;padding:14px;text-align:center;color:var(--c-red);font-weight:700;">⚠️ Could not load as image — check the URL.</div>`;
-      }
-    });
+function bindPageEditor() {
+  const page = () => state.pages[pageIndex];
+  $('pe-type').addEventListener('change', (e) => { page().type = e.target.value; });
+  $('pe-accent').addEventListener('change', (e) => { page().accent = e.target.value; });
+  $('pe-badge').addEventListener('input', (e) => { page().badge = e.target.value; });
+  $('pe-title').addEventListener('input', (e) => { page().title = e.target.value; buildSelector(); });
+  $('pe-subtitle').addEventListener('input', (e) => { page().subtitle = e.target.value; });
+  $('pe-storyTitle').addEventListener('input', (e) => { page().storyTitle = e.target.value; });
+  $('pe-paragraphs').addEventListener('input', (e) => {
+    page().paragraphs = e.target.value.split('\n').map((s) => s.trim()).filter(Boolean);
   });
-
-  wrap.querySelectorAll('[data-media-title]').forEach((input) => {
-    input.addEventListener('input', (e) => {
-      state.pages[activePageIndex].media[Number(e.target.dataset.mediaTitle)].title = e.target.value;
-    });
+  $('pe-quote').addEventListener('input', (e) => { page().quote = e.target.value; });
+  $('pe-facts').addEventListener('input', (e) => {
+    page().funFacts = e.target.value.split('\n').map((s) => s.trim()).filter(Boolean);
   });
-
-  wrap.querySelectorAll('[data-media-caption]').forEach((input) => {
-    input.addEventListener('input', (e) => {
-      state.pages[activePageIndex].media[Number(e.target.dataset.mediaCaption)].caption = e.target.value;
-    });
+  $('pe-add-timeline').addEventListener('click', () => {
+    page().timeline = page().timeline || [];
+    page().timeline.push(['New step', 'What happens']);
+    renderTimeline();
   });
-
-  wrap.querySelectorAll('[data-media-upload]').forEach((input) => {
-    input.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const idx = Number(e.target.dataset.mediaUpload);
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.pages[activePageIndex].media[idx].url = String(reader.result);
-        renderPageMediaList();
-        showToast('Media uploaded & auto-detected');
-      };
-      reader.readAsDataURL(file);
-    });
-  });
-
-  wrap.querySelectorAll('[data-del-media]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.pages[activePageIndex].media.splice(Number(btn.dataset.delMedia), 1);
-      renderPageMediaList();
-    });
+  $('pe-add-media').addEventListener('click', () => {
+    page().media.push({ title: `Chapter ${pageIndex + 1} media`, caption: 'For A---A', url: '' });
+    renderMedia();
+    toast('Media slot added');
   });
 }
 
-/* ---------------------------------------------------------------------------
-   Save / Reset / Export / Import
-   --------------------------------------------------------------------------- */
-function saveToLocal() {
-  collectGlobalInputs();
-  collectActivePageFromForm();
+/* ---------------- save / backup ---------------- */
+function saveLocal() {
+  collectGlobals();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  showToast('✅ Saved! Open index.html to preview all 24 pages.');
-}
-
-function resetLocalDraft() {
-  if (!confirm('Discard local draft and reload the published data/config.json?')) return;
-  localStorage.removeItem(STORAGE_KEY);
-  location.reload();
+  toast('Saved locally — preview the site');
 }
 
 function exportJson() {
-  collectGlobalInputs();
-  collectActivePageFromForm();
+  collectGlobals();
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -394,148 +365,130 @@ function exportJson() {
   URL.revokeObjectURL(a.href);
 }
 
-function importJson(file) {
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const parsed = JSON.parse(String(reader.result));
-      if (!parsed.meta || !Array.isArray(parsed.pages)) throw new Error('Invalid config');
-      state = parsed;
-      activePageIndex = 0;
-      bindStateToInputs();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      showToast('✅ config.json imported');
-    } catch (err) {
-      alert('Invalid config.json file.');
-    }
-  };
-  reader.readAsText(file);
-}
-
-/* ---------------------------------------------------------------------------
-   Direct GitHub Push (contents API)
-   --------------------------------------------------------------------------- */
-async function publishDirectlyToGitHub() {
-  collectGlobalInputs();
-  collectActivePageFromForm();
-
-  const owner = document.getElementById('gh-owner').value.trim();
-  const repo = document.getElementById('gh-repo').value.trim();
-  const branch = document.getElementById('gh-branch').value.trim() || 'main';
-  const token = document.getElementById('gh-token').value.trim();
-  const statusEl = document.getElementById('gh-status');
+async function pushToGitHub() {
+  collectGlobals();
+  const owner = $('gh-owner').value.trim();
+  const repo = $('gh-repo').value.trim();
+  const branch = $('gh-branch').value.trim() || 'main';
+  const token = $('gh-token').value.trim();
+  const out = $('gh-status');
 
   if (!owner || !repo || !token) {
-    statusEl.style.color = 'var(--c-red)';
-    statusEl.textContent = '⚠️ Owner, repo and personal access token are required.';
+    out.className = 'status bad';
+    out.textContent = 'Owner, repository and token are required.';
     return;
   }
+  localStorage.setItem(GH_KEY, JSON.stringify({ owner, repo, branch, token }));
 
-  localStorage.setItem(GH_SETTINGS_KEY, JSON.stringify({ owner, repo, branch, token }));
-  statusEl.style.color = 'var(--c-gold)';
-  statusEl.textContent = '⏳ Fetching current file SHA…';
-
-  const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/data/config.json`;
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: 'application/vnd.github+json'
-  };
+  const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/data/config.json`;
+  const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
 
   try {
+    out.className = 'status working';
+    out.textContent = 'Reading current file…';
     let sha = null;
-    const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
-    if (getRes.ok) {
-      const existing = await getRes.json();
-      sha = existing.sha;
-    } else if (getRes.status !== 404) {
-      throw new Error(`GitHub read failed (${getRes.status})`);
-    }
+    const get = await fetch(`${url}?ref=${encodeURIComponent(branch)}`, { headers });
+    if (get.ok) sha = (await get.json()).sha;
+    else if (get.status !== 404) throw new Error(`read failed (${get.status})`);
 
-    statusEl.textContent = '🚀 Pushing all 24 pages…';
-    const putRes = await fetch(apiUrl, {
+    out.textContent = 'Pushing…';
+    const put = await fetch(url, {
       method: 'PUT',
       headers: { ...headers, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        message: `Aik-Din: update 24 pages & media via Admin Studio (${new Date().toISOString()})`,
-        content: encodeBase64Unicode(JSON.stringify(state, null, 2)),
+        message: `Aik-Din: update content via Control Room (${new Date().toISOString()})`,
+        content: b64(JSON.stringify(state, null, 2)),
         branch,
         ...(sha ? { sha } : {})
       })
     });
-
-    if (!putRes.ok) {
-      const errJson = await putRes.json().catch(() => ({}));
-      throw new Error(errJson.message || `Push failed (${putRes.status})`);
+    if (!put.ok) {
+      const err = await put.json().catch(() => ({}));
+      throw new Error(err.message || `push failed (${put.status})`);
     }
-
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    const liveUrl = `https://${owner.toLowerCase()}.github.io/${repo}/`;
-    statusEl.style.color = 'var(--c-green)';
-    statusEl.innerHTML = `✅ Pushed to GitHub! Live in ~1 minute at <a href="${liveUrl}" target="_blank" style="color:var(--c-gold);">${liveUrl}</a>`;
+    const live = `https://${owner.toLowerCase()}.github.io/${repo}/`;
+    out.className = 'status ok';
+    out.innerHTML = `Pushed. Live in about a minute: <a href="${live}" target="_blank" rel="noopener" style="color:#D4AF37">${live}</a>`;
   } catch (err) {
-    statusEl.style.color = 'var(--c-red)';
-    statusEl.textContent = `❌ ${err.message}`;
+    out.className = 'status bad';
+    out.textContent = `Failed: ${err.message}`;
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Boot
-   --------------------------------------------------------------------------- */
+/* ---------------- boot ---------------- */
 document.addEventListener('DOMContentLoaded', async () => {
-  state = await fetchInitialConfig();
+  state = await loadConfig();
 
-  const pinGate = document.getElementById('pin-gate');
-  const expectedPin = String(state.meta?.adminPin || '1234');
+  const gate = $('pin-gate');
+  const expected = String(state.meta?.adminPin || '1234');
+  if (sessionStorage.getItem(UNLOCK_KEY) === 'true') gate.classList.add('hidden');
 
-  if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === 'true') {
-    pinGate.classList.add('unlocked');
-  }
-
-  document.getElementById('pin-form').addEventListener('submit', (e) => {
+  $('pin-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    const entered = document.getElementById('pin-input').value.trim();
-    if (entered === expectedPin) {
-      sessionStorage.setItem(SESSION_UNLOCK_KEY, 'true');
-      pinGate.classList.add('unlocked');
+    if ($('pin-input').value.trim() === expected) {
+      sessionStorage.setItem(UNLOCK_KEY, 'true');
+      gate.classList.add('hidden');
     } else {
-      document.getElementById('pin-error').textContent = 'Incorrect PIN. Try 1234.';
+      $('pin-error').textContent = 'Wrong PIN.';
     }
   });
 
-  bindStateToInputs();
+  bindGlobals();
 
-  // Sidebar tabs
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
       document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
       btn.classList.add('active');
-      document.getElementById(btn.dataset.tab).classList.add('active');
+      $(btn.dataset.tab).classList.add('active');
     });
   });
 
-  // Page selector
-  document.getElementById('admin-page-selector').addEventListener('change', (e) => {
-    collectActivePageFromForm();
-    activePageIndex = Number(e.target.value);
-    loadActivePageIntoForm();
+  $('page-selector').addEventListener('change', (e) => {
+    pageIndex = Number(e.target.value);
+    renderPageEditor();
   });
 
-  document.getElementById('btn-add-media').addEventListener('click', () => {
-    const page = state.pages[activePageIndex];
-    page.media = page.media || [];
-    page.media.push({ title: `Aik-Din Media ${page.media.length + 1}`, caption: 'For A---A', url: '' });
-    renderPageMediaList();
-    showToast('Media slot added — paste your link');
-  });
-
-  document.getElementById('btn-save-local').addEventListener('click', saveToLocal);
-  document.getElementById('btn-reset-local').addEventListener('click', resetLocalDraft);
-  document.getElementById('btn-export-json').addEventListener('click', exportJson);
-  document.getElementById('btn-push-github').addEventListener('click', publishDirectlyToGitHub);
-
-  document.getElementById('import-json-file').addEventListener('change', (e) => {
+  $('logo-upload').addEventListener('change', (e) => {
     const file = e.target.files && e.target.files[0];
-    if (file) importJson(file);
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.meta.logoUrl = String(reader.result);
+      $('g-logoUrl').value = 'embedded (uploaded image)';
+      $('logo-preview').src = String(reader.result);
+      toast('Logo attached — remember to save');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $('g-logoUrl').addEventListener('input', (e) => { $('logo-preview').src = e.target.value; });
+  $('btn-save').addEventListener('click', saveLocal);
+  $('btn-export').addEventListener('click', exportJson);
+  $('btn-push').addEventListener('click', pushToGitHub);
+  $('btn-reset').addEventListener('click', () => {
+    if (!confirm('Discard the local draft and reload the published config?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  });
+  $('import-file').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (!parsed.meta || !Array.isArray(parsed.pages)) throw new Error('bad file');
+        state = parsed;
+        pageIndex = 0;
+        bindGlobals();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        toast('Imported');
+      } catch (err) {
+        alert('That file is not a valid config.json');
+      }
+    };
+    reader.readAsText(file);
   });
 });

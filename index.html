@@ -3,19 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aik-Din — Celebrating A---A</title>
-  <meta name="description" content="Aik-Din: a long-scroll interactive birthday celebration for A---A in Red, White & Black with touches of Green & Gold." />
+  <title>Aik-Din — A Celebration In Twenty-Four Chapters</title>
+  <meta name="description" content="Aik-Din: a fully animated celebration in twenty-four chapters, made for A---A." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
 
-  <!-- Transparent Screensaver Glass Balloons (float above pages & cards) -->
+  <div id="scroll-progress"></div>
   <canvas id="balloons-canvas"></canvas>
   <canvas id="fireworks-canvas"></canvas>
 
-  <!-- STEP 1: First-time password -->
-  <div id="site-private-gate" class="lightbox-modal gate-modal" aria-modal="true" role="dialog">
+  <!-- Step 1: passcode -->
+  <div id="site-private-gate" class="lightbox-modal" role="dialog" aria-modal="true">
     <div class="gate-card">
+      <img data-logo src="assets/logo.svg" alt="Aik-Din logo" />
       <p class="gate-eyebrow">Aik-Din • Private Celebration</p>
       <h2 class="gate-title">A Sealed Letter Waits</h2>
       <p class="gate-copy">Enter the passcode to break the seal of the letter written for <strong>A---A</strong>.</p>
@@ -27,54 +32,47 @@
     </div>
   </div>
 
-  <!-- STEP 2: The letter — the website lives inside it -->
-  <div id="first-letter" class="lightbox-modal letter-modal" aria-modal="true" role="dialog">
+  <!-- Step 2: the letter that contains the website -->
+  <div id="first-letter" class="lightbox-modal" role="dialog" aria-modal="true">
     <article class="letter-paper">
-      <div class="letter-flap"></div>
       <p class="letter-kicker">SEALED FOR A---A</p>
       <h2 id="letter-title" class="letter-title">A Sealed Letter For A---A</h2>
       <div id="letter-body" class="letter-body"></div>
-      <p id="letter-sign" class="letter-sign">With every golden wish,<br />Aik-Din</p>
+      <p class="letter-sign">With every golden wish,<br />Aik-Din</p>
       <button id="letter-open-btn" type="button" class="btn-action">Open the Celebration →</button>
     </article>
   </div>
 
-  <!-- Full-Screen Clickable Image Lightbox Viewer -->
+  <!-- Full-screen image viewer -->
   <div id="image-lightbox" class="lightbox-modal" role="dialog" aria-modal="true">
     <button id="lightbox-close-btn" type="button" class="lightbox-close" aria-label="Close">✕</button>
     <img id="lightbox-img" class="lightbox-img" src="" alt="Full view" />
     <p id="lightbox-caption" class="lightbox-caption"></p>
   </div>
 
-  <!-- Minimal Public Header: no 1–24 number strip, no Admin link -->
+  <!-- Header: logo + a few controls. No page numbers. No admin link. -->
   <header class="site-header">
     <div class="header-inner">
       <a href="#page-1" id="brand-home-link" class="brand-logo">
-        <div class="brand-mark">A---A</div>
-        <div class="brand-titles">
+        <img data-logo src="assets/logo.svg" alt="Aik-Din logo" />
+        <span class="brand-wordmark">
           <strong id="header-site-name">Aik-Din</strong>
-          <small id="header-subline">Celebrating A---A</small>
-        </div>
+          <small>A---A</small>
+        </span>
       </a>
-
-      <nav class="page-nav-bar" aria-label="Page navigation">
-        <button id="btn-prev-page" type="button" class="nav-btn">← Previous</button>
-        <span id="header-page-label" class="page-label">Page 1 / 24</span>
-        <button id="btn-next-page" type="button" class="nav-btn">Next →</button>
-        <button id="btn-music-toggle" type="button" class="nav-btn quiet">Music</button>
-        <button id="btn-fireworks-burst" type="button" class="nav-btn accent">Salute</button>
-      </nav>
+      <div class="header-actions">
+        <button id="btn-music-toggle" type="button" class="ghost-btn">Music</button>
+        <button id="btn-fireworks-burst" type="button" class="ghost-btn solid">Salute</button>
+      </div>
     </div>
   </header>
 
-  <!-- Dynamic long page (1 of the celebration pages) -->
   <main id="page-stage"></main>
 
-  <!-- Footer — the only place the Admin Panel link appears -->
   <footer class="site-footer">
-    <h3 id="footer-brand-heading">Aik-Din • Celebrating A---A</h3>
-    <p id="footer-copy-text">Crafted in Red, White &amp; Black with Green &amp; Gold</p>
-    <a href="admin.html" class="footer-admin-link">⚙️ Admin Panel</a>
+    <img data-logo src="assets/logo.svg" alt="Aik-Din logo" />
+    <h3 id="footer-brand-heading">Aik-Din • A celebration in chapters</h3>
+    <p id="footer-copy-text">Made for A---A</p>
   </footer>
 
   <script src="assets/app.js"></script>

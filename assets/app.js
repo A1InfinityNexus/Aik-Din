@@ -13,7 +13,7 @@
  * ============================================================================
  */
 
-const STORAGE_KEY = 'aik_din_config_v2';
+const STORAGE_KEY = 'aik_din_config_v3';
 const GUESTBOOK_KEY = 'aik_din_wishes_v2';
 
 let CONFIG = null;
@@ -578,6 +578,18 @@ function renderInteractiveFeatureHTML(page) {
   const recipient = esc(CONFIG.meta?.recipientName || 'A---A');
   const TOTAL = CONFIG.pages ? CONFIG.pages.length : 24;
 
+  const timelineHTML = (page.timeline && page.timeline.length)
+    ? `<div class="long-section-block"><span class="section-kicker">The timeline</span>
+         <div class="chapter-timeline">
+           ${page.timeline.map((t) => `<div class="timeline-item"><strong>${esc(t[0])}</strong><span>${esc(t[1])}</span></div>`).join('')}
+         </div></div>`
+    : '';
+
+  const factsHTML = (page.funFacts && page.funFacts.length)
+    ? `<div class="long-section-block border-green"><span class="section-kicker">Worth knowing</span>
+         <ul class="fact-list">${page.funFacts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>`
+    : '';
+
   switch (page.type) {
     case 'hero':
     case 'countdown-page':
@@ -691,6 +703,7 @@ function renderInteractiveFeatureHTML(page) {
         </div>`;
 
     case 'game-quiz':
+    case 'quiz-page':
       return `
         <div class="long-section-block">
           <div class="game-arena" id="quiz-arena">
@@ -713,7 +726,8 @@ function renderInteractiveFeatureHTML(page) {
           </div>
         </div>`;
 
-    case 'gift-vault': {
+    case 'gift-vault':
+    case 'game-vault': {
       const chests = page.giftChests || [
         { color: 'red', label: 'Crimson Chest', title: 'Royal Passion', message: `Endless joy for ${recipient}!` },
         { color: 'green', label: 'Emerald Chest', title: 'Royal Peace', message: `Boundless prosperity for ${recipient}!` },
@@ -742,6 +756,7 @@ function renderInteractiveFeatureHTML(page) {
     }
 
     case 'game-word':
+    case 'game-scramble':
       return `
         <div class="long-section-block border-red">
           <div class="game-arena">
@@ -759,6 +774,7 @@ function renderInteractiveFeatureHTML(page) {
         </div>`;
 
     case 'piano':
+    case 'game-piano':
       return `
         <div class="long-section-block">
           <div class="game-arena">
@@ -779,7 +795,12 @@ function renderInteractiveFeatureHTML(page) {
           </div>
         </div>`;
 
-    case 'blessings': {
+    case 'blessings':
+    case 'list-page':
+    case 'guestbook-page':
+    case 'letter-page':
+    case 'gallery-page':
+    case 'video-page': {
       const list = Array.from({ length: TOTAL }, (_, i) => [
         'Radiant Health', 'Unstoppable Joy', 'Golden Prosperity', 'Deep Serenity',
         'Bold Courage', 'True Laughter', 'Creative Spark', 'Timeless Grace',
@@ -832,18 +853,74 @@ function renderInteractiveFeatureHTML(page) {
   }
 }
 
+
+/* ============================================================================
+   Scroll reveal + progress bar (site-wide animation layer)
+   ============================================================================ */
+let revealObserver = null;
+function initScrollReveals() {
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.page-section, .reveal').forEach((el) => el.classList.add('in-view'));
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('in-view');
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+    );
+  }
+  document.querySelectorAll('.page-section, .reveal').forEach((el) => {
+    if (!el.classList.contains('in-view')) revealObserver.observe(el);
+  });
+
+  if (!initScrollReveals._bound) {
+    initScrollReveals._bound = true;
+    const sweep = () => {
+      const limit = window.innerHeight * 0.94;
+      document.querySelectorAll('.page-section:not(.in-view), .reveal:not(.in-view)').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < limit) el.classList.add('in-view');
+      });
+    };
+    window.addEventListener('scroll', sweep, { passive: true });
+    window.addEventListener('resize', sweep);
+    // safety: never leave content invisible
+    setTimeout(sweep, 600);
+    setTimeout(() => {
+      document.querySelectorAll('.page-section, .reveal').forEach((el) => el.classList.add('in-view'));
+    }, 2600);
+  }
+  setTimeout(() => {
+    document.querySelectorAll('.page-section:not(.in-view), .reveal:not(.in-view)').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.94) el.classList.add('in-view');
+    });
+  }, 60);
+}
+
+function initScrollProgress() {
+  const bar = document.getElementById('scroll-progress');
+  if (!bar) return;
+  const update = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = `${max > 0 ? (h.scrollTop / max) * 100 : 0}%`;
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
 /* ============================================================================
    8. Render Full Long Page (1 of 24) + Activate Interactive Logic
    ============================================================================ */
 function renderPage(pageNum) {
-  if (activeGameInterval) {
-    clearInterval(activeGameInterval);
-    activeGameInterval = null;
-  }
-  if (activeCountdownInterval) {
-    clearInterval(activeCountdownInterval);
-    activeCountdownInterval = null;
-  }
+  if (activeGameInterval) { clearInterval(activeGameInterval); activeGameInterval = null; }
+  if (activeCountdownInterval) { clearInterval(activeCountdownInterval); activeCountdownInterval = null; }
 
   const total = CONFIG.pages.length;
   currentPageNum = Math.min(total, Math.max(1, Number(pageNum) || 1));
@@ -855,60 +932,79 @@ function renderPage(pageNum) {
     history.replaceState(null, '', `#page-${currentPageNum}`);
   }
 
-  const label = document.getElementById('header-page-label');
-  if (label) label.textContent = `Page ${currentPageNum} / ${total}`;
-
-  const stage = document.getElementById('page-stage');
   const prevNum = currentPageNum > 1 ? currentPageNum - 1 : total;
   const nextNum = currentPageNum < total ? currentPageNum + 1 : 1;
 
-  stage.innerHTML = `
-    <div class="aik-page">
+  const timelineHTML = (page.timeline && page.timeline.length)
+    ? `<section class="page-section">
+         <span class="section-kicker">Timeline</span>
+         <h2 class="block-heading">How this chapter unfolded</h2>
+         <div class="chapter-timeline">
+           ${page.timeline.map((t) => `<div class="timeline-item"><strong>${esc(t[0])}</strong><span>${esc(t[1])}</span></div>`).join('')}
+         </div>
+       </section>`
+    : '';
 
-      <!-- 1. Editorial hero (A1InfinityNexus layout) -->
-      <section class="page-hero">
-        <p class="eyebrow-pill">${esc(page.badge || `Page ${currentPageNum} of ${total}`)}</p>
+  const factsHTML = (page.funFacts && page.funFacts.length)
+    ? `<section class="page-section">
+         <span class="section-kicker">Details</span>
+         <h2 class="block-heading">Three things worth knowing</h2>
+         <ul class="fact-list">${page.funFacts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+       </section>`
+    : '';
+
+  const paragraphsHTML = (page.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join('');
+
+  const stage = document.getElementById('page-stage');
+  stage.innerHTML = `
+    <article class="chapter">
+
+      <header class="page-hero">
+        <span class="eyebrow-pill">${esc(page.badge || `Chapter ${currentPageNum} of ${total}`)}</span>
         <h1 class="page-main-title">
           ${esc(page.title)}
-          <em>${dayLabel} — for ${recipient}.</em>
+          <em>${dayLabel} — written for ${recipient}.</em>
         </h1>
         <p class="page-main-subtitle">${esc(page.subtitle)}</p>
         <div class="hero-actions">
-          <a href="#chapter-interactive" class="btn-action">Explore this page ↓</a>
-          <button type="button" class="btn-action outline" data-goto="${nextNum}">Next →</button>
+          <a href="#chapter-interactive" class="btn-action">Explore this chapter ↓</a>
+          <button type="button" class="btn-action outline" id="hero-next">Next chapter →</button>
         </div>
-      </section>
-      <div class="five-color-rule"><i></i><i></i><i></i><i></i></div>
+      </header>
 
-      <!-- 2. Interactive game / ceremony -->
       <section class="page-section" id="chapter-interactive">
+        <span class="section-kicker">Interactive</span>
         ${renderInteractiveFeatureHTML(page)}
       </section>
 
-      <!-- 3. Long editorial story -->
-      <section class="page-section bordered">
-        <p class="eyebrow-pill">Chapter ${String(currentPageNum).padStart(2, '0')}</p>
+      <section class="page-section">
+        <span class="section-kicker">Chapter ${String(currentPageNum).padStart(2, '0')}</span>
         <h2 class="block-heading">${esc(page.storyTitle || `Celebrating ${recipient}`)}</h2>
-        <div class="story-paragraphs">
-          ${(page.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join('')}
-        </div>
+        <div class="story-paragraphs">${paragraphsHTML}</div>
         ${page.quote ? `<div class="royal-quote-banner"><blockquote>${esc(page.quote)}</blockquote></div>` : ''}
       </section>
 
-      <!-- 4. Cakes, photos, videos -->
-      <section class="page-section bordered">
-        <p class="eyebrow-pill">Click any photo to open it full screen</p>
-        <h2 class="block-heading">Cakes, Snapshots &amp; Videos</h2>
+      ${timelineHTML}
+      ${factsHTML}
+
+      <section class="page-section">
+        <span class="section-kicker">Gallery</span>
+        <h2 class="block-heading">Cakes, snapshots &amp; film</h2>
+        <p class="page-main-subtitle" style="margin-bottom:0;">Every photograph opens full screen. Videos play in place.</p>
         ${renderMediaGridHTML(page.media || [])}
       </section>
 
-      <!-- 5. Previous / Next only -->
-      <nav class="chapter-pagination-bar" aria-label="Page navigation">
-        <button type="button" class="btn-action outline" data-goto="${prevNum}">← Previous</button>
-        <button type="button" class="btn-action" data-goto="${nextNum}">Next →</button>
+      <nav class="chapter-endnav" aria-label="Chapter navigation">
+        <div class="endnav-pair">
+          <button type="button" class="btn-action outline" data-goto="${prevNum}">← Previous chapter</button>
+          <button type="button" class="btn-action" data-goto="${nextNum}">Next chapter →</button>
+        </div>
+        <div class="chapter-dots">
+          ${CONFIG.pages.map((p) => `<button type="button" class="chapter-dots__dot ${p.id === currentPageNum ? 'active' : ''}" data-goto="${p.id}" title="${esc(p.title)}">${p.id}</button>`).join('')}
+        </div>
       </nav>
 
-    </div>
+    </article>
   `;
 
   stage.querySelectorAll('[data-goto]').forEach((btn) => {
@@ -917,8 +1013,11 @@ function renderPage(pageNum) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
+  const heroNext = document.getElementById('hero-next');
+  if (heroNext) heroNext.addEventListener('click', () => { renderPage(nextNum); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
   bindPageInteractiveWidgets(page);
+  initScrollReveals();
 }
 
 /* ============================================================================
@@ -1497,24 +1596,32 @@ document.addEventListener('DOMContentLoaded', async () => {
   const siteName = CONFIG.meta?.siteName || 'Aik-Din';
   const recipient = CONFIG.meta?.recipientName || 'A---A';
   document.title = CONFIG.meta?.siteTitle || `${siteName} — Celebrating ${recipient}`;
-  document.getElementById('header-site-name').textContent = siteName;
-  document.getElementById('header-subline').textContent = `Celebrating ${recipient}`;
-  document.getElementById('footer-brand-heading').textContent = `${siteName} • Celebrating ${recipient}`;
-  document.getElementById('footer-copy-text').textContent =
-    CONFIG.meta?.footerText || `${siteName} • Crafted Exclusively For ${recipient}`;
+  const logoUrl = CONFIG.meta?.logoUrl || 'assets/logo.svg';
+  document.querySelectorAll('[data-logo]').forEach((img) => {
+    img.src = logoUrl;
+    img.alt = `${siteName} logo`;
+  });
+  const wordmark = document.getElementById('header-site-name');
+  if (wordmark) wordmark.textContent = CONFIG.meta?.logoWordmark || siteName;
+  const footerHeading = document.getElementById('footer-brand-heading');
+  if (footerHeading) footerHeading.textContent = CONFIG.meta?.footerText || `${siteName} • A celebration in chapters`;
+
+  const animCfg = CONFIG.meta?.animations || {};
+  if (animCfg.enabled === false) document.body.classList.add('animations-off');
 
   balloonsEngine.configure(CONFIG.meta?.balloons);
   initLightbox();
+  initScrollProgress();
 
   /* ---- Header controls ---- */
-  document.getElementById('btn-prev-page').addEventListener('click', () => {
-    const prev = currentPageNum > 1 ? currentPageNum - 1 : CONFIG.pages.length;
-    renderPage(prev);
+  const prevBtn = document.getElementById('btn-prev-page');
+  const nextBtn = document.getElementById('btn-next-page');
+  if (prevBtn) prevBtn.addEventListener('click', () => {
+    renderPage(currentPageNum > 1 ? currentPageNum - 1 : CONFIG.pages.length);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-  document.getElementById('btn-next-page').addEventListener('click', () => {
-    const next = currentPageNum < CONFIG.pages.length ? currentPageNum + 1 : 1;
-    renderPage(next);
+  if (nextBtn) nextBtn.addEventListener('click', () => {
+    renderPage(currentPageNum < CONFIG.pages.length ? currentPageNum + 1 : 1);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   document.getElementById('brand-home-link').addEventListener('click', (e) => {

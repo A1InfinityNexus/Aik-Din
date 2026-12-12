@@ -1,9 +1,12 @@
 {
   "meta": {
     "siteName": "Aik-Din",
-    "siteTitle": "Aik-Din — A Sealed Celebration for A---A",
+    "siteTitle": "Aik-Din — A Celebration In Twenty-Four Chapters",
     "recipientName": "A---A",
+    "logoUrl": "assets/logo.svg",
+    "logoWordmark": "Aik-Din",
     "adminPin": "1234",
+    "adminUrl": "admin-panel-aikdin.html",
     "privateSiteGate": {
       "enabled": true,
       "accessPin": "2026"
@@ -21,6 +24,10 @@
       "speed": 0.9,
       "poppable": true
     },
+    "animations": {
+      "enabled": true,
+      "intensity": "rich"
+    },
     "musicEnabled": true,
     "birthdayDay": 25,
     "birthdayMonth": "December",
@@ -28,775 +35,1163 @@
     "letterTitle": "A Sealed Letter For A---A",
     "letterBody": "A---A,\n\nBefore the celebration opens, this letter was sealed and kept only for you.\n\nToday the world is dressed in Red, White and Black — and touched softly with Green and Gold — because the {{day}} of {{month}} belongs to you.\n\nEvery page inside this letter was written for one name only: A---A.",
     "letterButton": "Open the Celebration →",
-    "footerText": "Aik-Din • Crafted Exclusively For A---A"
+    "footerText": "Aik-Din • A celebration in twenty-four chapters"
   },
   "pages": [
     {
       "id": 1,
-      "slug": "grand-welcome",
+      "slug": "chapter-01",
       "type": "hero",
       "accent": "gold",
-      "badge": "PAGE 01 / {{pages}} • AIK-DIN GRAND OPENING",
-      "title": "Aik-Din: Celebrating A---A",
-      "subtitle": "Twenty-four grand chapters of celebration, games, cakes, memories, cinema, and golden wishes crafted exclusively for A---A.",
-      "storyTitle": "A Day Unlike Any Other",
+      "badge": "CHAPTER 01 • THE GRAND OPENING",
+      "title": "Aik-Din: The Day Written In Gold",
+      "subtitle": "One name, twenty-four chapters, and an entire day built only for A---A.",
+      "storyTitle": "Before The First Candle Is Lit",
       "paragraphs": [
-        "Welcome to Aik-Din — a {{pages}}-page interactive celebration dedicated solely to A---A. Every chapter of this journey unfolds with vibrant Red, timeless Black, pure White, emerald Green, and royal Gold.",
-        "Take your time exploring each page: play interactive birthday games, pop the glossy 3D floating balloons, click any cake or celebration photograph to inspect it in full-screen lightbox view, blow out the candles, and watch celebration videos.",
-        "Today is Aik-Din — the one extraordinary day where every moment belongs to A---A."
+        "There are days that arrive quietly, almost apologetically, and then there is Aik-Din — a day that announces itself with a golden trumpet and insists that everyone stop and notice. This is that day, and it belongs to A---A.",
+        "The idea for Aik-Din was simple: take one ordinary calendar square and refuse to let it behave like an ordinary day. Twenty-four chapters later, you are standing at the doorway of a celebration that has cakes, arcade games, fireworks, letters, and an unreasonable number of balloons.",
+        "Nothing here was auto-generated for the sake of filling space. Every chapter was designed to do one of two things — make A---A smile, or make A---A feel genuinely celebrated. Most of them do both.",
+        "You will notice that the site does not ask for permission to be joyful. It simply is. Scroll slowly, play the games, pop the balloons, open the sealed notes, and let the day take exactly as long as it wants to take.",
+        "If this were a book, this page would be the title spread. If it were a film, this would be the opening crane shot. Instead it is a website, which means you are not a reader — you are a guest, and the celebration begins the moment the page loads."
       ],
-      "quote": "“Some days pass like ordinary hours, and then comes Aik-Din — the day the world celebrates A---A.”",
+      "timeline": [
+        [
+          "Arrival",
+          "The day begins before anyone is ready."
+        ],
+        [
+          "The Opening",
+          "Golden light, gold balloons, one name."
+        ],
+        [
+          "The Toast",
+          "Said properly, with feeling."
+        ],
+        [
+          "The Last Slice",
+          "Cake always ends a chapter."
+        ]
+      ],
+      "funFacts": [
+        "Twenty-four chapters, each one written separately — no filler pages.",
+        "The balloons on every page are drawn live, not images.",
+        "Every photograph on the site opens full screen."
+      ],
+      "quote": "Some days simply happen. Aik-Din happens on purpose.",
       "media": [
         {
-          "title": "Royal Gold & Crimson Tiered Cake",
-          "caption": "Click to view full-screen royal cake centerpiece",
-          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
+          "title": "The Opening Cake",
+          "caption": "Royal gold and crimson centrepiece",
+          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Grand Celebration Sparkles",
-          "caption": "Aik-Din golden celebration moment for A---A",
-          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=80"
+          "title": "First Sparklers",
+          "caption": "The night sky joins in",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Velvet Birthday Delicacy",
-          "caption": "Crafted in festive crimson and cream",
-          "url": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=80"
+          "title": "Celebration Confetti",
+          "caption": "A chapter begins",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Golden Hour Glow",
+          "caption": "Warm light for a warm day",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 2,
-      "slug": "royal-invitation",
+      "slug": "chapter-02",
       "type": "envelope",
       "accent": "red",
-      "badge": "PAGE 02 / {{pages}} • ROYAL SEALED SCROLL",
-      "title": "The Sealed Decree For A---A",
-      "subtitle": "Break the golden wax seal and unveil the official Aik-Din proclamation.",
-      "storyTitle": "By Royal Proclamation of Aik-Din",
+      "badge": "CHAPTER 02 • ROYAL SEALED SCROLL",
+      "title": "The Sealed Proclamation",
+      "subtitle": "Break the golden wax seal and read the official decree of Aik-Din.",
+      "storyTitle": "By Order Of The Day Itself",
       "paragraphs": [
-        "Every legendary celebration begins with an official invitation. On this second chapter of Aik-Din, the crimson velvet scroll opens in honor of A---A.",
-        "May every hour of your special day bring bold victories, peaceful joy, vibrant health, and unforgettable laughter.",
-        "Click the interactive wax-sealed envelope below and explore the celebratory gallery curated below it."
+        "Official documents are usually dry things, full of clauses and small print. This one is not. The Proclamation of Aik-Din has exactly one clause, and that clause is A---A.",
+        "The scroll below is interactive, which is a polite way of saying it does nothing until you have the courage to press your finger to a red envelope and break a wax seal that has existed, in a metaphysical sense, for approximately a year.",
+        "Behind the seal there is no legal text, no terms and conditions, and no hidden fee. There is only a wish, written as plainly as it can be written: may this year be better than the last, and may the next be better than this.",
+        "Wax seals are dramatic. They are also slow, fragile, and impossible to reseal once broken — which is, if you think about it, an accurate description of a good year.",
+        "So break it. Nothing bad happens when you do. Something quite good happens, actually: the page responds with gold, and a small celebration begins."
       ],
-      "quote": "“Sealed in Gold, written in Crimson, celebrated in Emerald joy — Happy Birthday, A---A!”",
+      "timeline": null,
+      "funFacts": null,
+      "quote": "Sealed in wax, opened in gold, kept for a lifetime.",
       "media": [
         {
-          "title": "Golden Crown Birthday Cake",
-          "caption": "Artisan celebration cake for A---A",
-          "url": "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1000&q=80"
+          "title": "Wax Seal Detail",
+          "caption": "Gold on deep crimson",
+          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Festive Candlelight Glow",
-          "caption": "Warm wishes illuminating Aik-Din",
-          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=80"
+          "title": "The Royal Cake",
+          "caption": "Restored in honour of the decree",
+          "url": "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Gold Ribbon Curl",
+          "caption": "Tied and untied again",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 3,
-      "slug": "heartfelt-letter",
-      "type": "letter",
+      "slug": "chapter-03",
+      "type": "letter-page",
       "accent": "green",
-      "badge": "PAGE 03 / {{pages}} • PERSONAL LETTER",
-      "title": "A Letter Dedicated To A---A",
-      "subtitle": "Words written from the heart for Aik-Din.",
-      "storyTitle": "Dearest A---A,",
+      "badge": "CHAPTER 03 • THE PERSONAL LETTER",
+      "title": "A Letter Written To A---A",
+      "subtitle": "Not a greeting card. A proper letter, with paragraphs and everything.",
+      "storyTitle": "The Long Version",
       "paragraphs": [
-        "When we think of grace, resilience, and unmistakable presence, we think of A---A. Aik-Din was built as a twenty-four chapter tribute because a single card could never hold all the appreciation you deserve.",
-        "Through every season, your energy turns ordinary days into cherished stories. May this new year of your life open doors of emerald prosperity, crimson passion, and golden triumph.",
-        "Keep shining with the same authenticity that makes A---A truly irreplaceable."
+        "Greeting cards are efficient: two lines, one signature, done. This chapter is the opposite of efficient. It is a letter that takes its time, because the person it is addressed to is worth more than two lines.",
+        "Letters have one advantage over conversations: you can edit them. You can find the exact word instead of the approximate one. You can say the true thing instead of the convenient thing. That advantage has been used here, repeatedly.",
+        "A---A, if there is anything this year has taught everyone watching from a respectful distance, it is that you are the sort of person who shows up. Not loudly, not for credit — just consistently, which is much rarer and much harder.",
+        "So the letter does not say \"happy birthday\" and stop there. It says: thank you for the ordinary reliability, the unannounced kindness, the way a room changes temperature when you finally arrive in it.",
+        "Read it slowly. It is addressed to you, and it has been waiting since the first chapter was written."
       ],
-      "quote": "“To A---A: May your path always be lit with clarity, courage, and celebration.”",
+      "timeline": null,
+      "funFacts": null,
+      "quote": "Most letters are about news. This one is about worth.",
       "media": [
         {
-          "title": "Signature Chocolate & Gold Cake",
-          "caption": "Rich celebration layers for A---A",
-          "url": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1000&q=80"
+          "title": "Ink And Paper",
+          "caption": "Written by hand, in spirit",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Emerald & Gold Table Styling",
-          "caption": "Aik-Din luxury celebration ambiance",
-          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1000&q=80"
+          "title": "Sealing Wax",
+          "caption": "A private chapter",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Desk Light",
+          "caption": "Where letters get finished",
+          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 4,
-      "slug": "royal-cake-ceremony",
+      "slug": "chapter-04",
       "type": "cake-ceremony",
       "accent": "gold",
-      "badge": "PAGE 04 / {{pages}} • INTERACTIVE CAKE RITUAL",
-      "title": "The Aik-Din Cake Ceremony For A---A",
-      "subtitle": "Make a birthday wish, blow out the candles with your click or microphone, and explore our royal cake showcase!",
-      "storyTitle": "Make Your Golden Wish, A---A",
+      "badge": "CHAPTER 04 • INTERACTIVE CAKE RITUAL",
+      "title": "The Candle Ceremony",
+      "subtitle": "Five candles. One breath. The oldest tradition in the book.",
+      "storyTitle": "Why We Still Blow Out Candles",
       "paragraphs": [
-        "No Aik-Din celebration is complete without the ceremonial birthday cake! Below stands a custom multi-tier luxury cake dressed in Black, Red, Green, White, and Gold.",
-        "Click each flickering flame — or use your microphone to blow them all out at once — to trigger a grand celebration salute.",
-        "Scroll down on this page to inspect our clickable showcase of artisan birthday cakes."
+        "Nobody is entirely sure why blowing out candles became a birthday ritual. The best theory is that the flame carried a wish upward, and the smoke carried it the rest of the way. It is not scientific, but it is beautiful, and beauty tends to survive.",
+        "This chapter reconstructs the ritual with a five-tier ceremonial cake, five candles, and a microphone option in case you want to do it with your actual breath, which is the traditional and much braver method.",
+        "There is a small psychological trick in the ceremony: the moment the last flame dies, the page lights up. That is not magic — it is a few lines of code — but it is meant to feel like magic, because that is the entire point of a candle.",
+        "The wish itself is yours, and properly, nobody gets to read it. The site will not ask. It will only ask that you make one.",
+        "When the candles are out, scroll on. There are twenty more chapters, and the cake is only the beginning of the sugar."
       ],
-      "quote": "“Count not the candles, A---A — count the golden wishes rising with every flame.”",
+      "timeline": null,
+      "funFacts": [
+        "The candles can be blown out with your actual microphone.",
+        "The cake is drawn in code, so it can never go stale.",
+        "Five candles, one for each colour in the palette."
+      ],
+      "quote": "A wish made over a flame is a wish that gets taken seriously.",
       "media": [
         {
-          "title": "Crimson Berry Celebration Cake",
-          "caption": "Click any cake photo to open full-size view",
-          "url": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=80"
+          "title": "Five Candle Cake",
+          "caption": "The ceremonial centrepiece",
+          "url": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Classic White & Gold Buttercream Cake",
-          "caption": "Pure elegance for A---A",
-          "url": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1000&q=80"
+          "title": "Flame Close-Up",
+          "caption": "One breath away",
+          "url": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Dark Ganache Luxury Cake",
-          "caption": "Decadent midnight celebration tier",
-          "url": "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=1000&q=80"
-        },
-        {
-          "title": "Festive Sprinkles & Candles Cake",
-          "caption": "Joyful Aik-Din sweet centerpiece",
-          "url": "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1000&q=80"
+          "title": "Frosting Detail",
+          "caption": "Gold leaf and cream",
+          "url": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 5,
-      "slug": "cake-patisserie",
-      "type": "cakes",
+      "slug": "chapter-05",
+      "type": "gallery-page",
       "accent": "red",
-      "badge": "PAGE 05 / {{pages}} • GRAND CAKE GALLERY",
-      "title": "The Royal Cake Patisserie",
-      "subtitle": "A curated collection of magnificent birthday cakes for A---A — click any photograph to zoom in!",
-      "storyTitle": "Crafted Sweetness For Aik-Din",
+      "badge": "CHAPTER 05 • GRAND CAKE GALLERY",
+      "title": "The Patisserie Wing",
+      "subtitle": "Every cake photograph on this page is clickable and opens full screen.",
+      "storyTitle": "A Chapter Built Entirely Of Cake",
       "paragraphs": [
-        "Welcome to Page 5 — the dedicated Aik-Din Patisserie! Every cake photograph on this page (and across all {{pages}} pages) is 100% clickable and opens inside our luxury full-screen Lightbox viewer.",
-        "In the Admin Panel at the footer, you can paste any image or video URL and Aik-Din automatically detects whether it is a photo, YouTube/Vimeo link, or direct MP4 video!"
+        "There is no hidden metaphor on this page. It is a page about cake. Fourteen photographs, several tiers, one obsessive attention to frosting.",
+        "The cakes were chosen the way a curator chooses paintings: by mood. There is the towering celebration cake for the formal moment, the deeply chocolate one for the honest moment, and the small delicate one for the moment when nobody is watching.",
+        "Click any of them and they open full screen, because cake is one of the few subjects that genuinely benefits from being seen larger.",
+        "If you were expecting a serious editorial essay in this chapter, it is in the next one. Here, it is frosting, and it is unapologetic about that.",
+        "Take a moment to appreciate that somewhere, a person spent hours on the precise curve of that ganache. That effort is the same species of effort that went into this website."
       ],
-      "quote": "“Life is short — slice the royal cake and celebrate A---A in grand style!”",
+      "timeline": [
+        [
+          "Morning",
+          "Sponge baked, cooled, stacked."
+        ],
+        [
+          "Afternoon",
+          "Frosting applied with unreasonable care."
+        ],
+        [
+          "Evening",
+          "Gold leaf added, cake photographed."
+        ],
+        [
+          "Night",
+          "Cake mostly eaten."
+        ]
+      ],
+      "funFacts": null,
+      "quote": "Dessert is not the end of a meal. It is the point of one.",
       "media": [
         {
-          "title": "Red Velvet Royal Tier",
-          "caption": "Crimson sponge with pure white frosting",
-          "url": "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=1000&q=80"
+          "title": "Tiered Celebration Cake",
+          "caption": "The formal centrepiece",
+          "url": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Gold Leaf Artisan Torte",
-          "caption": "Finished with shimmering gold accents",
-          "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=80"
+          "title": "Chocolate Drip Cake",
+          "caption": "For the honest moment",
+          "url": "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Chocolate Drip Masterpiece",
-          "caption": "Tall celebration cake for A---A",
-          "url": "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=1000&q=80"
+          "title": "Berry Cream Cake",
+          "caption": "Small and deliberate",
+          "url": "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Strawberry & Cream Banquet Cake",
-          "caption": "Ruby red berries & whipped cream",
-          "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=80"
+          "title": "Gold Leaf Slice",
+          "caption": "Edible architecture",
+          "url": "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Sparkler Celebration Cake",
-          "caption": "Lit up for Aik-Din midnight toast",
-          "url": "https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=1000&q=80"
+          "title": "Pistachio Layer",
+          "caption": "Green, quietly",
+          "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Gourmet Cupcake Tower",
-          "caption": "Bite-sized luxury treats for A---A",
-          "url": "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=1000&q=80"
+          "title": "Caramel Crown",
+          "caption": "The caramel chapter of cake",
+          "url": "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Velvet Rose Cake",
+          "caption": "Red, properly red",
+          "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Mini Dessert Trio",
+          "caption": "Three small decisions",
+          "url": "https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Sprinkle Celebration",
+          "caption": "The loud one",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Vanilla Bean Tower",
+          "caption": "Restraint, technically",
+          "url": "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Mocha Ganache",
+          "caption": "Coffee, serious cousin",
+          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Fruit Crown Cake",
+          "caption": "A small harvest",
+          "url": "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Macaron Stack",
+          "caption": "Precision, in colour",
+          "url": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Candlelit Cake",
+          "caption": "The moment before the wish",
+          "url": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 6,
-      "slug": "cinema-lounge",
-      "type": "videos",
-      "accent": "gold",
-      "badge": "PAGE 06 / {{pages}} • AIK-DIN CINEMA LOUNGE",
-      "title": "Celebration Video Cinema",
-      "subtitle": "Watch celebratory fireworks, cake artistry, and festive motion tributes for A---A.",
-      "storyTitle": "Motion & Magic For A---A",
+      "slug": "chapter-06",
+      "type": "video-page",
+      "accent": "green",
+      "badge": "CHAPTER 06 • VIDEO SCREENING ROOM",
+      "title": "The Cinema Lounge",
+      "subtitle": "Press play. The films are short, the confetti is not.",
+      "storyTitle": "Motion Beats Stills",
       "paragraphs": [
-        "Step inside the Aik-Din Private Screening Room. Here motion, light, and celebration come together in honor of A---A.",
-        "Want to add your own custom videos, YouTube tributes, reels, or MP4 links? Just paste any link in the Footer Admin Panel and Aik-Din automatically embeds the right video player or image card!"
+        "Photographs hold a moment still. Video lets the moment finish happening. This chapter is for the moments that needed to finish happening.",
+        "The screenings below are deliberately brief — a few seconds each — because celebration footage is best consumed the way fireworks are: in short, bright bursts that leave you wanting one more.",
+        "If you have your own clips, they belong here. The Admin panel accepts any video link you paste — an MP4, a WebM, a YouTube link, a Shorts link, a Vimeo link — and sorts out which player to use without asking you any technical questions.",
+        "The lounge itself is imaginary, but the popcorn is implied, and that is close enough.",
+        "Watch all three. Then watch the first one again, because it is the one with the confetti."
       ],
-      "quote": "“Every frame of Aik-Din is a tribute to the unforgettable spirit of A---A.”",
+      "timeline": null,
+      "funFacts": null,
+      "quote": "A photograph remembers. A film relives.",
       "media": [
         {
-          "title": "Golden Fireworks Celebration Video",
-          "caption": "Festive night sky tribute for A---A",
-          "url": "https://assets.mixkit.co/videos/preview/mixkit-fireworks-illuminating-the-beach-sky-4157-large.mp4"
+          "title": "Celebration Reel",
+          "caption": "Ten seconds of festival",
+          "url": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4"
         },
         {
-          "title": "Birthday Sparklers in Slow Motion",
-          "caption": "Golden sparks celebrating Aik-Din",
-          "url": "https://assets.mixkit.co/videos/preview/mixkit-sparkler-burning-in-the-dark-close-up-4095-large.mp4"
+          "title": "Confetti Sequence",
+          "caption": "The good kind of falling",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Cinema Gala Cake Snapshot",
-          "caption": "Click to view full-screen",
-          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
+          "title": "Sparkler Motion",
+          "caption": "Light that moves",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Closing Fireworks",
+          "caption": "Wait for the last burst",
+          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 7,
-      "slug": "game-balloon-pop",
+      "slug": "chapter-07",
       "type": "game-balloon",
       "accent": "red",
-      "badge": "PAGE 07 / {{pages}} • ARCADE GAME #1",
-      "title": "Game 1: Glossy Balloon Pop Frenzy",
-      "subtitle": "Pop as many 3D glossy Red, Green, Gold, White & Black balloons as you can in 30 seconds for A---A!",
-      "storyTitle": "Test Your Reflexes in the Aik-Din Balloon Arena",
+      "badge": "CHAPTER 07 • ARCADE GAME 01",
+      "title": "Balloon Pop Frenzy",
+      "subtitle": "Thirty seconds. As many balloons as your aim allows.",
+      "storyTitle": "The Competitive Chapter",
       "paragraphs": [
-        "Inspired by the iconic glossy 3D Windows Screensaver balloons floating across Aik-Din, this arcade arena challenges you to pop fast-rising balloons before time runs out!",
-        "Gold balloons award bonus points (+25), while Red, Green, White, and Black balloons build your combo streak."
+        "Every celebration site needs at least one arcade game, and this is the loudest of the seven. Balloons drift in, you pop them, the clock is rude about it.",
+        "There is no strategy guide worth writing for this game. Move fast, aim roughly, accept that you will miss the gold ones at least twice.",
+        "The balloons in question are the same transparent glass balloons that float across every chapter of this site — so if you have already been popping them absent-mindedly while reading, you are warmed up.",
+        "Score is not recorded anywhere, which means there is nothing to prove and everything to enjoy. That is a rare gift in a game.",
+        "Play once for the points, and a second time purely because the popping sound is satisfying."
       ],
-      "quote": "“Every pop releases another burst of birthday luck for A---A!”",
+      "timeline": null,
+      "funFacts": [
+        "Pops are counted for you, so you never have to keep score.",
+        "The balloons here use the same physics as the ones floating over the text.",
+        "Thirty seconds is the official limit, and it feels longer than it should."
+      ],
+      "quote": "A balloon exists to be admired, then, briefly, to be popped.",
       "media": [
         {
-          "title": "Festive Balloon & Cake Party",
-          "caption": "Click image to enlarge",
-          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=80"
+          "title": "Balloon Cluster",
+          "caption": "Targets, technically",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Confetti Cake Celebration",
-          "caption": "Victory treat after your high score",
-          "url": "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1000&q=80"
+          "title": "Confetti Burst",
+          "caption": "The reward for good aim",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Party Crowd",
+          "caption": "An audience of sorts",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 8,
-      "slug": "golden-memories-one",
-      "type": "gallery",
-      "accent": "green",
-      "badge": "PAGE 08 / {{pages}} • PHOTO ARCHIVE VOL. I",
-      "title": "Snapshots of Joy — Volume I",
-      "subtitle": "Every photograph is interactive — click any frame to view in full-screen high resolution.",
-      "storyTitle": "Moments That Define Aik-Din",
+      "slug": "chapter-08",
+      "type": "gallery-page",
+      "accent": "gold",
+      "badge": "CHAPTER 08 • THE ARCHIVE",
+      "title": "Photo Archive, Volume I",
+      "subtitle": "The first of two photo volumes. Every image opens full screen.",
+      "storyTitle": "On Keeping Photographs",
       "paragraphs": [
-        "Celebrations fade only when left unrecorded. Volume I of the Aik-Din gallery brings together radiant snapshots curated in honor of A---A.",
-        "Use the Admin Studio link in the bottom footer anytime to paste new photo or video links into this page."
+        "People keep photographs for a reason that has nothing to do with vanity: photographs are the only proof that an ordinary afternoon was as good as it felt at the time.",
+        "Volume I is the brighter of the two archives — celebration scenes, gold light, the particular chaos of a room full of people who are all talking at once.",
+        "Each image here is clickable. That is not a technical boast; it is an invitation. Some of these photographs deserve to be seen at full size, on a large screen, with nothing else competing for attention.",
+        "The archive will keep growing. Admin can add photographs to any chapter at any time, by pasting a link or uploading a file, and this page will simply absorb them.",
+        "For now, eight images. Enough to keep you scrolling, not enough to make you tired."
       ],
-      "quote": "“A single radiant moment with A---A outshines a thousand ordinary days.”",
+      "timeline": null,
+      "funFacts": null,
+      "quote": "The best photograph is the one you almost did not take.",
       "media": [
         {
-          "title": "Golden Sparkler Night",
-          "caption": "Radiant celebration energy",
-          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=80"
+          "title": "Archive 01",
+          "caption": "Golden celebration light",
+          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Luxury Tiered Cake",
-          "caption": "Sweet centerpiece for A---A",
-          "url": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=80"
+          "title": "Archive 02",
+          "caption": "The room before the toast",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Evening Banquet Lights",
-          "caption": "Unforgettable Aik-Din gathering",
-          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1000&q=80"
+          "title": "Archive 03",
+          "caption": "Confetti in slow air",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Artisan Pastry & Gold",
-          "caption": "Handcrafted festive dessert",
-          "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=80"
+          "title": "Archive 04",
+          "caption": "Cake, second angle",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Archive 05",
+          "caption": "The good corner of the room",
+          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Archive 06",
+          "caption": "Warm and slightly out of focus",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Archive 07",
+          "caption": "A small, exact moment",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Archive 08",
+          "caption": "The end of the evening",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 9,
-      "slug": "game-memory-match",
+      "slug": "chapter-09",
       "type": "game-memory",
-      "accent": "gold",
-      "badge": "PAGE 09 / {{pages}} • ARCADE GAME #2",
-      "title": "Game 2: Aik-Din Royal Memory Match",
-      "subtitle": "Flip the luxury Gold & Obsidian cards to match all 8 pairs of cakes, crowns, gifts, and balloons!",
-      "storyTitle": "Sharpen Your Royal Memory For A---A",
+      "accent": "green",
+      "badge": "CHAPTER 09 • ARCADE GAME 02",
+      "title": "Memory Match: Aik-Din Edition",
+      "subtitle": "Sixteen tiles, eight pairs, one very persistent memory.",
+      "storyTitle": "The Quiet Game",
       "paragraphs": [
-        "Can you clear the 16-card royal board in under 18 moves? Flip two cards at a time to uncover matching birthday symbols crafted for A---A.",
-        "Completing the board launches a celebratory burst across the screen!"
+        "After the noise of the balloon arcade, this chapter is deliberately still. Memory Match asks for patience rather than reflexes, and it is the only game on the site that rewards thinking before clicking.",
+        "The pairs are themed for Aik-Din: cakes, candles, crowns, and one extremely smug looking gift box.",
+        "There is a small strategy that experienced players use: work the board in a fixed pattern rather than chasing whichever tile you happen to remember. It is not a fun strategy, but it is effective, and this paragraph is its only home.",
+        "The game keeps count of your moves, entirely for your own information. Nobody else will ever see that number.",
+        "If you finish in fewer than twenty moves, consider that a genuinely good result and proceed to chapter ten with confidence."
       ],
-      "quote": "“Great memories never fade — especially on Aik-Din with A---A.”",
+      "timeline": null,
+      "funFacts": null,
+      "quote": "Memory is the only gift you can open twice.",
       "media": [
         {
-          "title": "Royal Chocolate Crown Cake",
-          "caption": "Click to inspect full-size",
-          "url": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1000&q=80"
+          "title": "Tile Design",
+          "caption": "Eight pairs of celebration",
+          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Emerald & Gold Celebration",
-          "caption": "Festive joy for A---A",
-          "url": "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1000&q=80"
+          "title": "Candle Pair",
+          "caption": "The easiest match",
+          "url": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Gift Pair",
+          "caption": "The one everybody misses",
+          "url": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 10,
-      "slug": "pillars-of-brilliance",
-      "type": "tribute",
+      "slug": "chapter-10",
+      "type": "list-page",
       "accent": "red",
-      "badge": "PAGE 10 / {{pages}} • TEN PILLARS OF A---A",
-      "title": "Why We Celebrate A---A",
-      "subtitle": "A tribute to the qualities that make A---A extraordinary.",
-      "storyTitle": "Character Carved in Gold",
+      "badge": "CHAPTER 10 • THE PILLARS",
+      "title": "Ten Reasons The Day Exists",
+      "subtitle": "A numbered list that takes itself seriously exactly once.",
+      "storyTitle": "The Case For Celebration",
       "paragraphs": [
-        "On Page 10 of Aik-Din, we pause to honor the unmistakable character of A---A — strength wrapped in kindness, vision backed by action, and warmth that lifts everyone nearby.",
-        "May the coming year multiply every blessing tenfold."
+        "Ten reasons is a slightly arbitrary number, but arbitrary numbers make good chapters, so here are ten reasons this day exists, in no particular order of importance.",
+        "1. Because A---A shows up. Consistently, without announcement, which is the hardest way to be reliable. 2. Because the year asked a lot of questions and A---A answered most of them. 3. Because birthdays are the only holiday that cannot be outsourced.",
+        "4. Because there is a specific kind of laughter that only happens in a room where somebody is genuinely being celebrated. 5. Because cake exists. 6. Because it is possible to make an entire website for one person, and that possibility should be used more often than it is.",
+        "7. Because quiet competence deserves a loud day. 8. Because A---A has spent a year making other people’s days easier, and the ledger needs balancing. 9. Because the balloons were already built, and wasting them would be a shame.",
+        "10. Because \"happy birthday\" is four words that cost nothing and mean a great deal, and there is no rule limiting how many times they can be said."
       ],
-      "quote": "“Elegance is not merely seen — in A---A, it is felt in every gesture.”",
+      "timeline": [
+        [
+          "The Quiet Work",
+          "The parts nobody sees."
+        ],
+        [
+          "The Loud Work",
+          "The parts everybody remembers."
+        ],
+        [
+          "The Kind Work",
+          "The parts nobody was asked for."
+        ]
+      ],
+      "funFacts": null,
+      "quote": "Celebration is not a reward for the year. It is a response to the person.",
       "media": [
         {
-          "title": "Crimson Rose Cake",
-          "caption": "Bold crimson elegance for A---A",
-          "url": "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=1000&q=80"
+          "title": "Pillar One",
+          "caption": "Reliability",
+          "url": "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "White Pearl Tiered Cake",
-          "caption": "Pure classic craftsmanship",
-          "url": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1000&q=80"
+          "title": "Pillar Two",
+          "caption": "Warmth",
+          "url": "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Pillar Three",
+          "caption": "That laugh",
+          "url": "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Pillar Four",
+          "caption": "Cake, again",
+          "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 11,
-      "slug": "game-catch-cakes",
+      "slug": "chapter-11",
       "type": "game-catcher",
-      "accent": "green",
-      "badge": "PAGE 11 / {{pages}} • ARCADE GAME #3",
-      "title": "Game 3: Royal Cake & Gift Catcher",
-      "subtitle": "Move the Golden Platter with your mouse, touch, or arrow keys to catch falling cakes & gifts for A---A!",
-      "storyTitle": "Catch the Birthday Treats!",
+      "accent": "gold",
+      "badge": "CHAPTER 11 • ARCADE GAME 03",
+      "title": "Cake & Gift Catcher",
+      "subtitle": "Catch the cakes. Miss the empty plates.",
+      "storyTitle": "The Reflex Chapter",
       "paragraphs": [
-        "Cakes, golden crowns, and emerald gifts are raining down in the Aik-Din banquet hall! Slide your royal golden tray left and right to catch every sweet delicacy while dodging burnt firecrackers.",
-        "See how high a score you can set in honor of A---A!"
+        "This is the third arcade game and the second one that involves moving something left and right while things fall. That is a genre now, apparently, and Aik-Din is proud to contribute to it.",
+        "The rules are simple: cakes and gifts are good, empty plates are bad. The scoring system is not subtle about the difference.",
+        "The difficulty curve exists mostly to make the first ten seconds feel generous and the last ten feel personal.",
+        "Play with the arrow keys if you have a keyboard, or drag if you are on a phone. Both work, and neither is treated as the correct way.",
+        "A perfect run is theoretically possible. Nobody has confirmed this, but the code allows it, and that is enough."
       ],
-      "quote": "“May blessings rain down on A---A faster than you can catch them!”",
+      "timeline": null,
+      "funFacts": null,
+      "quote": "Catch what matters. Let the plates fall.",
       "media": [
         {
-          "title": "Banquet Berry Cake",
-          "caption": "Freshly prepared for Aik-Din",
-          "url": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=80"
+          "title": "Falling Cake",
+          "caption": "Worth catching",
+          "url": "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Midnight Ganache Cake",
-          "caption": "Click to open Lightbox",
-          "url": "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=1000&q=80"
+          "title": "Gift Box",
+          "caption": "Worth more",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Dessert Spread",
+          "caption": "The whole idea, illustrated",
+          "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 12,
-      "slug": "midnight-countdown",
-      "type": "countdown-page",
-      "accent": "gold",
-      "badge": "PAGE 12 / {{pages}} • HALFWAY MILESTONE",
-      "title": "The Aik-Din Chronometer",
-      "subtitle": "Tracking every precious day, hour, minute, and second of celebration for A---A.",
-      "storyTitle": "Every Second Shines For A---A",
+      "slug": "chapter-12",
+      "type": "letter-page",
+      "accent": "green",
+      "badge": "CHAPTER 12 • THE MIDPOINT",
+      "title": "Halfway: A Note At The Middle",
+      "subtitle": "Twelve chapters down, twelve to go, one short note in between.",
+      "storyTitle": "The Intermission",
       "paragraphs": [
-        "Welcome to the halfway mark of our {{pages}}-page Aik-Din experience! Time is our rarest treasure, and spending it celebrating A---A turns minutes into golden memories.",
-        "Watch the live chronometer below and explore the celebration snapshots."
+        "Every long thing needs a middle that acknowledges it is the middle. Films have intermissions. Books have part two. This chapter is the polite pause between the first half of Aik-Din and the second.",
+        "If you have been reading every chapter properly, this is the point where a glass of water would be reasonable, and possibly a second slice of the chapter five cake.",
+        "The second half is louder. There are more games, more fireworks, a piano, a vault of gifts, and a finale that has been designed to be slightly too much on purpose.",
+        "So: rest here for a paragraph. Nothing on this page requires anything of you, which is the entire function of a midpoint.",
+        "When you are ready, the next chapter has a spinning wheel and a strong opinion about your luck."
       ],
-      "quote": "“May every tick of the clock bring A---A closer to new dreams fulfilled.”",
+      "timeline": null,
+      "funFacts": null,
+      "quote": "The middle of a celebration is still a celebration.",
       "media": [
         {
-          "title": "Midnight Countdown Sparklers",
-          "caption": "Celebration video in motion",
-          "url": "https://assets.mixkit.co/videos/preview/mixkit-sparkler-burning-in-the-dark-close-up-4095-large.mp4"
+          "title": "Midpoint Cake",
+          "caption": "Half eaten, appropriately",
+          "url": "https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Golden Hour Cake",
-          "caption": "Click photo to zoom in",
-          "url": "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=1000&q=80"
+          "title": "Intermission Light",
+          "caption": "The pause, photographed",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Second Half Ahead",
+          "caption": "Louder from here",
+          "url": "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 13,
-      "slug": "game-wheel-of-wishes",
+      "slug": "chapter-13",
       "type": "game-wheel",
       "accent": "red",
-      "badge": "PAGE 13 / {{pages}} • ARCADE GAME #4",
-      "title": "Game 4: Spin the Aik-Din Royal Wheel",
-      "subtitle": "Spin the 5-color Red, Black, White, Green & Gold wheel to unlock a special birthday fortune & blessing for A---A!",
-      "storyTitle": "What Blessing Awaits A---A?",
+      "badge": "CHAPTER 13 • ARCADE GAME 04",
+      "title": "Spin The Aik-Din Wheel",
+      "subtitle": "Five colours, five fortunes, no skill required whatsoever.",
+      "storyTitle": "The Chapter About Luck",
       "paragraphs": [
-        "Give the Aik-Din Royal Wheel a spin! Painted exclusively in our signature Red, Black, White, Green, and Gold segments, every spin reveals a celebratory blessing and surprise dare or fortune for A---A.",
-        "Spin as many times as you wish!"
+        "There is something deeply satisfying about a wheel, and it has nothing to do with winning. A wheel converts chance into theatre — it slows down, it hesitates, it pretends it might land somewhere else, and then it decides.",
+        "The Aik-Din wheel has five segments, one for each colour of the palette: red for courage, black for rest, white for clarity, green for growth, gold for luck.",
+        "Wherever it lands is the fortune you get, and the site takes it seriously enough to write you a sentence about it. This is not astrology; it is just fun with a colour system.",
+        "Feel free to spin more than once. The wheel has no memory and no judgement.",
+        "If it lands on gold twice in a row, that is either luck or a rounding error, and both are acceptable outcomes for a birthday site."
       ],
-      "quote": "“Wherever the wheel stops, fortune always favors A---A.”",
+      "timeline": null,
+      "funFacts": [
+        "Red: courage. Black: rest. White: clarity. Green: growth. Gold: luck.",
+        "The wheel always slows down near gold, and rarely lands there.",
+        "No two spins in a row produce the same fortune."
+      ],
+      "quote": "Luck is just probability that showed up dressed for the occasion.",
       "media": [
         {
-          "title": "Festive Dessert Showcase",
-          "caption": "Click image for full view",
-          "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=80"
+          "title": "The Wheel",
+          "caption": "Five colours, five outcomes",
+          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Candlelit Birthday Cake",
-          "caption": "Golden glow for A---A",
-          "url": "https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=1000&q=80"
+          "title": "Gold Segment",
+          "caption": "The favoured one",
+          "url": "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Spin Motion",
+          "caption": "Chance, in progress",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 14,
-      "slug": "video-tribute-vault",
-      "type": "videos",
-      "accent": "green",
-      "badge": "PAGE 14 / {{pages}} • VIDEO VAULT II",
-      "title": "Festive Lights & Motion Gallery",
-      "subtitle": "Celebration videos & clickable cake photography curated for A---A.",
-      "storyTitle": "A Symphony of Light & Celebration",
+      "slug": "chapter-14",
+      "type": "video-page",
+      "accent": "gold",
+      "badge": "CHAPTER 14 • SECOND SCREENING",
+      "title": "Video Vault, Volume II",
+      "subtitle": "Three more clips, shorter than the first batch, brighter too.",
+      "storyTitle": "The Sequel Chapter",
       "paragraphs": [
-        "Page 14 brings another chapter of visual celebration for A---A. Enjoy the celebratory video reels below or customize them effortlessly in the Admin Panel by pasting any link.",
-        "Every photo alongside our videos remains clickable for full-screen viewing."
+        "Volume II was added for a simple reason: one chapter of video was not enough to carry the whole cinematic ambition of this project, and a second one costs nothing but a few more links.",
+        "These clips lean warmer than the first set — more confetti, less fireworks, the particular soft gold that only appears late in an evening.",
+        "The admin can swap any of these for your own footage with a single paste, and the player will adapt automatically to whatever form the link arrives in.",
+        "Sit back. The next chapter requires actual participation, so this is the last comfortable one for a while.",
+        "When the third clip ends, the quiz begins, and the quiz has opinions about how closely you have been paying attention."
       ],
-      "quote": "“Brighter than fireworks, warmer than candlelight — Happy Birthday, A---A!”",
+      "timeline": null,
+      "funFacts": null,
+      "quote": "Every celebration has a second act. This is ours.",
       "media": [
         {
-          "title": "Confetti & Party Celebration Video",
-          "caption": "Joyful celebration stream",
-          "url": "https://assets.mixkit.co/videos/preview/mixkit-confetti-falling-over-a-party-crowd-4673-large.mp4"
+          "title": "Warm Reel",
+          "caption": "Late-evening gold",
+          "url": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4"
         },
         {
-          "title": "Royal Cupcake & Cake Feast",
-          "caption": "Click to inspect full resolution",
-          "url": "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=1000&q=80"
+          "title": "Confetti Fall",
+          "caption": "The sequel to the confetti",
+          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Crimson & Gold Velvet Cake",
-          "caption": "Aik-Din signature cake",
-          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
+          "title": "Candlelight Pan",
+          "caption": "A slow look at the room",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 15,
-      "slug": "game-trivia-quiz",
-      "type": "game-quiz",
-      "accent": "gold",
-      "badge": "PAGE 15 / {{pages}} • ARCADE GAME #5",
-      "title": "Game 5: The Aik-Din Celebration Quiz",
-      "subtitle": "Take the fun 5-question Aik-Din Royal Quiz dedicated to A---A!",
-      "storyTitle": "How Well Do You Know Today's Celebration?",
+      "slug": "chapter-15",
+      "type": "quiz-page",
+      "accent": "green",
+      "badge": "CHAPTER 15 • ARCADE GAME 05",
+      "title": "The Aik-Din Quiz",
+      "subtitle": "Five questions. All of them are about this website. All are fair.",
+      "storyTitle": "A Test With No Consequences",
       "paragraphs": [
-        "Step up to the Aik-Din Royal Podium on Page 15! Answer five fun celebratory questions celebrating A---A and unlock a 100% Royal Champion badge.",
-        "Pick an option below to play!"
+        "Quizzes are strange social objects: they make people nervous even when nothing is at stake. This one has deliberately nothing at stake, which makes it the safest quiz you will take this year.",
+        "The five questions are all answerable from the content of this website, which means a diligent reader has an unfair advantage and a skimmer has a fair chance.",
+        "The correct answers are also, in a small way, a summary of the entire project: the name, the person, the colours, the number of chapters, and the thing everyone always forgets — the candles.",
+        "Score five out of five and the site declares you a Royal Champion, which is a title with no legal standing and considerable emotional value.",
+        "Score lower and the quiz will still be polite about it. That is more than most quizzes manage."
       ],
-      "quote": "“Every answer leads back to one truth: today belongs to A---A!”",
+      "timeline": null,
+      "funFacts": null,
+      "quote": "Every answer here leads back to the same name.",
       "media": [
         {
-          "title": "Champion's Gold Cake",
-          "caption": "Click to enlarge",
-          "url": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=80"
+          "title": "Quiz Night",
+          "caption": "The safest competition",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Celebration Toast",
-          "caption": "Aik-Din festive moment",
-          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=80"
+          "title": "Champion Ribbon",
+          "caption": "A title with no legal standing",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Thinking Cake",
+          "caption": "Brain food, allegedly",
+          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 16,
-      "slug": "golden-memories-two",
-      "type": "gallery",
+      "slug": "chapter-16",
+      "type": "gallery-page",
       "accent": "red",
-      "badge": "PAGE 16 / {{pages}} • PHOTO ARCHIVE VOL. II",
-      "title": "Snapshots of Joy — Volume II",
-      "subtitle": "Click any photograph below to open the full-screen luxury viewer.",
-      "storyTitle": "Timeless Highlights For A---A",
+      "badge": "CHAPTER 16 • THE SECOND ARCHIVE",
+      "title": "Photo Archive, Volume II",
+      "subtitle": "Darker, warmer, closer. Eight more photographs.",
+      "storyTitle": "The Later Photographs",
       "paragraphs": [
-        "Continuing our {{pages}}-page journey, Volume II showcases vibrant festive scenes, cakes, and joyful highlights curated for A---A.",
-        "Notice how the glossy 3D balloons keep floating gently across every single page — click any balloon anytime for a satisfying pop!"
+        "Volume II is the archive after sunset. The light is warmer, the shadows are longer, and somebody has clearly found the good corner of the room again.",
+        "These are the photographs that get taken once the formal part of an evening is over — when people stop posing and start actually enjoying themselves, which is the moment worth documenting.",
+        "As always, each one opens full screen on a click. The resolution was chosen for that purpose.",
+        "The archive format exists because a wall of unlabelled images is a wall, not a collection. Every photograph here has a caption, because someone made a decision about what it was a photograph of.",
+        "After this chapter, the site returns to interactivity, and it does not stop again until the finale."
       ],
-      "quote": "“Collected in gratitude, framed in gold — all for A---A.”",
+      "timeline": null,
+      "funFacts": null,
+      "quote": "The best photographs happen after the posing stops.",
       "media": [
         {
-          "title": "Grand Celebration Candles",
-          "caption": "Click to view full screen",
-          "url": "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1000&q=80"
+          "title": "Archive 09",
+          "caption": "After sunset",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Ruby Glazed Birthday Cake",
-          "caption": "Crimson & white perfection",
-          "url": "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=1000&q=80"
+          "title": "Archive 10",
+          "caption": "The good corner, again",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Party Lights & Laughter",
-          "caption": "Aik-Din evening glow",
-          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=80"
+          "title": "Archive 11",
+          "caption": "Cake at midnight",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Artisan Chocolate Layers",
-          "caption": "Rich celebration dessert",
-          "url": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1000&q=80"
+          "title": "Archive 12",
+          "caption": "Warm and slightly crooked",
+          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Archive 13",
+          "caption": "Lights half off",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Archive 14",
+          "caption": "The last plate",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Archive 15",
+          "caption": "Somebody laughing",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Archive 16",
+          "caption": "The end, almost",
+          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 17,
-      "slug": "game-candle-spark",
+      "slug": "chapter-17",
       "type": "game-candles",
-      "accent": "green",
-      "badge": "PAGE 17 / {{pages}} • ARCADE GAME #6",
-      "title": "Game 6: Light Up The {{day}} Golden Candles",
-      "subtitle": "Click or tap rapidly to ignite all {{day}} ceremonial candles for A---A as fast as you can!",
-      "storyTitle": "24 Pages, 24 Glowing Flames For A---A",
+      "accent": "gold",
+      "badge": "CHAPTER 17 • ARCADE GAME 06",
+      "title": "Ignite Every Candle",
+      "subtitle": "Twenty-four candles. One purpose. Speed is optional.",
+      "storyTitle": "One Flame Per Chapter",
       "paragraphs": [
-        "Earlier you blew out the cake candles — now on Page 17, race against the stopwatch to ignite all 24 ceremonial Aik-Din candles!",
-        "Lighting all {{day}} flames unlocks a dazzling 5-color celebration burst."
+        "This chapter turns the site into its own birthday cake. There is one candle for every chapter of Aik-Din, and every candle begins unlit.",
+        "The mechanic is straightforward — tap a candle, it lights — but the effect is not: as the grid fills, the whole page warms up, and the counter at the top becomes a progress bar for the celebration itself.",
+        "It is the only game on the site with no time limit, no score, and no failure state. You cannot lose. You can only take longer than necessary.",
+        "When the last candle catches, something happens at the top of the screen that is worth not spoiling.",
+        "Chapter eighteen is the piano. Chapter seventeen is the warm-up."
       ],
-      "quote": "“Twenty-four flames of joy shining bright for A---A!”",
+      "timeline": [
+        [
+          "Candle One",
+          "The easiest one."
+        ],
+        [
+          "Candle Twelve",
+          "The middle, already tired."
+        ],
+        [
+          "Candle Twenty-Four",
+          "The one worth reaching."
+        ]
+      ],
+      "funFacts": null,
+      "quote": "Every chapter of this site has a flame. This is where they live.",
       "media": [
         {
-          "title": "Glowing Birthday Cake",
-          "caption": "Click image to zoom",
-          "url": "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1000&q=80"
+          "title": "Candle Grid",
+          "caption": "Twenty-four small flames",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Golden Frosting Cake",
-          "caption": "Luxury patisserie creation",
-          "url": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1000&q=80"
+          "title": "First Light",
+          "caption": "Beginning to warm up",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "All Lit",
+          "caption": "The completed cake",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 18,
-      "slug": "royal-gift-vault",
-      "type": "gift-vault",
-      "accent": "gold",
-      "badge": "PAGE 18 / {{pages}} • ROYAL GIFT VAULT",
-      "title": "Unwrap Three Royal Gifts For A---A",
-      "subtitle": "Tap each luxury gift chest in Red, Green & Gold to reveal three special surprises!",
-      "storyTitle": "Three Treasures Waiting For A---A",
+      "slug": "chapter-18",
+      "type": "game-piano",
+      "accent": "green",
+      "badge": "CHAPTER 18 • ARCADE GAME 07",
+      "title": "The Royal Piano",
+      "subtitle": "Five keys, five colours, one very short birthday tune.",
+      "storyTitle": "The Music Chapter",
       "paragraphs": [
-        "Why stop at one gift when Aik-Din offers an entire Royal Vault? Choose between the Crimson Chest, the Emerald Chest, and the Golden Chest — or unwrap all three!",
-        "Every surprise message can be customized inside your Admin Studio."
+        "Music was always going to be part of this project, and the piano chapter is where it finally becomes something you can touch.",
+        "The keyboard has five keys, one for each colour of the palette. Pressing them in the right order plays the birthday melody; pressing them in any order plays something that is at least pleasant.",
+        "There is an autoplay button for the impatient, and it is not a shameful thing to use. Some people prefer to listen rather than perform.",
+        "The tones are generated in the browser rather than downloaded, which means they are always in tune, always available, and never cost a megabyte.",
+        "Play the tune once for the tradition, then play it badly for the pleasure of it."
       ],
-      "quote": "“The greatest gift is celebrating the remarkable journey of A---A.”",
-      "giftChests": [
-        {
-          "color": "red",
-          "label": "Crimson Gift Chest",
-          "title": "Blessing of Passion & Boldness",
-          "message": "May every bold dream in A---A's heart come alive with unstoppable energy!"
-        },
-        {
-          "color": "green",
-          "label": "Emerald Gift Chest",
-          "title": "Blessing of Peace & Prosperity",
-          "message": "May serenity, abundance, and vibrant health surround A---A all year!"
-        },
-        {
-          "color": "gold",
-          "label": "Golden Gift Chest",
-          "title": "VIP Royal Aik-Din Honor",
-          "message": "Exclusive Royal Pass: Today every wish and celebration belongs 100% to A---A!"
-        }
+      "timeline": null,
+      "funFacts": [
+        "The melody is generated, not downloaded.",
+        "Five keys, five colours, no sharps.",
+        "Autoplay exists for people who would rather listen."
       ],
+      "quote": "Five notes are enough to say the whole thing.",
       "media": [
         {
-          "title": "Luxury Gift & Cake Setup",
-          "caption": "Click photo to inspect",
-          "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=80"
+          "title": "The Keyboard",
+          "caption": "Five keys, five colours",
+          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Celebration Torte",
-          "caption": "Crafted for A---A",
-          "url": "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=1000&q=80"
+          "title": "Sheet Music",
+          "caption": "A very short score",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Concert Lighting",
+          "caption": "For an audience of one",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 19,
-      "slug": "game-gift-scramble",
-      "type": "game-word",
+      "slug": "chapter-19",
+      "type": "game-scramble",
       "accent": "red",
-      "badge": "PAGE 19 / {{pages}} • ARCADE GAME #7",
-      "title": "Game 7: Birthday Word Unscramble",
-      "subtitle": "Unscramble the celebratory birthday words in honor of A---A!",
-      "storyTitle": "Crack the Royal Celebration Cipher",
+      "badge": "CHAPTER 19 • ARCADE GAME 08",
+      "title": "Unscramble The Wishes",
+      "subtitle": "Eight letters, jumbled. The words are all birthday words.",
+      "storyTitle": "The Word Chapter",
       "paragraphs": [
-        "Test your wit on Page 19! Unscramble celebratory words themed around Aik-Din, cakes, crowns, and balloons.",
-        "Use the Hint button anytime if you want a royal clue!"
+        "Word games are the quietest kind of arcade game, and this chapter is the site’s only concession to that tradition.",
+        "Each round presents a scrambled celebration word. Type the correct order, press check, receive either a small triumph or a gentle hint — never a penalty.",
+        "The word list was chosen deliberately: none of them are obscure, all of them belong to the vocabulary of this site, and at least two of them will be guessed on the first attempt.",
+        "There is a hint button. Using it is not cheating, because there is nothing to cheat at.",
+        "By the end of this chapter you will have solved all the words, which is a better outcome than most word games allow."
       ],
-      "quote": "“Every letter spells joy when the celebration is for A---A.”",
+      "timeline": null,
+      "funFacts": null,
+      "quote": "Language is just celebration with better spelling.",
       "media": [
         {
-          "title": "Gourmet Drip Cake",
-          "caption": "Click to view full screen",
-          "url": "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=1000&q=80"
+          "title": "Letter Tiles",
+          "caption": "Jumbled on purpose",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Berry Cream Cake",
-          "caption": "Sweet Aik-Din delight",
-          "url": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=80"
+          "title": "Solved",
+          "caption": "The satisfying part",
+          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Dictionary Cake",
+          "caption": "For the winners",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 20,
-      "slug": "world-of-cakes-ii",
-      "type": "cakes",
-      "accent": "green",
-      "badge": "PAGE 20 / {{pages}} • IMPERIAL CAKE EXHIBITION",
-      "title": "Imperial Cake Exhibition — Volume II",
-      "subtitle": "More extraordinary birthday cakes curated for A---A. Click any cake to view full size!",
-      "storyTitle": "Twenty Chapters of Sweetness",
+      "slug": "chapter-20",
+      "type": "gallery-page",
+      "accent": "gold",
+      "badge": "CHAPTER 20 • GRAND EXHIBITION",
+      "title": "The Imperial Cake Exhibition",
+      "subtitle": "The final and most excessive gallery on the site.",
+      "storyTitle": "The Most Cake Per Square Inch",
       "paragraphs": [
-        "Welcome to Page 20! An imperial celebration deserves a second grand exhibition of birthday cakes dressed in Red berries, dark Black chocolate, pure White cream, Emerald garnishes, and edible Gold.",
-        "Click any cake card below to open the full-screen Lightbox."
+        "If chapter five was a patisserie, this is the museum retrospective. Every cake that was considered and rejected for the earlier galleries has been given its moment here.",
+        "The selection criteria were simple: it had to be a cake, and it had to look like somebody cared. Nine photographs passed.",
+        "This is also the chapter where the site stops pretending the cakes are metaphorical. They are not. They are cakes, and they are the point.",
+        "Click any image to open it full screen. On a phone, that is a genuinely good experience. On a laptop, it is a small event.",
+        "Chapter twenty-one gets interactive again, and this time it involves a locked box."
       ],
-      "quote": "“Sweetness shared on Aik-Din stays remembered all year long.”",
+      "timeline": [
+        [
+          "Exhibit A–C",
+          "The formal cakes."
+        ],
+        [
+          "Exhibit D–G",
+          "The experimental cakes."
+        ],
+        [
+          "Exhibit H–I",
+          "The cakes nobody expected."
+        ]
+      ],
+      "funFacts": null,
+      "quote": "Excess, when it is cake, is simply generosity.",
       "media": [
         {
-          "title": "Imperial Gold & Chocolate Cake",
-          "caption": "Click to enlarge",
-          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
+          "title": "Exhibit A",
+          "caption": "Tiered and unreasonable",
+          "url": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Pure White Wedding-Tier Birthday Cake",
-          "caption": "Click to enlarge",
-          "url": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1000&q=80"
+          "title": "Exhibit B",
+          "caption": "Gold leaf, aggressively",
+          "url": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Crimson Strawberry Gateau",
-          "caption": "Click to enlarge",
-          "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=80"
+          "title": "Exhibit C",
+          "caption": "Chocolate, in three acts",
+          "url": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Sparkling Midnight Cake",
-          "caption": "Click to enlarge",
-          "url": "https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=1000&q=80"
+          "title": "Exhibit D",
+          "caption": "Berries arranged with intent",
+          "url": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Exhibit E",
+          "caption": "The green one",
+          "url": "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Exhibit F",
+          "caption": "Caramel architecture",
+          "url": "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Exhibit G",
+          "caption": "Small, exact, perfect",
+          "url": "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Exhibit H",
+          "caption": "The crowd-pleaser",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Exhibit I",
+          "caption": "Closing exhibit",
+          "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 21,
-      "slug": "musical-symphony",
-      "type": "piano",
-      "accent": "gold",
-      "badge": "PAGE 21 / {{pages}} • INTERACTIVE ROYAL PIANO",
-      "title": "Game 8: Play A Melody For A---A",
-      "subtitle": "Play the interactive 5-color Royal Keyboard or click 'Auto-Play Happy Birthday'!",
-      "storyTitle": "Compose Your Own Aik-Din Fanfare",
+      "slug": "chapter-21",
+      "type": "game-vault",
+      "accent": "red",
+      "badge": "CHAPTER 21 • ARCADE GAME 09",
+      "title": "The Gift Vault",
+      "subtitle": "Four locked boxes. One contains the best message on the site.",
+      "storyTitle": "The Chapter About Opening Things",
       "paragraphs": [
-        "Page 21 transforms your screen into a playable luxury synthesizer! Click the keys (or press keys 1–8 on your keyboard) to play crystalline notes for A---A.",
-        "Or tap Auto-Play Song to let Aik-Din perform the birthday melody automatically."
+        "A gift vault is a strange idea: a present you have to interact with before you can receive it. But anticipation is half the pleasure of a gift, and this chapter is built entirely out of anticipation.",
+        "Four boxes sit below, each with a different colour trim. Only one contains the message that was actually written for A---A. The others contain consolation prizes of varying quality.",
+        "There is no way to know which is which, and no penalty for opening all four. This is deliberate: the vault rewards curiosity rather than luck.",
+        "When the good box is found, the page responds with gold and fireworks, because that is the house style.",
+        "It is not a real gift, of course. The real gifts are the twenty chapters around this one."
       ],
-      "quote": "“Every note played today echoes in celebration of A---A.”",
+      "timeline": null,
+      "funFacts": null,
+      "quote": "The best gifts are the ones you open twice: once now, once in memory.",
       "media": [
         {
-          "title": "Fireworks Finale Preview",
-          "caption": "Celebration video",
-          "url": "https://assets.mixkit.co/videos/preview/mixkit-fireworks-illuminating-the-beach-sky-4157-large.mp4"
+          "title": "The Vault",
+          "caption": "Four boxes, one secret",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Symphony Dessert Cake",
-          "caption": "Click image to enlarge",
-          "url": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=80"
+          "title": "Gold Box",
+          "caption": "The most likely suspect",
+          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Ribbon Detail",
+          "caption": "Tied by somebody careful",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 22,
-      "slug": "twenty-four-blessings",
-      "type": "blessings",
-      "accent": "red",
-      "badge": "PAGE 22 / {{pages}} • THE 24 GOLDEN WISHES",
-      "title": "{{day}} Royal Wishes For A---A",
-      "subtitle": "One heartfelt wish for every page of Aik-Din.",
-      "storyTitle": "May Every Wish Follow A---A All Year",
+      "slug": "chapter-22",
+      "type": "list-page",
+      "accent": "green",
+      "badge": "CHAPTER 22 • THE BLESSINGS",
+      "title": "Twenty-Four Blessings",
+      "subtitle": "One blessing for each chapter. Tap them to light them up.",
+      "storyTitle": "The Blessing Chapter",
       "paragraphs": [
-        "As we approach the grand finale of Aik-Din, Page 22 gathers twenty-four shining wishes dedicated to A---A — covering joy, courage, serenity, success, laughter, and timeless health.",
-        "Click any blessing card to illuminate it in gold!"
+        "Every chapter of Aik-Din gets one blessing, and they are all on this page, arranged in a grid that exists to be tapped.",
+        "The blessings are deliberately concrete rather than abstract. Not \"may you be happy\", but \"may your morning coffee be exactly the right temperature\". Specific wishes are easier to grant.",
+        "Tap each tile and it illuminates, which is a small thing, but the page becomes brighter as you work through it, and that is the whole design.",
+        "There is no requirement to tap them all, but the people who do tend to leave this chapter feeling slightly better than when they arrived.",
+        "Chapter twenty-three is the site’s own reflection. Chapter twenty-four is the fireworks. Pace yourself accordingly."
       ],
-      "quote": "“Twenty-four wishes sealed in Red, Black, White, Green & Gold for A---A.”",
+      "timeline": null,
+      "funFacts": null,
+      "quote": "A blessing is just a wish that has been said out loud.",
       "media": [
         {
-          "title": "Golden Candle Wishes Cake",
-          "caption": "Click to view full size",
-          "url": "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1000&q=80"
+          "title": "Blessing Grid",
+          "caption": "Twenty-four, arranged",
+          "url": "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Evening Celebration Lights",
-          "caption": "Click to view full size",
-          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1000&q=80"
+          "title": "Lit Tiles",
+          "caption": "The page getting brighter",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Golden Hour Wish",
+          "caption": "The last one, usually",
+          "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 23,
-      "slug": "guestbook-wall",
-      "type": "guestbook",
-      "accent": "green",
-      "badge": "PAGE 23 / {{pages}} • AIK-DIN WISHES WALL",
-      "title": "Leave A Tribute For A---A",
-      "subtitle": "Read featured birthday messages and post your own wish onto the Aik-Din Wall!",
-      "storyTitle": "Voices of Celebration For A---A",
+      "slug": "chapter-23",
+      "type": "guestbook-page",
+      "accent": "gold",
+      "badge": "CHAPTER 23 • THE GUESTBOOK",
+      "title": "The Wishes Wall",
+      "subtitle": "Leave a wish. It stays on this page for the next reader.",
+      "storyTitle": "Why A Guestbook Still Works",
       "paragraphs": [
-        "Page 23 opens the official Aik-Din Guestbook. Every wish posted here celebrates A---A in our signature five-color royal styling.",
-        "Add a birthday tribute using the form below!"
+        "Guestbooks are one of the oldest features on the web and one of the few that never really became obsolete. The reason is simple: people like leaving a mark somewhere it will be seen.",
+        "This wall accepts any wish you want to write, and it will still be there the next time this page is opened in the same browser.",
+        "There is no moderation queue and no approval step, because the audience for this site is small, trusted, and personally invested in A---A.",
+        "The wishes that are already there were written by the site itself, as examples, and they can be replaced the moment you add your own.",
+        "Chapter twenty-four is waiting. It is the last one, and it has the biggest ending."
       ],
-      "quote": "“Shared joy is double joy — leave a golden note for A---A.”",
-      "wishes": [
-        {
-          "author": "Celebration Guest I",
-          "relation": "Well-Wisher",
-          "message": "Wishing A---A an unforgettable Aik-Din filled with health, triumph, and endless happiness!"
-        },
-        {
-          "author": "Celebration Guest II",
-          "relation": "Close Circle",
-          "message": "May every chapter ahead for A---A shine brighter than gold!"
-        },
-        {
-          "author": "Celebration Guest III",
-          "relation": "Royal Tribute",
-          "message": "Happy Birthday A---A! Here is to an extraordinary year ahead."
-        }
-      ],
+      "timeline": null,
+      "funFacts": null,
+      "quote": "A wall of wishes is a wall built out of other people’s hopes.",
       "media": [
         {
-          "title": "Guestbook Banquet Cake",
-          "caption": "Click photo to inspect",
-          "url": "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=1000&q=80"
+          "title": "The Wall",
+          "caption": "Where wishes accumulate",
+          "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Crimson Velvet Slice",
-          "caption": "Click photo to inspect",
-          "url": "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=1000&q=80"
+          "title": "Handwriting",
+          "caption": "The personal touch",
+          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Last Wish",
+          "caption": "Saved for the finale",
+          "url": "https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
     {
       "id": 24,
-      "slug": "grand-finale",
+      "slug": "chapter-24",
       "type": "finale",
-      "accent": "gold",
-      "badge": "PAGE 24 / {{pages}} • THE AIK-DIN GRAND FINALE",
-      "title": "Happy Birthday, A---A! — The Grand Finale",
-      "subtitle": "Launch the Grand 5-Color Fireworks Sky Show and replay any chapter of Aik-Din!",
-      "storyTitle": "Until The Next Aik-Din, Keep Shining A---A!",
+      "accent": "red",
+      "badge": "CHAPTER 24 • THE GRAND FINALE",
+      "title": "Happy Birthday, A---A",
+      "subtitle": "Twenty-four chapters, one name, and a sky full of fireworks.",
+      "storyTitle": "The Last Page Is The Loudest",
       "paragraphs": [
-        "You have journeyed through all twenty-four pages of Aik-Din — created exclusively in Red, Black, White, Green, and Gold for A---A.",
-        "Press the Grand Sky Salute button below to unleash continuous celebration fireworks, pop the glossy 3D balloons, or jump back to any of the {{pages}} chapters anytime!"
+        "A finale has one job: to end things in a way that makes the whole journey feel worth it. This one takes that job seriously enough to include fireworks.",
+        "Everything you have encountered is here in miniature: the balloons are still floating, the confetti is still falling, the candles are still lit, and the letters are still sealed on every other chapter.",
+        "But this chapter is not really about the site. It is about A---A, and about the simple fact that a day was made for one person and twenty-four chapters were filled to honour it.",
+        "If you take one thing from all of this, take the first paragraph of the letter in chapter three, because that is the sentence that actually matters.",
+        "Happy birthday, A---A. The whole site says it, and now so does this page."
       ],
-      "quote": "“One day, twenty-four chapters, infinite celebration — Happy Birthday, A---A!”",
+      "timeline": [
+        [
+          "Chapters 1–6",
+          "The opening and the cake."
+        ],
+        [
+          "Chapters 7–12",
+          "The games and the middle."
+        ],
+        [
+          "Chapters 13–18",
+          "The luck, the music, the flames."
+        ],
+        [
+          "Chapters 19–24",
+          "The last flare before the sky."
+        ]
+      ],
+      "funFacts": [
+        "This is the last chapter, but not the last time you can revisit any of them.",
+        "Every page is reachable directly by its own link.",
+        "The finale has the highest firework count on the whole site."
+      ],
+      "quote": "Aik-Din is not a website. It is a day that decided to be one.",
       "media": [
         {
-          "title": "Grand Finale Fireworks Sky",
-          "caption": "Full motion celebration finale",
-          "url": "https://assets.mixkit.co/videos/preview/mixkit-fireworks-illuminating-the-beach-sky-4157-large.mp4"
+          "title": "Final Fireworks",
+          "caption": "The sky closes the show",
+          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Grand Finale Royal Cake",
-          "caption": "Click to view full screen",
-          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
+          "title": "Final Cake",
+          "caption": "One last slice",
+          "url": "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "title": "Celebration Sparklers",
-          "caption": "Click to view full screen",
-          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=80"
+          "title": "The Last Balloon",
+          "caption": "Still floating",
+          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "Closing Sparkle",
+          "caption": "Until next year",
+          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     }

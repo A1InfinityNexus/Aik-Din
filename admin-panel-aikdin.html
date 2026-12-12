@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aik-Din Control Room</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/admin.css" />
+</head>
+<body>
+
+  <!-- PIN gate -->
+  <div id="pin-gate" class="pin-gate">
+    <div class="pin-box">
+      <img src="assets/logo.svg" alt="Aik-Din" style="height:64px;margin-bottom:14px;" />
+      <h1>Aik-Din Control Room</h1>
+      <p class="muted">Every word, image, video, game, colour, date and animation on the site is editable here.</p>
+      <form id="pin-form">
+        <input id="pin-input" type="password" class="input" placeholder="Admin PIN" autocomplete="off" required />
+        <p id="pin-error" class="err"></p>
+        <button type="submit" class="btn" style="width:100%;">Unlock</button>
+      </form>
+      <p class="tiny">Default PIN: <strong>1234</strong></p>
+    </div>
+  </div>
+
+  <!-- Shell -->
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div>
+        <div class="brand">
+          <img src="assets/logo.svg" alt="Aik-Din" />
+          <div>
+            <strong>Aik-Din</strong>
+            <small>Control Room</small>
+          </div>
+        </div>
+        <button class="tab-btn active" data-tab="tab-chapters" type="button">Chapters 1–24</button>
+        <button class="tab-btn" data-tab="tab-brand" type="button">Logo &amp; Branding</button>
+        <button class="tab-btn" data-tab="tab-date" type="button">Date, Gate &amp; Letter</button>
+        <button class="tab-btn" data-tab="tab-motion" type="button">Balloons &amp; Animations</button>
+        <button class="tab-btn" data-tab="tab-colors" type="button">Palette &amp; Security</button>
+        <button class="tab-btn" data-tab="tab-publish" type="button">Publish &amp; Backup</button>
+      </div>
+      <div class="sidebar-foot">
+        <a class="btn outline" href="index.html" target="_blank" rel="noopener">Preview site</a>
+        <button class="btn danger" id="btn-reset" type="button">Discard local draft</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <strong>Aik-Din • Control Room</strong>
+          <span class="muted">Paste any link — the site detects image or video automatically.</span>
+        </div>
+        <div class="top-actions">
+          <button class="btn outline" id="btn-export" type="button">Export JSON</button>
+          <button class="btn green" id="btn-save" type="button">Save changes</button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <!-- Chapters -->
+        <section id="tab-chapters" class="tab-pane active">
+          <div class="panel">
+            <h2>Chapter editor</h2>
+            <p class="muted">Choose a chapter, then edit every part of it: badge, title, subtitle, story, quote, timeline, details, media and even the interactive module type.</p>
+            <div class="field">
+              <label>Chapter</label>
+              <select id="page-selector" class="select"></select>
+            </div>
+            <div id="page-editor"></div>
+          </div>
+        </section>
+
+        <!-- Branding -->
+        <section id="tab-brand" class="tab-pane">
+          <div class="panel">
+            <h2>Logo &amp; branding</h2>
+            <div class="grid2">
+              <div class="field">
+                <label>Site name</label>
+                <input id="g-siteName" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label>Wordmark shown next to logo</label>
+                <input id="g-logoWordmark" class="input" type="text" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Logo image URL (relative or absolute)</label>
+              <input id="g-logoUrl" class="input" type="text" placeholder="assets/logo.svg" />
+              <div class="hint">Current logo: <img id="logo-preview" src="assets/logo.svg" alt="logo preview" style="height:40px;vertical-align:middle;" /></div>
+            </div>
+            <div class="field">
+              <label>Upload a new logo (SVG/PNG/JPG)</label>
+              <input id="logo-upload" type="file" accept="image/*" />
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label>Recipient name</label>
+                <input id="g-recipientName" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label>Browser tab title</label>
+                <input id="g-siteTitle" class="input" type="text" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Footer line</label>
+              <input id="g-footerText" class="input" type="text" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Date / gate / letter -->
+        <section id="tab-date" class="tab-pane">
+          <div class="panel">
+            <h2>One date controls the whole site</h2>
+            <p class="muted">Change the day here once — every headline, badge, letter line and countdown follows it.</p>
+            <div class="grid3">
+              <div class="field">
+                <label>Birthday day</label>
+                <input id="g-birthdayDay" class="input" type="number" min="1" max="31" />
+              </div>
+              <div class="field">
+                <label>Month</label>
+                <select id="g-birthdayMonth" class="select">
+                  <option>January</option><option>February</option><option>March</option><option>April</option>
+                  <option>May</option><option>June</option><option>July</option><option>August</option>
+                  <option>September</option><option>October</option><option>November</option><option>December</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Year (countdown only)</label>
+                <input id="g-year" class="input" type="number" min="2020" max="2100" />
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>First password</h2>
+            <div class="grid2">
+              <div class="field">
+                <label>Passcode shown at the door</label>
+                <input id="g-gatePin" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label>Require passcode</label>
+                <select id="g-gateEnabled" class="select">
+                  <option value="yes">Yes — ask for the passcode first</option>
+                  <option value="no">No — open the letter directly</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>The sealed letter</h2>
+            <div class="field">
+              <label>Letter title</label>
+              <input id="g-letterTitle" class="input" type="text" />
+            </div>
+            <div class="field">
+              <label>Letter body — blank line starts a new paragraph. Tokens: {{day}} {{month}} {{name}} {{pages}}</label>
+              <textarea id="g-letterBody" class="textarea" style="min-height:200px;"></textarea>
+            </div>
+            <div class="field">
+              <label>Button label</label>
+              <input id="g-letterButton" class="input" type="text" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Motion -->
+        <section id="tab-motion" class="tab-pane">
+          <div class="panel">
+            <h2>Balloons</h2>
+            <div class="toggle-row"><span>Transparent glass balloons on every chapter</span><input id="g-balloonsEnabled" type="checkbox" /></div>
+            <div class="toggle-row"><span>Balloons can be popped by clicking</span><input id="g-balloonsPoppable" type="checkbox" /></div>
+            <div class="grid2">
+              <div class="field"><label>How many balloons (5–28)</label><input id="g-balloonsCount" class="input" type="number" min="5" max="28" /></div>
+              <div class="field"><label>Speed multiplier</label><input id="g-balloonsSpeed" class="input" type="number" step="0.1" min="0.4" max="3" /></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Animations</h2>
+            <div class="toggle-row"><span>Enable the animated background, reveals and firework layer</span><input id="g-animEnabled" type="checkbox" /></div>
+            <div class="field">
+              <label>Intensity</label>
+              <select id="g-animIntensity" class="select">
+                <option value="calm">Calm</option>
+                <option value="rich">Rich (recommended)</option>
+                <option value="max">Maximum</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Colors -->
+        <section id="tab-colors" class="tab-pane">
+          <div class="panel">
+            <h2>Palette</h2>
+            <p class="muted">Red, Black and White lead the design. Green and Gold are used as accents.</p>
+            <div class="grid3">
+              <div class="field"><label>Red</label><input id="c-red" type="color" class="color" /></div>
+              <div class="field"><label>Black</label><input id="c-black" type="color" class="color" /></div>
+              <div class="field"><label>White</label><input id="c-white" type="color" class="color" /></div>
+              <div class="field"><label>Green</label><input id="c-green" type="color" class="color" /></div>
+              <div class="field"><label>Gold</label><input id="c-gold" type="color" class="color" /></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Security</h2>
+            <div class="grid2">
+              <div class="field"><label>Admin PIN (this screen)</label><input id="g-adminPin" class="input" type="text" /></div>
+              <div class="field"><label>Admin page filename</label><input class="input" type="text" value="admin-panel-aikdin.html" disabled /></div>
+            </div>
+            <p class="tiny">Note: the site is static, so a client-side PIN is a soft lock, not real authentication.</p>
+          </div>
+        </section>
+
+        <!-- Publish -->
+        <section id="tab-publish" class="tab-pane">
+          <div class="panel">
+            <h2>Publish to GitHub</h2>
+            <p class="muted">Saves the current panel state straight into <code>data/config.json</code> in the repository. GitHub Pages rebuilds in about a minute.</p>
+            <div class="grid2">
+              <div class="field"><label>Owner</label><input id="gh-owner" class="input" type="text" /></div>
+              <div class="field"><label>Repository</label><input id="gh-repo" class="input" type="text" /></div>
+              <div class="field"><label>Branch</label><input id="gh-branch" class="input" type="text" /></div>
+              <div class="field"><label>Personal access token (kept in this browser only)</label><input id="gh-token" class="input" type="password" /></div>
+            </div>
+            <button class="btn" id="btn-push" type="button">Save &amp; push to GitHub</button>
+            <p id="gh-status" class="status"></p>
+          </div>
+          <div class="panel">
+            <h2>Import config.json</h2>
+            <input id="import-file" type="file" accept="application/json" />
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Saved</div>
+  <script src="assets/admin.js"></script>
+</body>
+</html>
