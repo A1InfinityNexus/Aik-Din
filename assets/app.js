@@ -569,6 +569,26 @@ function renderSite(cfg, source) {
     previewBanner.style.display = 'inline-flex';
   }
 
+  // Optional Private VIP Access Gate
+  const siteGate = document.getElementById('site-private-gate');
+  if (siteGate && cfg.meta?.privateSiteGate?.enabled) {
+    const unlocked = sessionStorage.getItem('royal_bday_vip_unlocked') === 'true';
+    if (!unlocked) {
+      siteGate.style.display = 'flex';
+      const gateForm = document.getElementById('site-gate-form');
+      gateForm.onsubmit = (ev) => {
+        ev.preventDefault();
+        const entered = document.getElementById('site-gate-input').value.trim();
+        if (entered === String(cfg.meta.privateSiteGate.accessPin || '2026')) {
+          sessionStorage.setItem('royal_bday_vip_unlocked', 'true');
+          siteGate.style.display = 'none';
+        } else {
+          document.getElementById('site-gate-error').textContent = 'Invalid VIP Access Code.';
+        }
+      };
+    }
+  }
+
   // 1. Envelope Overlay
   const envOverlay = document.getElementById('envelope-overlay');
   if (cfg.envelope?.enabled === false) {

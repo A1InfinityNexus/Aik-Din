@@ -198,6 +198,8 @@ function bindStateToInputs() {
   document.getElementById('f-footer-text').value = state.footer?.text || '';
   document.getElementById('f-footer-admin').checked = state.footer?.showAdminLink !== false;
   document.getElementById('f-admin-pin').value = state.meta?.adminPin || '1234';
+  document.getElementById('f-private-gate-enabled').checked = state.meta?.privateSiteGate?.enabled === true;
+  document.getElementById('f-private-gate-pin').value = state.meta?.privateSiteGate?.accessPin || '2026';
 
   // Load saved GitHub Repo Connection settings
   try {
@@ -216,6 +218,10 @@ function collectInputsToState() {
   state.meta = state.meta || {};
   state.meta.siteTitle = document.getElementById('f-site-title').value.trim();
   state.meta.adminPin = document.getElementById('f-admin-pin').value.trim() || '1234';
+  state.meta.privateSiteGate = {
+    enabled: document.getElementById('f-private-gate-enabled').checked,
+    accessPin: document.getElementById('f-private-gate-pin').value.trim() || '2026'
+  };
   state.meta.theme = {
     primaryGold: document.getElementById('f-theme-gold').value,
     lightGold: document.getElementById('f-theme-light').value,
