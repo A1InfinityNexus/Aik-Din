@@ -167,11 +167,11 @@ class WindowsScreensaverBalloons {
 
     // 5-Color Glossy 3D Shading Definitions
     this.styles = [
-      { name: 'red', highlight: '#FFFFFF', mid: '#D90429', dark: '#59000E', rim: '#D4AF37' },
-      { name: 'gold', highlight: '#FFF6D0', mid: '#E8C34A', dark: '#8A6A12', rim: '#FFFFFF' },
-      { name: 'green', highlight: '#FFFFFF', mid: '#008751', dark: '#003820', rim: '#D4AF37' },
-      { name: 'white', highlight: '#FFFFFF', mid: '#F2F2F2', dark: '#999999', rim: '#D4AF37' },
-      { name: 'black', highlight: '#FFFFFF', mid: '#2C2C2C', dark: '#080808', rim: '#D4AF37' }
+      { name: 'red',   a1: '#D90429', a1d: '#D90429', a2: '#D90429', a2d: '#D90429', hi: '#FFFFFF' },
+      { name: 'gold',  a1: '#D4AF37', a1d: '#D4AF37', a2: '#D4AF37', a2d: '#D4AF37', hi: '#FFFFFF' },
+      { name: 'green', a1: '#008751', a1d: '#008751', a2: '#008751', a2d: '#008751', hi: '#FFFFFF' },
+      { name: 'white', a1: '#FFFFFF', a1d: '#FFFFFF', a2: '#FFFFFF', a2d: '#FFFFFF', hi: '#FFFFFF' },
+      { name: 'black', a1: '#FFFFFF', a1d: '#D4AF37', a2: '#FFFFFF', a2d: '#D4AF37', hi: '#FFFFFF' }
     ];
 
     if (this.canvas) {
@@ -245,66 +245,79 @@ class WindowsScreensaverBalloons {
 
   drawGlossyBalloon(ctx, b) {
     const { x, y, r, style, wobble } = b;
-    const rx = r * 0.92;
-    const ry = r * 1.1;
+    const rx = r * 0.94;
+    const ry = r * 1.12;
 
     ctx.save();
     ctx.translate(x, y);
-    ctx.rotate(Math.sin(wobble) * 0.08);
+    ctx.rotate(Math.sin(wobble) * 0.06);
 
-    // 1. Wavy Ribbon String below balloon
+    /* 1. Faint wavy ribbon string */
     ctx.beginPath();
-    ctx.moveTo(0, ry + 5);
+    ctx.moveTo(0, ry + 4);
     ctx.bezierCurveTo(
-      Math.sin(wobble) * 12, ry + 26,
-      -Math.sin(wobble) * 12, ry + 48,
-      Math.sin(wobble) * 6, ry + 68
+      Math.sin(wobble) * 10, ry + 24,
+      -Math.sin(wobble) * 10, ry + 46,
+      Math.sin(wobble) * 5, ry + 66
     );
-    ctx.strokeStyle = style.rim;
-    ctx.lineWidth = 1.5;
-    ctx.globalAlpha = 0.75;
+    ctx.strokeStyle = style.a1;
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.26;
     ctx.stroke();
 
-    // 2. Main 3D Windows-Screensaver Radial Sphere Shading
-    ctx.globalAlpha = 0.88;
-    const grad = ctx.createRadialGradient(-rx * 0.34, -ry * 0.36, r * 0.06, 0, 0, ry * 1.15);
-    grad.addColorStop(0, style.highlight);
-    grad.addColorStop(0.22, style.mid);
-    grad.addColorStop(0.82, style.dark);
-    grad.addColorStop(1, style.rim);
+    /* 2. Glass body: very light translucent tint (page stays visible through it) */
+    const body = ctx.createRadialGradient(-rx * 0.3, -ry * 0.34, r * 0.05, 0, 0, ry * 1.15);
+    body.addColorStop(0, this.withAlpha(style.a1, 0.20));
+    body.addColorStop(0.55, this.withAlpha(style.a2, 0.12));
+    body.addColorStop(1, this.withAlpha(style.a2d, 0.06));
 
+    ctx.globalAlpha = 1;
     ctx.beginPath();
     ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-    ctx.fillStyle = grad;
+    ctx.fillStyle = body;
     ctx.fill();
 
-    // Subtle Rim Outline
-    ctx.lineWidth = 1.2;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+    /* 3. Crisp 1px glass rim so the balloon reads clearly on any background */
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = this.withAlpha(style.a1, 0.42);
     ctx.stroke();
 
-    // 3. Crisp Windows Screensaver Glass Specular Highlight Window
+    /* 5. Soft specular highlight (the classic screensaver glass gleam) */
+    const gleam = ctx.createRadialGradient(-rx * 0.36, -ry * 0.4, 0, -rx * 0.36, -ry * 0.4, rx * 0.42);
+    gleam.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+    gleam.addColorStop(1, 'rgba(255, 255, 255, 0)');
     ctx.beginPath();
-    ctx.ellipse(-rx * 0.35, -ry * 0.38, rx * 0.22, ry * 0.13, -0.55, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+    ctx.ellipse(-rx * 0.36, -ry * 0.4, rx * 0.3, ry * 0.2, -0.55, 0, Math.PI * 2);
+    ctx.fillStyle = gleam;
     ctx.fill();
 
-    // Secondary tiny sparkle dot
     ctx.beginPath();
-    ctx.arc(-rx * 0.16, -ry * 0.56, r * 0.06, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.arc(-rx * 0.22, -ry * 0.52, r * 0.04, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
     ctx.fill();
 
-    // 4. Balloon Tie Knot
+    /* 6. Translucent tie knot */
+    ctx.globalAlpha = 0.35;
     ctx.beginPath();
-    ctx.moveTo(-5, ry - 1);
-    ctx.lineTo(5, ry - 1);
-    ctx.lineTo(0, ry + 7);
+    ctx.moveTo(-4, ry - 1);
+    ctx.lineTo(4, ry - 1);
+    ctx.lineTo(0, ry + 6);
     ctx.closePath();
-    ctx.fillStyle = style.mid;
+    ctx.fillStyle = style.a1;
     ctx.fill();
+    ctx.globalAlpha = 1;
 
     ctx.restore();
+  }
+
+  withAlpha(hex, alpha) {
+    const h = String(hex).replace('#', '');
+    const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+    const num = parseInt(full, 16);
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const bl = num & 255;
+    return `rgba(${r}, ${g}, ${bl}, ${alpha})`;
   }
 
   animate() {
@@ -868,14 +881,8 @@ function renderPage(pageNum) {
 
       <!-- Section 6: Chapter Bottom Pagination -->
       <nav class="chapter-pagination-bar" aria-label="Chapter Navigation">
-        <button type="button" class="btn-action outline" data-goto="${prevNum}">← Page ${prevNum}</button>
-        <div style="text-align:center;">
-          <strong style="color:var(--c-gold);font-family:var(--font-serif);font-size:1.35rem;">
-            Aik-Din • Page ${currentPageNum} of ${total}
-          </strong>
-          <div style="font-size:0.82rem;opacity:0.8;">Dedicated to ${recipient}</div>
-        </div>
-        <button type="button" class="btn-action red" data-goto="${nextNum}">Page ${nextNum} →</button>
+        <button type="button" class="btn-action outline" data-goto="${prevNum}">← Previous</button>
+        <button type="button" class="btn-action red" data-goto="${nextNum}">Next →</button>
       </nav>
 
     </div>

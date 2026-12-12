@@ -9,8 +9,9 @@
   --c-white: #FFFFFF;
   --c-green: #008751;
   --c-gold: #D4AF37;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  /* Typography cloned from a1infinitynexus.com */
+  --font-sans: 'Times New Roman', Times, Georgia, serif;
+  --font-serif: 'Times New Roman', Times, Georgia, serif;
 }
 
 * {

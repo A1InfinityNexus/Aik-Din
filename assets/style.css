@@ -15,8 +15,9 @@
   --c-green: #008751;
   --c-gold: #D4AF37;
 
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Typography cloned from a1infinitynexus.com (Times New Roman editorial) */
+  --font-serif: 'Times New Roman', Times, Georgia, serif;
+  --font-sans: 'Times New Roman', Times, Georgia, serif;
 }
 
 * {
@@ -42,6 +43,17 @@ body {
   position: relative;
 }
 
+/* Editorial heading scale in the a1infinitynexus.com spirit */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Times New Roman', Times, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+strong, b {
+  font-weight: 700;
+}
+
 /* Custom 5-Color Scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
@@ -63,7 +75,7 @@ body {
   inset: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 3;
+  z-index: 55; /* transparent glass balloons float ABOVE pages & cards, below sticky nav */
   pointer-events: none; /* Clicks handled via smart hit-test listener so page buttons always work */
 }
 
@@ -302,6 +314,13 @@ main {
   );
 }
 
+.eyebrow-pill, .badge, .block-heading + .eyebrow {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
 .eyebrow-pill {
   display: inline-block;
   padding: 8px 20px;
@@ -316,11 +335,18 @@ main {
   margin-bottom: 22px;
 }
 
+.page-main-title,
+.site-header .brand-titles strong,
+.site-footer h3 {
+  font-family: 'Times New Roman', Times, Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
 .page-main-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-size: clamp(2.5rem, 5.4vw, 4.5rem); /* matches a1infinitynexus.com 72px scale */
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.04;
   color: var(--c-white);
   margin-bottom: 18px;
 }
@@ -332,6 +358,7 @@ main {
 }
 
 .page-main-subtitle {
+  font-style: italic; /* a1infinitynexus.com italic accent */
   max-width: 720px;
   font-size: clamp(1.05rem, 2vw, 1.25rem);
   color: var(--c-white);
@@ -818,7 +845,7 @@ main {
 .chapter-pagination-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 16px;
   flex-wrap: wrap;
   padding: 28px;
@@ -826,6 +853,11 @@ main {
   border: 2px solid var(--c-gold);
   background: var(--c-black);
   margin-top: 40px;
+}
+
+.chapter-pagination-bar .btn-action {
+  min-width: 150px;
+  justify-content: center;
 }
 
 /* ==========================================================================
