@@ -3,7 +3,7 @@
     "siteTitle": "A Golden Celebration — Happy Birthday",
     "adminPin": "1234",
     "privateSiteGate": {
-      "enabled": false,
+      "enabled": true,
       "accessPin": "2026"
     },
     "theme": {
