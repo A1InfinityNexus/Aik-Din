@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "siteTitle": "A Golden Celebration — Happy Birthday",
+    "adminPin": "1234",
+    "theme": {
+      "primaryGold": "#D4AF37",
+      "lightGold": "#F3E5AB",
+      "darkBg": "#070709",
+      "cardBg": "#111116",
+      "accentRose": "#C59B6D",
+      "enableParticles": true,
+      "enableCursorTrail": true,
+      "enableMusic": true
+    }
+  },
+  "hero": {
+    "badge": "A ROYAL CELEBRATION",
+    "greeting": "Happy Birthday",
+    "recipientName": "Zara",
+    "age": "24",
+    "showAgeBadge": true,
+    "subtitle": "May your year ahead shimmer with golden moments, boundless joy, and unforgettable elegance.",
+    "birthdayDate": "2026-12-25T00:00:00",
+    "showCountdown": true,
+    "ctaText": "Unwrap Your Surprise"
+  },
+  "envelope": {
+    "enabled": true,
+    "sealText": "Z",
+    "frontLabel": "Exclusively For You",
+    "tapHint": "Click the Golden Wax Seal to Open"
+  },
+  "letter": {
+    "enabled": true,
+    "heading": "A Personal Note For You",
+    "salutation": "Dearest Zara,",
+    "paragraphs": [
+      "On this extraordinary day, the world celebrates the brilliance, warmth, and grace you bring into every room you enter.",
+      "Every laugh shared, every milestone conquered, and every quiet moment of kindness makes your story truly one of a kind. May this chapter bring bold dreams to life and surround you with endless love.",
+      "Here is to radiant health, timeless memories, and a celebration worthy of royalty."
+    ],
+    "signOff": "With Endless Love & Warmest Wishes,",
+    "senderName": "Your Loved Ones"
+  },
+  "cake": {
+    "enabled": true,
+    "heading": "Make a Golden Wish",
+    "instruction": "Close your eyes, make a wish, and blow out the candles (click each flame or use your microphone!)",
+    "wishRevealedMessage": "✨ May every secret wish of your heart turn into reality this year! ✨",
+    "candleCount": 5
+  },
+  "gallery": {
+    "enabled": true,
+    "heading": "Cherished Golden Memories",
+    "subheading": "Moments frozen in time that make life sparkle",
+    "items": [
+      {
+        "id": "mem-1",
+        "title": "Golden Hour Glow",
+        "date": "Summer Memories",
+        "caption": "Laughter that lights up even the quietest evenings.",
+        "imageUrl": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        "id": "mem-2",
+        "title": "Midnight Toast",
+        "date": "Unforgettable Night",
+        "caption": "Celebrating milestones under a canopy of city lights.",
+        "imageUrl": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        "id": "mem-3",
+        "title": "Sweetest Celebrations",
+        "date": "Pure Joy",
+        "caption": "Every year gets brighter, bolder, and sweeter.",
+        "imageUrl": "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        "id": "mem-4",
+        "title": "Sparkling Horizons",
+        "date": "New Adventures",
+        "caption": "Here is to all the places you have yet to conquer.",
+        "imageUrl": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=900&q=80"
+      }
+    ]
+  },
+  "timeline": {
+    "enabled": true,
+    "heading": "Reasons We Celebrate You",
+    "items": [
+      {
+        "id": "tl-1",
+        "tag": "01 • RADIANCE",
+        "title": "Unmatched Warmth & Grace",
+        "description": "You have a rare gift of making everyone around you feel valued, heard, and inspired."
+      },
+      {
+        "id": "tl-2",
+        "tag": "02 • AMBITION",
+        "title": "Fearless Pursuit of Dreams",
+        "description": "Watching your dedication turn visions into reality inspires everyone lucky enough to know you."
+      },
+      {
+        "id": "tl-3",
+        "tag": "03 • LOYALTY",
+        "title": "A Heart of Pure Gold",
+        "description": "Through every season of life, your kindness and genuine spirit remain timeless."
+      }
+    ]
+  },
+  "giftBox": {
+    "enabled": true,
+    "heading": "Your Royal Gift Awaits",
+    "subtitle": "Tap the luxury gift box to reveal your special birthday surprise",
+    "surpriseTitle": "VIP Birthday Experience!",
+    "surpriseMessage": "Get ready for an unforgettable celebratory dinner & surprise treat curated exclusively for you!",
+    "couponCode": "ROYAL-BDAY-2026"
+  },
+  "wishesWall": {
+    "enabled": true,
+    "heading": "Wall of Golden Wishes",
+    "allowVisitorPost": true,
+    "items": [
+      {
+        "id": "w-1",
+        "author": "Ahsan",
+        "relation": "Best Friend",
+        "message": "Wishing you the happiest of birthdays! May this year bring nonstop success and happiness."
+      },
+      {
+        "id": "w-2",
+        "author": "Sara",
+        "relation": "Sister",
+        "message": "Happy Birthday to the brightest star in our family! Keep shining effortlessly."
+      },
+      {
+        "id": "w-3",
+        "author": "Bilal",
+        "relation": "Colleague",
+        "message": "Cheers to another year of greatness, laughter, and big wins!"
+      }
+    ]
+  },
+  "footer": {
+    "text": "Crafted with Golden Love & Celebration",
+    "showAdminLink": true
+  }
+}
