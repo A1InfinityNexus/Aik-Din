@@ -6,16 +6,24 @@ A grand, long-scroll celebration website built exclusively for **A---A**, using 
 - 🌐 **Live site:** https://a1infinitynexus.github.io/Aik-Din/
 - ⚙️ **Admin Studio:** https://a1infinitynexus.github.io/Aik-Din/admin.html (PIN `1234`)
 
+## First visit flow
+
+1. **Passcode screen** — the “first password” (default `2026`, changeable in Admin).
+2. **Sealed letter** — a letter written for A---A; *the whole website lives inside it*.
+3. **The celebration** — the long interactive pages open after pressing the letter's button.
+
 ## What's inside
 
 | Feature | Details |
 | --- | --- |
-| 24 long pages | `#page-1` … `#page-24`, each a full-length chapter with hero, interactive module, story, quote and media gallery |
+| Long editorial pages | `#page-1` … `#page-24`, styled after A1InfinityNexus.com: white background, Times headline with red italic second line, full-width sections and tidy 24px gutters |
+| One date, everywhere | Admin has a single *Birthday Day / Month / Year* control — every headline, badge, letter line and countdown follows it automatically |
 | Windows Screensaver balloons | Glossy 3D radial-shaded balloons float, bounce and collide on **all 24 pages** — click one to pop it with sparkles |
 | Games & ceremonies | Balloon Pop Frenzy, Memory Match, Cake & Gift Catcher, 5-Color Spin Wheel, Aik-Din Quiz, Ignite 24 Candles, Word Unscramble, Royal Piano + candle blow-out, Gift Vault, 24 Blessings, Guestbook, Grand Finale |
 | Cakes, photos & videos | Every page carries cake photography and/or video media |
 | Clickable images | Every image opens a full-screen lightbox |
 | Admin Panel placement | **No Admin link in the public header** — it lives only in the bottom footer |
+| No number strip | The public header has only Brand · Previous · Page x / y · Next · Music · Salute |
 | Smart media paste | In Admin, paste **any** link (JPG/PNG/WebP, MP4/WebM/MOV, YouTube, Shorts, Vimeo) and the site auto-detects and renders it as an image or a video, with a live badge + preview |
 | GitHub sync | Admin pushes `data/config.json` straight to `A1InfinityNexus/Aik-Din` via the GitHub contents API — no server, no cost |
 
@@ -24,7 +32,7 @@ A grand, long-scroll celebration website built exclusively for **A---A**, using 
 ```
 index.html            public 24-page site
 admin.html            Admin Studio (footer-linked only)
-assets/style.css      5-color public stylesheet
+assets/style.css      A1InfinityNexus-style public stylesheet (Red/White/Black lead, Green/Gold accents)
 assets/app.js         24-page engine, balloon screensaver, lightbox, games, media auto-detect
 assets/admin.css      5-color admin stylesheet
 assets/admin.js       Admin logic (aik_din_config_v2), auto-detect, GitHub push

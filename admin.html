@@ -13,7 +13,7 @@
   <!-- PIN Lock Screen -->
   <div id="pin-gate" class="pin-gate">
     <div class="pin-box">
-      <h1 style="font-family:var(--font-serif);font-size:2.3rem;color:var(--c-gold);margin-bottom:8px;">🔐 Aik-Din Admin Studio</h1>
+      <h1 style="font-family:var(--font-serif);font-size:2.3rem;color:var(--c-red);margin-bottom:8px;">Aik-Din Admin Studio</h1>
       <p style="margin-bottom:18px;font-size:0.9rem;">Enter your Admin PIN to edit all 24 Pages, Auto-Detect Image/Video Links, Balloons, and GitHub Live Sync.<br/><strong style="color:var(--c-gold);">Default PIN: 1234</strong></p>
       <form id="pin-form">
         <input id="pin-input" type="password" class="input" placeholder="Enter PIN (1234)" style="text-align:center;font-size:1.1rem;letter-spacing:0.25em;margin-bottom:12px;" required />
@@ -140,15 +140,29 @@
               </div>
             </div>
 
+            <div class="field">
+              <label>Browser Tab Title</label>
+              <input id="g-site-title" type="text" class="input" />
+            </div>
+
             <div class="field-grid">
               <div class="field">
-                <label>Browser Tab Title</label>
-                <input id="g-site-title" type="text" class="input" />
+                <label>Birthday Day — change this once, the whole site follows</label>
+                <input id="g-bday-day" type="number" min="1" max="31" class="input" placeholder="25" />
               </div>
               <div class="field">
-                <label>Countdown Target Date & Time</label>
-                <input id="g-bday-date" type="datetime-local" class="input" />
+                <label>Birthday Month</label>
+                <select id="g-bday-month" class="select">
+                  <option>January</option><option>February</option><option>March</option><option>April</option>
+                  <option>May</option><option>June</option><option>July</option><option>August</option>
+                  <option>September</option><option>October</option><option>November</option><option>December</option>
+                </select>
               </div>
+            </div>
+
+            <div class="field">
+              <label>Year (used for the live countdown only)</label>
+              <input id="g-bday-year" type="number" min="2024" max="2100" class="input" placeholder="2026" />
             </div>
 
             <div class="field">
@@ -158,7 +172,39 @@
           </div>
 
           <div class="panel-card">
-            <h3>🎈 Windows Screensaver 3D Glossy Balloons (All 24 Pages)</h3>
+            <h3>✉️ First Password & Sealed Letter</h3>
+            <p style="margin-bottom:16px;font-size:0.9rem;">
+              Visitors first see the passcode screen, then the sealed letter — and the celebration website lives inside that letter.
+            </p>
+            <div class="field-grid">
+              <div class="field">
+                <label>First Password (site passcode)</label>
+                <input id="s-vip-pin-2" type="text" class="input" placeholder="2026" />
+              </div>
+              <div class="field">
+                <label>Require Password On First Visit</label>
+                <select id="s-vip-enabled-2" class="select">
+                  <option value="yes">Yes — show the passcode screen first</option>
+                  <option value="no">No — open the letter directly</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Letter Title</label>
+              <input id="g-letter-title" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label>Letter Body (blank line = new paragraph — you can use {{day}}, {{month}}, {{name}}, {{pages}})</label>
+              <textarea id="g-letter-body" class="textarea" style="min-height:190px;"></textarea>
+            </div>
+            <div class="field">
+              <label>Letter Button Text</label>
+              <input id="g-letter-button" type="text" class="input" />
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>🎈 Transparent Screensaver Balloons (All Pages)</h3>
             <div class="toggle-row">
               <span>Show Glossy 3D Balloons Floating Across All 24 Pages</span>
               <input id="g-balloons-enabled" type="checkbox" />
@@ -210,20 +256,11 @@
 
           <div class="panel-card">
             <h3>🔐 Admin PIN & Optional Private Website Lock</h3>
-            <div class="field-grid">
-              <div class="field">
-                <label>Admin Studio Unlock PIN</label>
-                <input id="s-admin-pin" type="text" class="input" />
-              </div>
-              <div class="field">
-                <label>Private Website VIP Passcode</label>
-                <input id="s-vip-pin" type="text" class="input" />
-              </div>
+            <div class="field">
+              <label>Admin Studio Unlock PIN</label>
+              <input id="s-admin-pin" type="text" class="input" />
             </div>
-            <div class="toggle-row">
-              <span>Lock Public Website Behind VIP Passcode (Enable for private review, disable for open access)</span>
-              <input id="s-vip-enabled" type="checkbox" />
-            </div>
+            <p style="font-size:0.85rem;color:#666;">The visitor passcode and the sealed letter are managed in the “Site Name, A---A &amp; Balloons” tab.</p>
           </div>
         </section>
 

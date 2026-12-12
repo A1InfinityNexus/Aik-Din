@@ -94,7 +94,12 @@ async function fetchInitialConfig() {
       privateSiteGate: { enabled: false, accessPin: '2026' },
       palette: { red: '#D90429', black: '#080808', white: '#FFFFFF', green: '#008751', gold: '#D4AF37' },
       balloons: { enabled: true, count: 14, speed: 1, poppable: true },
+      birthdayDay: 25,
+      birthdayMonth: 'December',
       birthdayDate: '2026-12-25T00:00:00',
+      letterTitle: 'A Sealed Letter For A---A',
+      letterBody: '',
+      letterButton: 'Open the Celebration →',
       footerText: 'Aik-Din • Crafted Exclusively For A---A'
     },
     pages: []
@@ -113,8 +118,18 @@ function bindStateToInputs() {
   document.getElementById('g-site-name').value = m.siteName || 'Aik-Din';
   document.getElementById('g-recipient').value = m.recipientName || 'A---A';
   document.getElementById('g-site-title').value = m.siteTitle || '';
-  document.getElementById('g-bday-date').value = (m.birthdayDate || '2026-12-25T00:00:00').slice(0, 16);
   document.getElementById('g-footer-text').value = m.footerText || '';
+
+  document.getElementById('g-bday-day').value = m.birthdayDay || 25;
+  document.getElementById('g-bday-month').value = m.birthdayMonth || 'December';
+  const yearFromDate = m.birthdayDate ? Number(String(m.birthdayDate).slice(0, 4)) : new Date().getFullYear();
+  document.getElementById('g-bday-year').value = yearFromDate || new Date().getFullYear();
+
+  document.getElementById('g-letter-title').value = m.letterTitle || '';
+  document.getElementById('g-letter-body').value = m.letterBody || '';
+  document.getElementById('g-letter-button').value = m.letterButton || 'Open the Celebration →';
+  document.getElementById('s-vip-pin-2').value = m.privateSiteGate?.accessPin || '2026';
+  document.getElementById('s-vip-enabled-2').value = m.privateSiteGate?.enabled ? 'yes' : 'no';
 
   document.getElementById('g-balloons-enabled').checked = bal.enabled !== false;
   document.getElementById('g-balloons-pop').checked = bal.poppable !== false;
@@ -128,8 +143,6 @@ function bindStateToInputs() {
   document.getElementById('c-gold').value = pal.gold || '#D4AF37';
 
   document.getElementById('s-admin-pin').value = m.adminPin || '1234';
-  document.getElementById('s-vip-pin').value = gate.accessPin || '2026';
-  document.getElementById('s-vip-enabled').checked = Boolean(gate.enabled);
 
   const gh = JSON.parse(localStorage.getItem(GH_SETTINGS_KEY) || '{}');
   if (gh.owner) document.getElementById('gh-owner').value = gh.owner;
@@ -146,9 +159,21 @@ function collectGlobalInputs() {
   m.siteName = document.getElementById('g-site-name').value.trim() || 'Aik-Din';
   m.recipientName = document.getElementById('g-recipient').value.trim() || 'A---A';
   m.siteTitle = document.getElementById('g-site-title').value.trim();
-  const dt = document.getElementById('g-bday-date').value;
-  m.birthdayDate = dt ? `${dt}:00`.replace(':00:00', ':00') : m.birthdayDate;
   m.footerText = document.getElementById('g-footer-text').value.trim();
+
+  const day = Math.max(1, Math.min(31, Number(document.getElementById('g-bday-day').value) || 25));
+  const month = document.getElementById('g-bday-month').value || 'December';
+  const year = Number(document.getElementById('g-bday-year').value) || new Date().getFullYear();
+  const monthIdx = new Date(`${month} 1, ${year}`).getMonth();
+  const pad = (n) => String(n).padStart(2, '0');
+
+  m.birthdayDay = day;
+  m.birthdayMonth = month;
+  m.birthdayDate = `${year}-${pad(monthIdx + 1)}-${pad(day)}T00:00:00`;
+
+  m.letterTitle = document.getElementById('g-letter-title').value.trim();
+  m.letterBody = document.getElementById('g-letter-body').value;
+  m.letterButton = document.getElementById('g-letter-button').value.trim() || 'Open the Celebration →';
 
   m.balloons = m.balloons || {};
   m.balloons.enabled = document.getElementById('g-balloons-enabled').checked;
@@ -166,8 +191,8 @@ function collectGlobalInputs() {
 
   m.adminPin = document.getElementById('s-admin-pin').value.trim() || '1234';
   m.privateSiteGate = {
-    enabled: document.getElementById('s-vip-enabled').checked,
-    accessPin: document.getElementById('s-vip-pin').value.trim() || '2026'
+    enabled: document.getElementById('s-vip-enabled-2').value === 'yes',
+    accessPin: document.getElementById('s-vip-pin-2').value.trim() || '2026'
   };
 }
 

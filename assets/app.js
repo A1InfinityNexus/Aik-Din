@@ -57,6 +57,50 @@ function detectMediaType(rawUrl) {
   return { kind: 'image', src: url };
 }
 
+/* ============================================================================
+   Dynamic celebration date + text token replacement
+   Admin controls meta.birthdayDay / birthdayMonth once — the whole site follows.
+   ============================================================================ */
+function ordinal(n) {
+  const num = Number(n) || 1;
+  const s = ['th', 'st', 'nd', 'rd'];
+  const v = num % 100;
+  return num + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+
+function applyTokens(text) {
+  if (typeof text !== 'string') return text;
+  const meta = (CONFIG && CONFIG.meta) || {};
+  const day = ordinal(meta.birthdayDay || 25);
+  const month = meta.birthdayMonth || 'December';
+  const pages = (CONFIG && CONFIG.pages ? CONFIG.pages.length : 24);
+  return text
+    .replace(/\{\{day\}\}/g, day)
+    .replace(/\{\{daynum\}\}/g, String(meta.birthdayDay || 25))
+    .replace(/\{\{month\}\}/g, month)
+    .replace(/\{\{pages\}\}/g, String(pages))
+    .replace(/\{\{name\}\}/g, meta.recipientName || 'A---A');
+}
+
+
+/* Celebration date, driven only by Admin's single day/month/year setting */
+function celebrationTimestamp() {
+  const meta = CONFIG.meta || {};
+  if (meta.birthdayDate) {
+    const t = new Date(meta.birthdayDate).getTime();
+    if (!isNaN(t)) return t;
+  }
+  const now = new Date();
+  const day = Number(meta.birthdayDay) || 25;
+  const monthName = meta.birthdayMonth || 'December';
+  const monthIdx = new Date(`${monthName} 1, ${now.getFullYear()}`).getMonth();
+  return new Date(now.getFullYear(), monthIdx, day, 0, 0, 0).getTime();
+}
+
+function esc(text) {
+  return escapeHtml(applyTokens(text));
+}
+
 function escapeHtml(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -267,9 +311,9 @@ class WindowsScreensaverBalloons {
 
     /* 2. Glass body: very light translucent tint (page stays visible through it) */
     const body = ctx.createRadialGradient(-rx * 0.3, -ry * 0.34, r * 0.05, 0, 0, ry * 1.15);
-    body.addColorStop(0, this.withAlpha(style.a1, 0.20));
-    body.addColorStop(0.55, this.withAlpha(style.a2, 0.12));
-    body.addColorStop(1, this.withAlpha(style.a2d, 0.06));
+    body.addColorStop(0, this.withAlpha(style.a1, 0.14));
+    body.addColorStop(0.55, this.withAlpha(style.a2, 0.09));
+    body.addColorStop(1, this.withAlpha(style.a2d, 0.04));
 
     ctx.globalAlpha = 1;
     ctx.beginPath();
@@ -279,7 +323,7 @@ class WindowsScreensaverBalloons {
 
     /* 3. Crisp 1px glass rim so the balloon reads clearly on any background */
     ctx.lineWidth = 1;
-    ctx.strokeStyle = this.withAlpha(style.a1, 0.42);
+    ctx.strokeStyle = this.withAlpha(style.a1, 0.35);
     ctx.stroke();
 
     /* 5. Soft specular highlight (the classic screensaver glass gleam) */
@@ -500,14 +544,14 @@ function renderMediaGridHTML(mediaItems = []) {
       const detected = detectMediaType(m.url);
       let thumbHtml = '';
       if (detected.kind === 'iframe') {
-        thumbHtml = `<iframe class="media-iframe" src="${escapeHtml(detected.src)}" allowfullscreen loading="lazy"></iframe>`;
+        thumbHtml = `<iframe class="media-iframe" src="${esc(detected.src)}" allowfullscreen loading="lazy"></iframe>`;
       } else if (detected.kind === 'video') {
-        thumbHtml = `<video class="media-video-player" src="${escapeHtml(detected.src)}" controls playsinline preload="metadata"></video>`;
+        thumbHtml = `<video class="media-video-player" src="${esc(detected.src)}" controls playsinline preload="metadata"></video>`;
       } else {
         thumbHtml = `
-          <img class="clickable-photo" src="${escapeHtml(detected.src)}"
-               alt="${escapeHtml(m.title)}"
-               data-caption="${escapeHtml(m.title)} — ${escapeHtml(m.caption || '')}"
+          <img class="clickable-photo" src="${esc(detected.src)}"
+               alt="${esc(m.title)}"
+               data-caption="${esc(m.title)} — ${esc(m.caption || '')}"
                loading="lazy"
                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22550%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23080808%22 stroke=%22%23D4AF37%22 stroke-width=%228%22/><text x=%2250%25%22 y=%2246%25%22 fill=%22%23D4AF37%22 font-family=%22Georgia%22 font-size=%2236%22 text-anchor=%22middle%22>🎂 Aik-Din Cake &amp; Media</text><text x=%2250%25%22 y=%2258%25%22 fill=%22%23FFFFFF%22 font-family=%22sans-serif%22 font-size=%2220%22 text-anchor=%22middle%22>For A---A (Click to View)</text></svg>'" />
           <span class="zoom-badge">🔍 Click to Enlarge</span>`;
@@ -517,8 +561,8 @@ function renderMediaGridHTML(mediaItems = []) {
       <article class="media-card">
         <div class="media-thumb-wrap">${thumbHtml}</div>
         <div class="media-info">
-          <h4>${escapeHtml(m.title || 'Aik-Din Celebration')}</h4>
-          <p>${escapeHtml(m.caption || 'Exclusively for A---A')}</p>
+          <h4>${esc(m.title || 'Aik-Din Celebration')}</h4>
+          <p>${esc(m.caption || 'Exclusively for A---A')}</p>
         </div>
       </article>`;
     })
@@ -531,7 +575,8 @@ function renderMediaGridHTML(mediaItems = []) {
    7. Render Interactive Feature / Game Modules Per Page Type
    ============================================================================ */
 function renderInteractiveFeatureHTML(page) {
-  const recipient = escapeHtml(CONFIG.meta?.recipientName || 'A---A');
+  const recipient = esc(CONFIG.meta?.recipientName || 'A---A');
+  const TOTAL = CONFIG.pages ? CONFIG.pages.length : 24;
 
   switch (page.type) {
     case 'hero':
@@ -546,7 +591,7 @@ function renderInteractiveFeatureHTML(page) {
             <div class="cd-card"><strong id="cd-m">00</strong><span>Minutes</span></div>
             <div class="cd-card"><strong id="cd-s">00</strong><span>Seconds</span></div>
           </div>
-          <p id="cd-note" style="color:var(--c-gold);font-weight:700;margin-top:10px;"></p>
+          <p id="cd-note" style="color:var(--c-red);font-weight:700;margin-top:10px;"></p>
         </div>`;
 
     case 'envelope':
@@ -554,7 +599,7 @@ function renderInteractiveFeatureHTML(page) {
         <div class="long-section-block border-red" style="text-align:center;">
           <h2 class="block-heading">✉️ Tap To Break The Golden Seal For ${recipient}</h2>
           <div id="interactive-scroll-box" style="max-width:520px;margin:24px auto;padding:38px 26px;border:3px solid var(--c-gold);border-radius:22px;background:var(--c-red);cursor:pointer;transition:transform 0.3s ease;">
-            <div style="width:74px;height:74px;border-radius:50%;background:var(--c-gold);color:var(--c-black);font-family:var(--font-serif);font-size:1.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;border:3px solid var(--c-white);">AD</div>
+            <div style="padding:0 16px;min-width:96px;height:74px;border-radius:999px;background:var(--c-gold);color:var(--c-black);font-family:var(--font-serif);font-size:1.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;border:3px solid var(--c-white);">${recipient}</div>
             <h3 style="font-family:var(--font-serif);font-size:2rem;color:var(--c-white);">Official Aik-Din Royal Scroll</h3>
             <p id="scroll-reveal-text" style="margin-top:10px;color:var(--c-white);font-weight:600;">Click here to break the seal & unveil ${recipient}'s royal proclamation!</p>
           </div>
@@ -658,13 +703,13 @@ function renderInteractiveFeatureHTML(page) {
       return `
         <div class="long-section-block border-green">
           <div class="game-arena">
-            <h2 class="block-heading">🕯️ Arcade Game #6: Ignite All 24 Flames For ${recipient}</h2>
-            <p style="margin-bottom:14px;">Click every unlit candle below to ignite all 24 chapters of Aik-Din!</p>
+            <h2 class="block-heading">🕯️ Arcade Game #6: Ignite All ${TOTAL} Flames For ${recipient}</h2>
+            <p style="margin-bottom:14px;">Click every unlit candle below to ignite all ${TOTAL} chapters of Aik-Din!</p>
             <div class="game-hud">
-              <span class="hud-pill">Lit: <strong id="c24-count" style="color:var(--c-gold);">0 / 24</strong></span>
+              <span class="hud-pill">Lit: <strong id="c24-count" style="color:var(--c-red);">0 / ${TOTAL}</strong></span>
             </div>
             <div id="c24-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:12px;max-width:680px;margin:18px auto;"></div>
-            <button id="c24-reset" type="button" class="btn-action outline">Reset 24 Candles</button>
+            <button id="c24-reset" type="button" class="btn-action outline">Reset ${TOTAL} Candles</button>
           </div>
         </div>`;
 
@@ -683,11 +728,11 @@ function renderInteractiveFeatureHTML(page) {
                 (c, idx) => `
               <div class="gift-chest-card" data-chest="${idx}" style="border:2px solid var(--c-${c.color === 'red' ? 'red' : c.color === 'green' ? 'green' : 'gold'});border-radius:20px;padding:28px;text-align:center;cursor:pointer;background:#080808;">
                 <div style="font-size:3.2rem;margin-bottom:10px;">🎁</div>
-                <h3 style="font-family:var(--font-serif);font-size:1.6rem;color:var(--c-gold);">${escapeHtml(c.label)}</h3>
+                <h3 style="font-family:var(--font-serif);font-size:1.6rem;color:var(--c-gold);">${esc(c.label)}</h3>
                 <p class="chest-hint" style="margin-top:8px;font-size:0.9rem;">Tap to Unwrap Surprise</p>
                 <div class="chest-secret" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--c-gold);">
-                  <strong style="color:var(--c-gold);display:block;margin-bottom:6px;">${escapeHtml(c.title)}</strong>
-                  <p>${escapeHtml(c.message)}</p>
+                  <strong style="color:var(--c-gold);display:block;margin-bottom:6px;">${esc(c.title)}</strong>
+                  <p>${esc(c.message)}</p>
                 </div>
               </div>`
               )
@@ -735,7 +780,7 @@ function renderInteractiveFeatureHTML(page) {
         </div>`;
 
     case 'blessings': {
-      const list = Array.from({ length: 24 }, (_, i) => [
+      const list = Array.from({ length: TOTAL }, (_, i) => [
         'Radiant Health', 'Unstoppable Joy', 'Golden Prosperity', 'Deep Serenity',
         'Bold Courage', 'True Laughter', 'Creative Spark', 'Timeless Grace',
         'Loyal Companions', 'Peaceful Mornings', 'Victorious Goals', 'Sweet Memories',
@@ -745,14 +790,14 @@ function renderInteractiveFeatureHTML(page) {
       ][i]);
       return `
         <div class="long-section-block border-red">
-          <h2 class="block-heading" style="text-align:center;">✨ Click Any Of The 24 Blessings To Illuminate</h2>
+          <h2 class="block-heading" style="text-align:center;">✨ Click Any Of The ${TOTAL} Blessings To Illuminate</h2>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px;">
             ${list
               .map(
                 (b, idx) => `
               <div class="blessing-tile" style="padding:18px;border:1.5px solid var(--c-gold);border-radius:14px;cursor:pointer;text-align:center;transition:all 0.25s ease;">
                 <strong style="color:var(--c-gold);display:block;font-size:0.8rem;">WISH #${String(idx + 1).padStart(2, '0')}</strong>
-                <span style="font-family:var(--font-serif);font-size:1.3rem;">${escapeHtml(b)}</span>
+                <span style="font-family:var(--font-serif);font-size:1.3rem;">${esc(b)}</span>
               </div>`
               )
               .join('')}
@@ -803,92 +848,69 @@ function renderPage(pageNum) {
   const total = CONFIG.pages.length;
   currentPageNum = Math.min(total, Math.max(1, Number(pageNum) || 1));
   const page = CONFIG.pages[currentPageNum - 1];
-  const recipient = escapeHtml(CONFIG.meta?.recipientName || 'A---A');
+  const recipient = esc(CONFIG.meta?.recipientName || 'A---A');
+  const dayLabel = `${ordinal(CONFIG.meta?.birthdayDay || 25)} of ${CONFIG.meta?.birthdayMonth || 'December'}`;
 
-  // Update URL hash cleanly without jumping mid-scroll
   if (window.location.hash !== `#page-${currentPageNum}`) {
     history.replaceState(null, '', `#page-${currentPageNum}`);
   }
 
-  // Sync top dropdown & pills
-  document.getElementById('page-jump-select').value = String(currentPageNum);
-  document.querySelectorAll('.page-pill').forEach((pill) => {
-    pill.classList.toggle('active', Number(pill.dataset.p) === currentPageNum);
-  });
+  const label = document.getElementById('header-page-label');
+  if (label) label.textContent = `Page ${currentPageNum} / ${total}`;
 
   const stage = document.getElementById('page-stage');
   const prevNum = currentPageNum > 1 ? currentPageNum - 1 : total;
   const nextNum = currentPageNum < total ? currentPageNum + 1 : 1;
 
   stage.innerHTML = `
-    <div class="aik-page-wrapper accent-${escapeHtml(page.accent || 'gold')}">
+    <div class="aik-page">
 
-      <!-- Section 1: Tall Luxury Hero Banner -->
-      <section class="page-hero-banner">
-        <span class="eyebrow-pill">${escapeHtml(page.badge || `PAGE ${currentPageNum} / ${total}`)}</span>
-        <h1 class="page-main-title">${escapeHtml(page.title)}</h1>
-        <p class="page-main-subtitle">${escapeHtml(page.subtitle)}</p>
-
-        <div class="five-color-dots">
-          <span class="dot-red"></span>
-          <span class="dot-black"></span>
-          <span class="dot-white"></span>
-          <span class="dot-green"></span>
-          <span class="dot-gold"></span>
-        </div>
-
-        <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
-          <a href="#chapter-interactive" class="btn-action">Explore Page ${currentPageNum} ↓</a>
-          ${
-            currentPageNum < total
-              ? `<button type="button" class="btn-action outline" data-goto="${nextNum}">Next: Page ${nextNum} →</button>`
-              : `<button type="button" class="btn-action green" data-goto="1">↺ Back to Page 1</button>`
-          }
+      <!-- 1. Editorial hero (A1InfinityNexus layout) -->
+      <section class="page-hero">
+        <p class="eyebrow-pill">${esc(page.badge || `Page ${currentPageNum} of ${total}`)}</p>
+        <h1 class="page-main-title">
+          ${esc(page.title)}
+          <em>${dayLabel} — for ${recipient}.</em>
+        </h1>
+        <p class="page-main-subtitle">${esc(page.subtitle)}</p>
+        <div class="hero-actions">
+          <a href="#chapter-interactive" class="btn-action">Explore this page ↓</a>
+          <button type="button" class="btn-action outline" data-goto="${nextNum}">Next →</button>
         </div>
       </section>
+      <div class="five-color-rule"><i></i><i></i><i></i><i></i></div>
 
-      <!-- Section 2: Interactive Game / Ceremony / Feature Module -->
-      <div id="chapter-interactive">
+      <!-- 2. Interactive game / ceremony -->
+      <section class="page-section" id="chapter-interactive">
         ${renderInteractiveFeatureHTML(page)}
-      </div>
-
-      <!-- Section 3: Long Editorial Story Block -->
-      <section class="long-section-block">
-        <span class="eyebrow-pill" style="margin-bottom:14px;">AIK-DIN CHAPTER ${String(currentPageNum).padStart(2, '0')} STORY</span>
-        <h2 class="block-heading">${escapeHtml(page.storyTitle || `Celebrating ${recipient}`)}</h2>
-        <div class="story-paragraphs">
-          ${(page.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
-        </div>
       </section>
 
-      <!-- Section 4: Royal Quote Callout -->
-      ${
-        page.quote
-          ? `<section class="royal-quote-banner"><blockquote>${escapeHtml(page.quote)}</blockquote></section>`
-          : ''
-      }
-
-      <!-- Section 5: Clickable Cakes, Photos & Auto-Detected Videos Showcase -->
-      <section class="long-section-block border-red">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;">
-          <div>
-            <span class="eyebrow-pill" style="margin-bottom:8px;">CLICK ANY PHOTO TO ZOOM • VIDEOS READY</span>
-            <h2 class="block-heading" style="margin-bottom:0;">🎂 Cakes, Snapshots & Videos — Page ${currentPageNum}</h2>
-          </div>
+      <!-- 3. Long editorial story -->
+      <section class="page-section bordered">
+        <p class="eyebrow-pill">Chapter ${String(currentPageNum).padStart(2, '0')}</p>
+        <h2 class="block-heading">${esc(page.storyTitle || `Celebrating ${recipient}`)}</h2>
+        <div class="story-paragraphs">
+          ${(page.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join('')}
         </div>
+        ${page.quote ? `<div class="royal-quote-banner"><blockquote>${esc(page.quote)}</blockquote></div>` : ''}
+      </section>
+
+      <!-- 4. Cakes, photos, videos -->
+      <section class="page-section bordered">
+        <p class="eyebrow-pill">Click any photo to open it full screen</p>
+        <h2 class="block-heading">Cakes, Snapshots &amp; Videos</h2>
         ${renderMediaGridHTML(page.media || [])}
       </section>
 
-      <!-- Section 6: Chapter Bottom Pagination -->
-      <nav class="chapter-pagination-bar" aria-label="Chapter Navigation">
+      <!-- 5. Previous / Next only -->
+      <nav class="chapter-pagination-bar" aria-label="Page navigation">
         <button type="button" class="btn-action outline" data-goto="${prevNum}">← Previous</button>
-        <button type="button" class="btn-action red" data-goto="${nextNum}">Next →</button>
+        <button type="button" class="btn-action" data-goto="${nextNum}">Next →</button>
       </nav>
 
     </div>
   `;
 
-  // Bind data-goto buttons inside stage
   stage.querySelectorAll('[data-goto]').forEach((btn) => {
     btn.addEventListener('click', () => {
       renderPage(Number(btn.dataset.goto));
@@ -908,7 +930,7 @@ function bindPageInteractiveWidgets(page) {
   // Countdown
   if (page.type === 'hero' || page.type === 'countdown-page') {
     const tick = () => {
-      const target = new Date(CONFIG.meta?.birthdayDate || '2026-12-25T00:00:00').getTime();
+      const target = celebrationTimestamp();
       const diff = target - Date.now();
       const dEl = document.getElementById('cd-d');
       if (!dEl) return;
@@ -917,7 +939,7 @@ function bindPageInteractiveWidgets(page) {
         document.getElementById('cd-h').textContent = '00';
         document.getElementById('cd-m').textContent = '00';
         document.getElementById('cd-s').textContent = '00';
-        document.getElementById('cd-note').textContent = `🎉 Today is Aik-Din — Happy Birthday ${recipient}! 🎉`;
+        document.getElementById('cd-note').textContent = `Today is Aik-Din — Happy Birthday ${recipient}!`;
         return;
       }
       dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
@@ -937,7 +959,7 @@ function bindPageInteractiveWidgets(page) {
       fireworks.salute();
       scrollBox.style.background = '#008751';
       document.getElementById('scroll-reveal-text').innerHTML =
-        `✨ <strong>SEAL BROKEN!</strong> Hear ye! Today is officially proclaimed <strong>Aik-Din</strong> in celebration of <strong>${escapeHtml(recipient)}</strong>! ✨`;
+        `✨ <strong>SEAL BROKEN!</strong> Hear ye! Today is officially proclaimed <strong>Aik-Din</strong> in celebration of <strong>${esc(recipient)}</strong>! ✨`;
     });
   }
 
@@ -1262,8 +1284,8 @@ function bindPageInteractiveWidgets(page) {
   const quizBox = document.getElementById('quiz-box');
   if (quizBox) {
     const qs = [
-      { q: 'What is the official title of this 24-page royal website?', opts: ['Aik-Din', 'Ordinary Day', 'Midnight Club'], ans: 0 },
-      { q: 'Who is the exclusive star celebrated across all 24 chapters?', opts: [recipient, 'Nobody', 'Random Guest'], ans: 0 },
+      { q: 'What is the official title of this celebration website?', opts: ['Aik-Din', 'Ordinary Day', 'Midnight Club'], ans: 0 },
+      { q: 'Who is the exclusive star celebrated across every chapter?', opts: [recipient, 'Nobody', 'Random Guest'], ans: 0 },
       { q: 'Which 5 signature royal colors power Aik-Din?', opts: ['Red, Black, White, Green & Gold', 'Pink & Blue', 'Grey & Brown'], ans: 0 },
       { q: 'How many full-length celebration chapters are inside Aik-Din?', opts: ['24 Grand Pages', '3 Pages', '10 Pages'], ans: 0 },
       { q: `What do we wish for ${recipient} today?`, opts: ['Health, Joy, Victory & Golden Memories!', 'Homework', 'Traffic Jams'], ans: 0 }
@@ -1272,7 +1294,7 @@ function bindPageInteractiveWidgets(page) {
     let qScore = 0;
     const renderQ = () => {
       if (qi >= qs.length) {
-        quizBox.innerHTML = `<h3 style="font-family:var(--font-serif);font-size:2rem;color:var(--c-gold);margin-bottom:12px;">🏆 Perfect Score: ${qScore} / ${qs.length}!</h3><p style="margin-bottom:16px;">You are an official Aik-Din Champion for ${escapeHtml(recipient)}!</p><button type="button" id="q-restart" class="btn-action">Play Again</button>`;
+        quizBox.innerHTML = `<h3 style="font-family:var(--font-serif);font-size:2rem;color:var(--c-gold);margin-bottom:12px;">🏆 Perfect Score: ${qScore} / ${qs.length}!</h3><p style="margin-bottom:16px;">You are an official Aik-Din Champion for ${esc(recipient)}!</p><button type="button" id="q-restart" class="btn-action">Play Again</button>`;
         sfx.fanfare();
         fireworks.salute();
         document.getElementById('q-restart').onclick = () => { qi = 0; qScore = 0; renderQ(); };
@@ -1281,9 +1303,9 @@ function bindPageInteractiveWidgets(page) {
       const cur = qs[qi];
       quizBox.innerHTML = `
         <p style="color:var(--c-gold);font-weight:700;margin-bottom:8px;">Question ${qi + 1} of ${qs.length}</p>
-        <h3 style="font-size:1.35rem;margin-bottom:18px;">${escapeHtml(cur.q)}</h3>
+        <h3 style="font-size:1.35rem;margin-bottom:18px;">${esc(cur.q)}</h3>
         <div style="display:flex;flex-direction:column;gap:10px;">
-          ${cur.opts.map((o, idx) => `<button type="button" class="btn-action outline q-opt" data-idx="${idx}" style="justify-content:center;">${escapeHtml(o)}</button>`).join('')}
+          ${cur.opts.map((o, idx) => `<button type="button" class="btn-action outline q-opt" data-idx="${idx}" style="justify-content:center;">${esc(o)}</button>`).join('')}
         </div>`;
       quizBox.querySelectorAll('.q-opt').forEach((b) => {
         b.onclick = () => {
@@ -1409,8 +1431,8 @@ function bindPageInteractiveWidgets(page) {
         .map(
           (w) => `
         <div style="border:2px solid var(--c-gold);border-radius:18px;padding:22px;background:#080808;">
-          <p style="font-style:italic;margin-bottom:12px;">"${escapeHtml(w.message)}"</p>
-          <strong style="color:var(--c-gold);">${escapeHtml(w.author)}</strong>
+          <p style="font-style:italic;margin-bottom:12px;">"${esc(w.message)}"</p>
+          <strong style="color:var(--c-gold);">${esc(w.author)}</strong>
         </div>`
         )
         .join('');
@@ -1463,7 +1485,7 @@ async function loadConfig() {
 document.addEventListener('DOMContentLoaded', async () => {
   CONFIG = await loadConfig();
 
-  // Apply Branding & Strictly 5-Color Variables
+  /* Apply palette (Red, White & Black lead; Green & Gold accent) */
   const pal = CONFIG.meta?.palette || {};
   const root = document.documentElement;
   if (pal.red) root.style.setProperty('--c-red', pal.red);
@@ -1474,56 +1496,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const siteName = CONFIG.meta?.siteName || 'Aik-Din';
   const recipient = CONFIG.meta?.recipientName || 'A---A';
-  document.title = CONFIG.meta?.siteTitle || `${siteName} — ${recipient}`;
+  document.title = CONFIG.meta?.siteTitle || `${siteName} — Celebrating ${recipient}`;
   document.getElementById('header-site-name').textContent = siteName;
-  document.getElementById('header-recipient-name').textContent = recipient;
+  document.getElementById('header-subline').textContent = `Celebrating ${recipient}`;
   document.getElementById('footer-brand-heading').textContent = `${siteName} • Celebrating ${recipient}`;
   document.getElementById('footer-copy-text').textContent =
-    CONFIG.meta?.footerText || `${siteName} • 24 Grand Pages Crafted For ${recipient}`;
+    CONFIG.meta?.footerText || `${siteName} • Crafted Exclusively For ${recipient}`;
 
-  // Private VIP Gate Check
-  const gate = document.getElementById('site-private-gate');
-  if (CONFIG.meta?.privateSiteGate?.enabled) {
-    if (sessionStorage.getItem('aik_din_vip_unlocked') !== 'true') {
-      gate.classList.add('open');
-      document.getElementById('site-gate-form').onsubmit = (e) => {
-        e.preventDefault();
-        const code = document.getElementById('site-gate-input').value.trim();
-        if (code === String(CONFIG.meta.privateSiteGate.accessPin || '2026')) {
-          sessionStorage.setItem('aik_din_vip_unlocked', 'true');
-          gate.classList.remove('open');
-        } else {
-          document.getElementById('site-gate-error').textContent = 'Incorrect VIP Code';
-        }
-      };
-    }
-  }
-
-  // Start Windows Screensaver 3D Glossy Balloons across ALL 24 pages
   balloonsEngine.configure(CONFIG.meta?.balloons);
   initLightbox();
 
-  // Populate 24-Page Dropdown & Number Pills
-  const select = document.getElementById('page-jump-select');
-  const strip = document.getElementById('page-pills-strip');
-  select.innerHTML = CONFIG.pages
-    .map((p) => `<option value="${p.id}">Page ${String(p.id).padStart(2, '0')} / 24 — ${escapeHtml(p.title)}</option>`)
-    .join('');
-  strip.innerHTML = CONFIG.pages
-    .map((p) => `<button type="button" class="page-pill" data-p="${p.id}" title="${escapeHtml(p.title)}">${p.id}</button>`)
-    .join('');
-
-  select.addEventListener('change', () => {
-    renderPage(Number(select.value));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-  strip.querySelectorAll('.page-pill').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      renderPage(Number(pill.dataset.p));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  });
-
+  /* ---- Header controls ---- */
   document.getElementById('btn-prev-page').addEventListener('click', () => {
     const prev = currentPageNum > 1 ? currentPageNum - 1 : CONFIG.pages.length;
     renderPage(prev);
@@ -1540,26 +1523,70 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // Music & Fireworks Header Buttons
   const musicBtn = document.getElementById('btn-music-toggle');
   musicBtn.addEventListener('click', () => {
     const on = sfx.toggleMusic();
-    musicBtn.textContent = on ? '⏸ Pause' : '🎵 Music';
+    musicBtn.textContent = on ? 'Pause' : 'Music';
   });
   document.getElementById('btn-fireworks-burst').addEventListener('click', () => {
     sfx.fanfare();
     fireworks.salute();
   });
 
-  // Read initial hash (#page-1 .. #page-24)
+  /* ---- First visit: password -> sealed letter -> website ---- */
+  const gateModal = document.getElementById('site-private-gate');
+  const letterModal = document.getElementById('first-letter');
+  const gateCfg = CONFIG.meta?.privateSiteGate || {};
+  const gateUnlocked = sessionStorage.getItem('aik_din_gate_unlocked') === 'true';
+  const letterOpened = sessionStorage.getItem('aik_din_letter_opened') === 'true';
+
+  document.getElementById('letter-title').textContent =
+    CONFIG.meta?.letterTitle || `A Sealed Letter For ${recipient}`;
+  document.getElementById('letter-body').innerHTML = String(
+    CONFIG.meta?.letterBody || ''
+  )
+    .split(/\n\s*\n/)
+    .filter((p) => p.trim())
+    .map((p) => `<p>${esc(p)}</p>`)
+    .join('');
+  const letterBtn = document.getElementById('letter-open-btn');
+  letterBtn.textContent = CONFIG.meta?.letterButton || 'Open the Celebration →';
+
+  function showLetter() {
+    letterModal.classList.add('open');
+  }
+  function enterSite() {
+    letterModal.classList.remove('open');
+    sessionStorage.setItem('aik_din_letter_opened', 'true');
+    renderPage(1);
+  }
+
+  letterBtn.addEventListener('click', enterSite);
+
+  document.getElementById('site-gate-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const code = document.getElementById('site-gate-input').value.trim();
+    if (code === String(gateCfg.accessPin || '2026')) {
+      sessionStorage.setItem('aik_din_gate_unlocked', 'true');
+      gateModal.classList.remove('open');
+      showLetter();
+    } else {
+      document.getElementById('site-gate-error').textContent = 'That passcode does not match the seal.';
+    }
+  });
+
+  if (gateCfg.enabled && !gateUnlocked) {
+    gateModal.classList.add('open');
+  } else if (!letterOpened) {
+    showLetter();
+  }
+
+  /* ---- Render the first page ---- */
   const hashMatch = window.location.hash.match(/#page-(\d+)/);
-  const startPage = hashMatch ? Number(hashMatch[1]) : 1;
-  renderPage(startPage);
+  renderPage(hashMatch ? Number(hashMatch[1]) : 1);
 
   window.addEventListener('hashchange', () => {
     const m = window.location.hash.match(/#page-(\d+)/);
-    if (m && Number(m[1]) !== currentPageNum) {
-      renderPage(Number(m[1]));
-    }
+    if (m && Number(m[1]) !== currentPageNum) renderPage(Number(m[1]));
   });
 });
