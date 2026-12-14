@@ -648,8 +648,8 @@ function renderInteractiveFeatureHTML(page) {
     case 'countdown-page':
       return `
         <div class="long-section-block border-green" style="text-align:center;">
-          <h2 class="block-heading">⏳ Live Aik-Din Celebration Chronometer For ${recipient}</h2>
-          <p style="margin-bottom:14px;">Counting every golden moment leading to ${recipient}'s celebration:</p>
+          <h2 class="block-heading">⏳ The Countdown To Your Chaos</h2>
+          <p style="margin-bottom:14px;">Time left until we are legally allowed to make this about you:</p>
           <div class="countdown-row">
             <div class="cd-card"><strong id="cd-d">00</strong><span>Days</span></div>
             <div class="cd-card"><strong id="cd-h">00</strong><span>Hours</span></div>
@@ -662,7 +662,7 @@ function renderInteractiveFeatureHTML(page) {
     case 'envelope':
       return `
         <div class="long-section-block border-red" style="text-align:center;">
-          <h2 class="block-heading">✉️ Tap To Break The Golden Seal For ${recipient}</h2>
+          <h2 class="block-heading">✉️ Tap The Seal. Do Not Think About It.</h2>
           <div id="interactive-scroll-box" style="max-width:520px;margin:24px auto;padding:38px 26px;border:3px solid var(--c-gold);border-radius:22px;background:var(--c-red);cursor:pointer;transition:transform 0.3s ease;">
             <div style="padding:0 16px;min-width:96px;height:74px;border-radius:999px;background:var(--c-gold);color:var(--c-black);font-family:var(--font-serif);font-size:1.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;border:3px solid var(--c-white);">${recipient}</div>
             <h3 style="font-family:var(--font-serif);font-size:2rem;color:var(--c-white);">Official Aik-Din Royal Scroll</h3>
@@ -674,7 +674,7 @@ function renderInteractiveFeatureHTML(page) {
       return `
         <div class="long-section-block">
           <h2 class="block-heading" style="text-align:center;">🎂 Ceremonial 5-Color Cake For ${recipient}</h2>
-          <p style="text-align:center;margin-bottom:10px;">Click each candle flame — or use your microphone — to blow out the candles!</p>
+          <p style="text-align:center;margin-bottom:10px;">Tap each flame — or shout at them with the mic — until the cake gives in.</p>
           <div class="royal-cake-box">
             <div id="ceremony-candles" class="cake-candles-wrap">
               ${[1, 2, 3, 4, 5].map(() => `<div class="cake-candle"><div class="cake-flame"></div></div>`).join('')}
@@ -698,7 +698,7 @@ function renderInteractiveFeatureHTML(page) {
       return `
         <div class="long-section-block border-red">
           <div class="game-arena">
-            <h2 class="block-heading">🎈 Arcade Game #1: Balloon Pop Frenzy</h2>
+            <h2 class="block-heading">🎈 Pop Everything. Regret Nothing.</h2>
             <div class="game-hud">
               <span class="hud-pill">Score: <strong id="bp-score" style="color:var(--c-gold);">0</strong></span>
               <span class="hud-pill">Time Left: <strong id="bp-time" style="color:var(--c-red);">30s</strong></span>
@@ -714,7 +714,7 @@ function renderInteractiveFeatureHTML(page) {
       return `
         <div class="long-section-block">
           <div class="game-arena">
-            <h2 class="block-heading">🃏 Arcade Game #2: Aik-Din Royal Memory Match</h2>
+            <h2 class="block-heading">🃏 Memory Match: Judge Yourself</h2>
             <div class="game-hud">
               <span class="hud-pill">Moves: <strong id="mm-moves" style="color:var(--c-gold);">0</strong></span>
               <span class="hud-pill">Matched: <strong id="mm-pairs" style="color:var(--c-green);">0 / 8</strong></span>
@@ -769,8 +769,8 @@ function renderInteractiveFeatureHTML(page) {
       return `
         <div class="long-section-block border-green">
           <div class="game-arena">
-            <h2 class="block-heading">🕯️ Arcade Game #6: Ignite All ${TOTAL} Flames For ${recipient}</h2>
-            <p style="margin-bottom:14px;">Click every unlit candle below to ignite all ${TOTAL} chapters of Aik-Din!</p>
+            <h2 class="block-heading">🕯️ Light Every Candle, ${recipient}</h2>
+            <p style="margin-bottom:14px;">You cannot lose this one. You can only be slow about it.</p>
             <div class="game-hud">
               <span class="hud-pill">Lit: <strong id="c24-count" style="color:var(--c-red);">0 / ${TOTAL}</strong></span>
             </div>
@@ -788,7 +788,7 @@ function renderInteractiveFeatureHTML(page) {
       ];
       return `
         <div class="long-section-block">
-          <h2 class="block-heading" style="text-align:center;">🎁 Click Each Royal Chest To Unwrap</h2>
+          <h2 class="block-heading" style="text-align:center;">🎁 Four Boxes. You Will Open All Four.</h2>
           <div class="media-grid" style="margin-top:20px;">
             ${chests
               .map(
@@ -1065,6 +1065,7 @@ function renderPage(pageNum) {
 
   const paragraphsHTML = (page.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join('');
 
+  const ui = CONFIG.ui || {};
   const stage = document.getElementById('page-stage');
   stage.innerHTML = `
     <article class="chapter">
@@ -1087,40 +1088,40 @@ function renderPage(pageNum) {
           <span class="hc-label">to the big day</span>
         </div>
         <div class="hero-actions">
-          <a href="#chapter-interactive" class="btn-action">Explore this chapter ↓</a>
-          <button type="button" class="btn-action outline" id="hero-next">Next chapter →</button>
+          <a href="#chapter-interactive" class="btn-action">${esc(ui.heroCta || 'Dive in ↓')}</a>
+          <button type="button" class="btn-action outline" id="hero-next">${esc(ui.heroNext || 'Next chapter →')}</button>
         </div>
       </header>
 
       <section class="page-section" id="chapter-interactive">
-        <span class="section-kicker">Interactive</span>
+        <span class="section-kicker">${esc(ui.interactiveLabel || 'Interactive')}</span>
         ${renderInteractiveFeatureHTML(page)}
       </section>
 
       <section class="page-section">
         <div class="editorial-grid">
           <div class="editorial-main">
-            <span class="section-kicker">Chapter ${String(currentPageNum).padStart(2, '0')}</span>
+            <span class="section-kicker">${esc(ui.storyLabel || 'Chapter')} ${String(currentPageNum).padStart(2, '0')}</span>
             <h2 class="block-heading">${esc(page.storyTitle || `Celebrating ${recipient}`)}</h2>
             <div class="story-paragraphs">${paragraphsHTML}</div>
             ${page.quote ? `<div class="royal-quote-banner"><blockquote>${esc(page.quote)}</blockquote></div>` : ''}
 
             ${page.reflection ? `<div style="margin-top:34px;">
-              <span class="section-kicker">Reflection</span>
+              <span class="section-kicker">${esc(ui.reflectionLabel || 'Reflection')}</span>
               <h2 class="block-heading" style="font-size:clamp(1.4rem,2.4vw,1.9rem);">${esc(page.reflection.t)}</h2>
               <div class="reflection-grid">${(page.reflection.p || []).map((t) => `<p>${esc(t)}</p>`).join('')}</div>
             </div>` : ''}
 
             ${(page.funFacts && page.funFacts.length) ? `<div style="margin-top:34px;">
-              <span class="section-kicker">Details</span>
-              <h2 class="block-heading" style="font-size:clamp(1.4rem,2.4vw,1.9rem);">Three things worth knowing</h2>
+              <span class="section-kicker">${esc(ui.factsLabel || 'Details')}</span>
+              <h2 class="block-heading" style="font-size:clamp(1.4rem,2.4vw,1.9rem);">${esc(ui.factsHeading || 'Three things worth knowing')}</h2>
               <div class="fact-grid">${page.funFacts.map((f) => `<div class="fact-card">${esc(f)}</div>`).join('')}</div>
             </div>` : ''}
           </div>
 
           <aside class="editorial-rail">
             ${(page.timeline && page.timeline.length) ? `<div class="rail-card">
-              <h3>Timeline</h3>
+              <h3>${esc(ui.timelineHeading || 'Timeline')}</h3>
               <div class="chapter-timeline">
                 ${page.timeline.map((t) => `<div class="timeline-item"><strong>${esc(t[0])}</strong><span>${esc(t[1])}</span></div>`).join('')}
               </div>
@@ -1139,15 +1140,15 @@ function renderPage(pageNum) {
       </section>
 
       <section class="page-section">
-        <span class="section-kicker">Gallery</span>
-        <h2 class="block-heading">Cakes, snapshots &amp; film</h2>
-        <p class="page-main-subtitle" style="margin-bottom:0;">Every photograph opens full screen. Videos play in place.</p>
+        <span class="section-kicker">${esc(ui.galleryLabel || 'Gallery')}</span>
+        <h2 class="block-heading">${esc(ui.galleryHeading || 'Cakes, snapshots & film')}</h2>
+        <p class="page-main-subtitle" style="margin-bottom:0;">${esc(ui.gallerySub || 'Every photograph opens full screen.')}</p>
         ${renderMediaGridHTML(page.media || [])}
       </section>
 
       <section class="page-section">
-        <span class="section-kicker">Keep going</span>
-        <h2 class="block-heading">Next in Aik-Din</h2>
+        <span class="section-kicker">${esc(ui.nextLabel || 'Keep going')}</span>
+        <h2 class="block-heading">${esc(ui.nextHeading || 'Next in Aik-Din')}</h2>
         <div class="next-grid">
           ${[1, 2, 3].map((step) => {
             const target = CONFIG.pages[(currentPageNum - 1 + step) % total];
@@ -1162,8 +1163,8 @@ function renderPage(pageNum) {
 
       <nav class="chapter-endnav" aria-label="Chapter navigation">
         <div class="endnav-pair">
-          <button type="button" class="btn-action outline" data-goto="${prevNum}">← Previous chapter</button>
-          <button type="button" class="btn-action" data-goto="${nextNum}">Next chapter →</button>
+          <button type="button" class="btn-action outline" data-goto="${prevNum}">${esc(ui.prevLabel || '← Previous')}</button>
+          <button type="button" class="btn-action" data-goto="${nextNum}">${esc(ui.nextLabel2 || 'Next →')}</button>
         </div>
         <div class="chapter-dots">
           ${CONFIG.pages.map((p) => `<button type="button" class="chapter-dots__dot ${p.id === currentPageNum ? 'active' : ''}" data-goto="${p.id}" title="${esc(p.title)}">${p.id}</button>`).join('')}
@@ -1783,8 +1784,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   const subline = document.getElementById('header-subline');
   if (subline) subline.textContent = `Celebrating ${recipient}`;
+  const uiCopy = CONFIG.ui || {};
+  const gateTitleEl = document.querySelector('.gate-title');
+  if (gateTitleEl && uiCopy.gateTitle) gateTitleEl.textContent = uiCopy.gateTitle;
   const gateCopy = document.getElementById('gate-copy');
-  if (gateCopy) gateCopy.innerHTML = `Enter the passcode to break the seal of the letter written for <strong>${escapeHtml(recipient)}</strong>.`;
+  if (gateCopy && uiCopy.gateCopy) gateCopy.textContent = uiCopy.gateCopy;
+  const introTagline = document.getElementById('intro-tagline');
+  if (introTagline && uiCopy.introTagline) introTagline.textContent = uiCopy.introTagline;
+  const curtainBtn = document.getElementById('cinema-enter');
+  if (curtainBtn && uiCopy.introButton) curtainBtn.textContent = uiCopy.introButton;
   const wordmark = document.getElementById('header-site-name');
   if (wordmark) wordmark.textContent = CONFIG.meta?.logoWordmark || siteName;
   const footerHeading = document.getElementById('footer-brand-heading');
@@ -1846,7 +1854,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         sessionStorage.setItem('aik_din_gate_unlocked', 'true');
         gateModal.classList.remove('open');
       } else {
-        document.getElementById('site-gate-error').textContent = 'That passcode does not match the seal.';
+        document.getElementById('site-gate-error').textContent =
+          (CONFIG.ui && CONFIG.ui.gateError) || 'Wrong passcode.';
       }
     });
   }

@@ -113,6 +113,32 @@ function bindGlobals() {
 
   $('g-adminPin').value = m.adminPin || '1234';
 
+  const ui = state.ui || (state.ui = {});
+  const uiFields = {
+    'ui-introTagline': ui.introTagline,
+    'ui-introButton': ui.introButton,
+    'ui-gateTitle': ui.gateTitle,
+    'ui-gateCopy': ui.gateCopy,
+    'ui-gateButton': ui.gateButton,
+    'ui-gateError': ui.gateError,
+    'ui-heroCta': ui.heroCta,
+    'ui-heroNext': ui.heroNext,
+    'ui-interactiveLabel': ui.interactiveLabel,
+    'ui-storyLabel': ui.storyLabel,
+    'ui-galleryHeading': ui.galleryHeading,
+    'ui-gallerySub': ui.gallerySub,
+    'ui-timelineHeading': ui.timelineHeading,
+    'ui-reflectionLabel': ui.reflectionLabel,
+    'ui-factsHeading': ui.factsHeading,
+    'ui-nextHeading': ui.nextHeading,
+    'ui-prevLabel': ui.prevLabel,
+    'ui-nextLabel2': ui.nextLabel2
+  };
+  Object.entries(uiFields).forEach(([id, val]) => {
+    const el = $(id);
+    if (el) el.value = val || '';
+  });
+
   const gh = JSON.parse(localStorage.getItem(GH_KEY) || '{}');
   $('gh-owner').value = gh.owner || 'A1InfinityNexus';
   $('gh-repo').value = gh.repo || 'Aik-Din';
@@ -160,6 +186,16 @@ function collectGlobals() {
     gold: $('c-gold').value
   };
   m.adminPin = $('g-adminPin').value.trim() || '1234';
+
+  const ui = state.ui || (state.ui = {});
+  [
+    'introTagline', 'introButton', 'gateTitle', 'gateCopy', 'gateButton', 'gateError',
+    'heroCta', 'heroNext', 'interactiveLabel', 'storyLabel', 'galleryHeading', 'gallerySub',
+    'timelineHeading', 'reflectionLabel', 'factsHeading', 'nextHeading', 'prevLabel', 'nextLabel2'
+  ].forEach((key) => {
+    const el = $('ui-' + key);
+    if (el) ui[key] = el.value;
+  });
 }
 
 /* ---------------- chapter editor ---------------- */

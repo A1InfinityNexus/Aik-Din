@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "Aik-Din",
-    "siteTitle": "Aik-Din — A Birthday Celebration in Twenty-Four Chapters",
+    "siteTitle": "Aik-Din — Happy Birthday, {{name}}",
     "recipientName": "A---A",
     "logoUrl": "assets/logo.svg",
     "logoWordmark": "Aik-Din",
@@ -32,7 +32,7 @@
     "birthdayDay": 25,
     "birthdayMonth": "December",
     "birthdayDate": "2026-12-25T00:00:00",
-    "footerText": "Aik-Din • Made for {{name}}"
+    "footerText": "Aik-Din • Now stop reading and go eat cake, {{name}}"
   },
   "pages": [
     {
@@ -40,16 +40,16 @@
       "slug": "chapter-01",
       "type": "gallery-page",
       "accent": "gold",
-      "badge": "CHAPTER 01 • THE GRAND OPENING",
-      "title": "Aik-Din: The Day Written In Gold",
-      "subtitle": "One name, twenty-four chapters, and an entire day built only for {{name}}.",
-      "storyTitle": "Before The First Candle Is Lit",
+      "badge": "CHAPTER 01 • THE GRAND (AND SLIGHTLY DRAMATIC) OPENING",
+      "title": "Welcome To The Only Website That Matters Today",
+      "subtitle": "{{name}}, this entire website exists because you had the audacity to be born. Sit down. We have a lot to discuss.",
+      "storyTitle": "Right. Let Us Talk About You.",
       "paragraphs": [
-        "There are days that arrive quietly, almost apologetically, and then there is Aik-Din — a day that announces itself with a golden trumpet and insists that everyone stop and notice. This is that day, and it belongs to {{name}}.",
-        "The idea for Aik-Din was simple: take one ordinary calendar square and refuse to let it behave like an ordinary day. Twenty-four chapters later, you are standing at the doorway of a celebration that has cakes, arcade games, fireworks, letters, and an unreasonable number of balloons.",
-        "Nothing here was auto-generated for the sake of filling space. Every chapter was designed to do one of two things — make {{name}} smile, or make {{name}} feel genuinely celebrated. Most of them do both.",
-        "You will notice that the site does not ask for permission to be joyful. It simply is. Scroll slowly, play the games, pop the balloons, open the sealed decree, and let the day take exactly as long as it wants to take.",
-        "If this were a book, this page would be the title spread. If it were a film, this would be the opening crane shot. Instead it is a website, which means you are not a reader — you are a guest, and the celebration begins the moment the page loads."
+        "{{name}}, be honest — did you think today would go by quietly? That people would just say \"happy birthday\" in a group chat and move on with their Tuesday? No. Absolutely not. Somebody opened a code editor, and here we are.",
+        "This site has twenty-four chapters. Twenty-four. Not because your birthday is that long, but because we kept thinking of one more thing to make fun of you about, and then it snowballed. You are welcome.",
+        "Warning: the copy on this site is not professional. It is funny, it is a little flirty, and occasionally it says something so rude that you will hear yourself laugh, then look around to check nobody heard you laughing at your own website.",
+        "Play the games. Pop the balloons (they explode into full-screen confetti now, which is objectively too much, and that is the point). Click the cakes. Read the paragraphs you were going to skip. We can tell when you skip.",
+        "Happy birthday, {{name}}. You look great today. You always do, but today you have the excuse of cake, so it counts double."
       ],
       "timeline": [
         [
@@ -70,11 +70,11 @@
         ]
       ],
       "funFacts": [
-        "Twenty-four chapters, each one written separately — no filler pages.",
-        "The balloons on every page are drawn live, not images.",
-        "Every photograph on the site opens full screen."
+        "Every balloon is drawn live in code — click one and it explodes into confetti.",
+        "There are 24 chapters. You will not read all of them. We will know.",
+        "Nothing here is a stock greeting card. Every sentence was written, badly, with love."
       ],
-      "quote": "Some days simply happen. Aik-Din happens on purpose.",
+      "quote": "You did not age. You levelled up. There is a difference, and we are being generous.",
       "media": [
         {
           "title": "Birthday Kitten Guest",
@@ -103,10 +103,10 @@
         }
       ],
       "reflection": {
-        "t": "Why This Chapter Opens The Site",
+        "t": "Why This Thing Exists",
         "p": [
-          "Chapter one carries a quiet responsibility: it has to convince you, in about ten seconds, that scrolling further is worth it. That is why it opens with a name, a date and an invitation instead of a menu of features.",
-          "The countdown below the title is not decoration. It is the only element on the page that changes every second, and that small constant movement is what makes the rest of the design feel alive rather than printed."
+          "Because a message is easy and a website takes effort. The effort is the whole message.",
+          "Also because somebody once said \"you never do anything special for me\" and, well, receipts."
         ]
       },
       "quote2": null
@@ -116,20 +116,24 @@
       "slug": "chapter-02",
       "type": "envelope",
       "accent": "red",
-      "badge": "CHAPTER 02 • ROYAL SEALED SCROLL",
-      "title": "The Sealed Proclamation",
-      "subtitle": "Break the golden wax seal and read the official decree of Aik-Din.",
-      "storyTitle": "By Order Of The Day Itself",
+      "badge": "CHAPTER 02 • OFFICIAL BUSINESS, APPARENTLY",
+      "title": "The Royal Decree (Nobody Asked For This)",
+      "subtitle": "By order of the day itself: you are legally required to enjoy this. The paperwork is below. Click the wax seal, drama queen.",
+      "storyTitle": "Do Not Argue With The Scroll",
       "paragraphs": [
-        "Official documents are usually dry things, full of clauses and small print. This one is not. The Proclamation of Aik-Din has exactly one clause, and that clause is {{name}}.",
-        "The scroll below is interactive, which is a polite way of saying it does nothing until you have the courage to press your finger to a red envelope and break a wax seal that has existed, in a metaphysical sense, for approximately a year.",
-        "Behind the seal there is no legal text, no terms and conditions, and no hidden fee. There is only a wish, written as plainly as it can be written: may this year be better than the last, and may the next be better than this.",
-        "Wax seals are dramatic. They are also slow, fragile, and impossible to reseal once broken — which is, if you think about it, an accurate description of a good year.",
-        "So break it. Nothing bad happens when you do. Something quite good happens, actually: the page responds with gold, and a small celebration begins."
+        "Official documents are boring. This one is not, mostly because it contains zero legal substance and one hundred percent attitude. It is a decree. There is a seal. It makes a noise. Tap it.",
+        "The decree states, and we quote: \"{{name}} shall be celebrated, fed cake, and permitted one (1) dramatic birthday photo. Complaints must be submitted in writing to nobody, because nobody is accepting them.\"",
+        "You are probably the person who says \"oh you didn't have to\" when someone does something nice. You did this. This entire website is what happens when people take your false modesty and ignore it completely.",
+        "The seal is red, the gold is excessive, and the wording is legally dubious — exactly like every good royal ceremony in history. Have some fun with it before you scroll and pretend you are not enjoying this.",
+        "Break the seal, {{name}}. It is the only responsibility you have today, and honestly, you have already done more demanding things before breakfast."
       ],
       "timeline": null,
-      "funFacts": [],
-      "quote": "Sealed in wax, opened in gold, kept for a lifetime.",
+      "funFacts": [
+        "The seal reacts when you click it — loudly, and with slightly too much gold.",
+        "Reading a decree is legally different from reading a message. We checked. We did not check.",
+        "You can click it more than once. Nothing bad happens. Everything good does."
+      ],
+      "quote": "Sealed in ceremony. Broken in seconds. Kept forever. Much like your patience with us.",
       "media": [
         {
           "title": "Wax Seal Detail",
@@ -153,10 +157,10 @@
         }
       ],
       "reflection": {
-        "t": "On Ceremony And Seals",
+        "t": "A Short Note On Ceremony",
         "p": [
-          "A seal exists to be broken once. That single-use quality is what gives it weight — you cannot reseal an envelope, and you cannot un-open a birthday.",
-          "The decree in this chapter is short on purpose. Long proclamations are read once and forgotten; short ones get repeated out loud, and being repeated is the whole ambition of a wish."
+          "Ceremony exists to make a moment harder to ignore. You are famously good at ignoring moments.",
+          "So we built a wax seal with a sound effect. Subtlety was never the plan."
         ]
       },
       "quote2": null
@@ -166,20 +170,24 @@
       "slug": "chapter-03",
       "type": "letter-page",
       "accent": "green",
-      "badge": "CHAPTER 03 • THE PERSONAL LETTER",
-      "title": "A Letter Written To {{name}}",
-      "subtitle": "Not a greeting card. A proper letter, with paragraphs and everything.",
-      "storyTitle": "The Long Version",
+      "badge": "CHAPTER 03 • THE EMOTIONAL ONE (SORRY)",
+      "title": "A Letter, Because A Text Would Have Been Insulting",
+      "subtitle": "Yes, we are going to be sincere for exactly one chapter. Do not get used to it.",
+      "storyTitle": "The Bit Where We Get Serious",
       "paragraphs": [
-        "Greeting cards are efficient: two lines, one signature, done. This chapter is the opposite of efficient. It is a letter that takes its time, because the person it is addressed to is worth more than two lines.",
-        "Letters have one advantage over conversations: you can edit them. You can find the exact word instead of the approximate one. You can say the true thing instead of the convenient thing. That advantage has been used here, repeatedly.",
-        "{{name}}, if there is anything this year has taught everyone watching from a respectful distance, it is that you are the sort of person who shows up. Not loudly, not for credit — just consistently, which is much rarer and much harder.",
-        "So the letter does not say \"happy birthday\" and stop there. It says: thank you for the ordinary reliability, the unannounced kindness, the way a room changes temperature when you finally arrive in it.",
-        "Read it slowly. It is addressed to you, and it has been waiting since the first chapter was written."
+        "For the record, {{name}}, you are the friend who shows up. Not loudly. Not looking for credit. Just there, consistently, doing the unglamorous work of being reliable, which is the rarest thing a person can be.",
+        "You are also, and this is important, extremely annoying in the best way. The kind of annoying that makes an ordinary evening end with someone laughing into their drink. That is a skill. Put it on your CV.",
+        "People say \"you deserve the world\" and it is a nice line, but the world is honestly a lot of admin. What you actually deserve is a year with fewer nonsense problems, more sleep, better food, and people who answer your messages properly.",
+        "So here is the sincere part, quickly, before we both get uncomfortable: thank you for being you. Genuinely. You are one of the good ones, and everyone in your life knows it, even if nobody says it out loud.",
+        "Right. Sincerity quota hit. Back to bullying you affectionately in the next chapter."
       ],
       "timeline": null,
-      "funFacts": [],
-      "quote": "Most letters are about news. This one is about worth.",
+      "funFacts": [
+        "This chapter is the only one that made the writer feel things.",
+        "Sincerity is exhausting, which is why the rest of the site is jokes.",
+        "You are allowed to screenshot this chapter. You are not allowed to mention it."
+      ],
+      "quote": "Being the reliable one is a full-time job. Today you are officially off duty.",
       "media": [
         {
           "title": "Ink And Paper",
@@ -198,10 +206,10 @@
         }
       ],
       "reflection": {
-        "t": "The Case For Long Letters",
+        "t": "On Being Genuinely Good",
         "p": [
-          "There is a version of this chapter that would have fitted on a card: two lines, a signature, a small heart. It would have been fine, and it would have been forgotten by Thursday.",
-          "Letters work because they hold attention for longer than a sentence. Everything worth saying about a person usually requires a paragraph, and everything worth keeping requires two."
+          "Most people are good in impressive moments. Very few are good in tiresome ones.",
+          "You are good in tiresome ones. That is the entire compliment. Take it."
         ]
       },
       "quote2": null
@@ -211,24 +219,24 @@
       "slug": "chapter-04",
       "type": "cake-ceremony",
       "accent": "gold",
-      "badge": "CHAPTER 04 • INTERACTIVE CAKE RITUAL",
-      "title": "The Candle Ceremony",
-      "subtitle": "Five candles. One breath. The oldest tradition in the book.",
-      "storyTitle": "Why We Still Blow Out Candles",
+      "badge": "CHAPTER 04 • THE CANDLE INTERVENTION",
+      "title": "Blow The Candles Or The Cake Gets It",
+      "subtitle": "Five candles. One breath. If you fail, you owe the cake an apology.",
+      "storyTitle": "The Oldest Threat In Birthday History",
       "paragraphs": [
-        "Nobody is entirely sure why blowing out candles became a birthday ritual. The best theory is that the flame carried a wish upward, and the smoke carried it the rest of the way. It is not scientific, but it is beautiful, and beauty tends to survive.",
-        "This chapter reconstructs the ritual with a five-tier ceremonial cake, five candles, and a microphone option in case you want to do it with your actual breath, which is the traditional and much braver method.",
-        "There is a small psychological trick in the ceremony: the moment the last flame dies, the page lights up. That is not magic — it is a few lines of code — but it is meant to feel like magic, because that is the entire point of a candle.",
-        "The wish itself is yours, and properly, nobody gets to read it. The site will not ask. It will only ask that you make one.",
-        "When the candles are out, scroll on. There are twenty more chapters, and the cake is only the beginning of the sugar."
+        "Nobody remembers why we blow out candles. Some say the flame carries the wish upward. Others say it is just an excuse to make a person look ridiculous in a room full of witnesses. Both are true.",
+        "Here is the deal, {{name}}: five candles, a cake drawn entirely in code, and a microphone button in case you fancy doing it for real like a proper dramatic protagonist. Tap each flame. Or shout at them. We do not judge.",
+        "Important: the wish is private. Do not tell us. Do not tell anyone. Especially not the person who always says \"what did you wish for?\" as if the whole thing works if you say it out loud. It does not. Basic rules.",
+        "If you blow them all out in one attempt, you get full marks and one second of smugness. If you need four tries, that is fine, we all have days where the lungs are not cooperating.",
+        "Go on. Make it count. And for the love of everything, do not lean too close — frosting in the hair is a look, but not a good one."
       ],
       "timeline": null,
       "funFacts": [
-        "The candles can be blown out with your actual microphone.",
-        "The cake is drawn in code, so it can never go stale.",
-        "Five candles, one for each colour in the palette."
+        "You can blow them out with your actual microphone. Your neighbours might hear.",
+        "The cake is made of pixels, so it never goes stale and never judges your portion sizes.",
+        "Relight is available, because failure should be reversible on your birthday."
       ],
-      "quote": "A wish made over a flame is a wish that gets taken seriously.",
+      "quote": "A wish made over a flame takes itself very seriously. So should you.",
       "media": [
         {
           "title": "Five Candle Cake",
@@ -249,8 +257,8 @@
       "reflection": {
         "t": "The Physics Of A Wish",
         "p": [
-          "A candle flame is the smallest stage light in the world, and for one minute a year it is the most important light in the room. Everybody watches it, and everybody waits for the same thing.",
-          "The ceremony in this chapter is deliberately interactive because passivity is the enemy of celebration. You cannot experience a wish by reading about somebody else making one."
+          "A candle flame is the smallest stage on earth, and once a year it is the main act.",
+          "Nobody looks away from it. That is the whole magic trick."
         ]
       },
       "quote2": null
@@ -260,16 +268,16 @@
       "slug": "chapter-05",
       "type": "gallery-page",
       "accent": "red",
-      "badge": "CHAPTER 05 • GRAND CAKE GALLERY",
-      "title": "The Patisserie Wing",
-      "subtitle": "Every cake photograph on this page is clickable and opens full screen.",
-      "storyTitle": "A Chapter Built Entirely Of Cake",
+      "badge": "CHAPTER 05 • THE PATISSERIE, PROPERLY DRAMATIC",
+      "title": "Cake: A Serious Exhibition In Five Acts",
+      "subtitle": "Fourteen cakes. Zero regrets. Click any one to see it enormous, the way cake deserves to be seen.",
+      "storyTitle": "Every Cake Has A Personality",
       "paragraphs": [
-        "There is no hidden metaphor on this page. It is a page about cake. Fourteen photographs, several tiers, one obsessive attention to frosting.",
-        "The cakes were chosen the way a curator chooses paintings: by mood. There is the towering celebration cake for the formal moment, the deeply chocolate one for the honest moment, and the small delicate one for the moment when nobody is watching.",
-        "Click any of them and they open full screen, because cake is one of the few subjects that genuinely benefits from being seen larger.",
-        "If you were expecting a serious editorial essay in this chapter, it is in the next one. Here, it is frosting, and it is unapologetic about that.",
-        "Take a moment to appreciate that somewhere, a person spent hours on the precise curve of that ganache. That effort is the same species of effort that went into this website."
+        "There is the towering one that clearly thinks it is better than everyone. The chocolate one that says \"I am here for your feelings\". The small delicate one that costs more than your electricity bill and knows it.",
+        "Cake is the only food with an ego. It is also the only food that photographs like it is in a magazine even when it was bought by someone panicking in a supermarket car park at 8pm.",
+        "{{name}}, we are not going to pretend this page has depth. It is cake. The depth comes later, when you have eaten three slices and start reflecting on your choices.",
+        "Click every single one of them. Full screen. Do not \"scroll past respectfully\". Cake did not work that hard for you to scroll past respectfully.",
+        "And if anyone asks which one is yours, the answer is \"the biggest one\", and that was always going to be the answer."
       ],
       "timeline": [
         [
@@ -289,8 +297,12 @@
           "Cake mostly eaten."
         ]
       ],
-      "funFacts": [],
-      "quote": "Dessert is not the end of a meal. It is the point of one.",
+      "funFacts": [
+        "Fourteen cakes, zero vegetables. That ratio is intentional.",
+        "Every photograph opens full screen, because cake deserves an IMAX.",
+        "The word \"patisserie\" is used here purely for dramatic effect. It is working."
+      ],
+      "quote": "Dessert is not the end of a meal. It is the entire reason the meal happened.",
       "media": [
         {
           "title": "Birthday Kitten Guest",
@@ -369,10 +381,10 @@
         }
       ],
       "reflection": {
-        "t": "Why Cake Photographs Work",
+        "t": "A Defence Of Excess",
         "p": [
-          "Cake is one of the few subjects that photographs honestly. It does not pose, it does not need good posture, and it is never improved by being seen from a better angle.",
-          "A gallery of cake is therefore a gallery of small, sincere efforts — every tier and every swirl is evidence that somebody decided the day deserved more than a supermarket sheet bake."
+          "Anything worth doing is worth doing slightly too much. Cakes, confetti, birthday playlists. All of it.",
+          "Restraint is for March. This is not March."
         ]
       },
       "quote2": null
@@ -382,20 +394,24 @@
       "slug": "chapter-06",
       "type": "video-page",
       "accent": "green",
-      "badge": "CHAPTER 06 • VIDEO SCREENING ROOM",
-      "title": "The Cinema Lounge",
-      "subtitle": "Press play. The films are short, the confetti is not.",
-      "storyTitle": "Motion Beats Stills",
+      "badge": "CHAPTER 06 • THE CINEMA LOUNGE",
+      "title": "Lights, Camera, Slightly Unnecessary Drama",
+      "subtitle": "Short films, big feelings, terrible popcorn. Press play.",
+      "storyTitle": "Why We Film Things Nobody Needs To See Again",
       "paragraphs": [
-        "Photographs hold a moment still. Video lets the moment finish happening. This chapter is for the moments that needed to finish happening.",
-        "The screenings below are deliberately brief — a few seconds each — because celebration footage is best consumed the way fireworks are: in short, bright bursts that leave you wanting one more.",
-        "If you have your own clips, they belong here. The Admin panel accepts any video link you paste — an MP4, a WebM, a YouTube link, a Shorts link, a Vimeo link — and sorts out which player to use without asking you any technical questions.",
-        "The lounge itself is imaginary, but the popcorn is implied, and that is close enough.",
-        "Watch all three. Then watch the first one again, because it is the one with the confetti."
+        "Photographs freeze a moment. Video lets it embarrass itself for a few seconds longer. This chapter is dedicated to the second option.",
+        "The clips are short on purpose. Fireworks and good clips both work the same way: the moment they drag on, you notice how long it is instead of how good it was.",
+        "If you have your own clips of {{name}} being ridiculous, this is the place for them. Paste any link in the Control Room — MP4, YouTube, Shorts, whatever. The site figures out the language and plays it without any technical complaints.",
+        "Yes, there is confetti in at least one clip. No, we will not be reducing the amount of confetti. That is not a negotiation.",
+        "Sit back. You have done a full chapter of cake, you have made a wish, you have been sentimental and then ambushed by jokes. You have earned a break."
       ],
       "timeline": null,
-      "funFacts": [],
-      "quote": "A photograph remembers. A film relives.",
+      "funFacts": [
+        "One clip is ten seconds of confetti. That is the entire artistic statement.",
+        "You can send your own video links and the player adapts without asking questions.",
+        "There is no plot. There is only atmosphere, and atmosphere is enough."
+      ],
+      "quote": "A photo remembers. A film relives. Both of them keep receipts.",
       "media": [
         {
           "title": "Celebration Reel",
@@ -419,10 +435,10 @@
         }
       ],
       "reflection": {
-        "t": "Notes On Moving Pictures",
+        "t": "The Case For Short Cuts",
         "p": [
-          "Video is the only medium on this site that can surprise you, because it keeps going after you have formed an opinion. A photograph is fixed; a clip can still change its mind.",
-          "The clips here are short for the same reason fireworks are short. A celebration that never ends stops registering as a celebration and starts registering as weather."
+          "Long videos get skipped. Short ones get watched three times.",
+          "We would rather you watch it twice than promise to watch it later and never do it."
         ]
       },
       "quote2": null
@@ -432,24 +448,24 @@
       "slug": "chapter-07",
       "type": "game-balloon",
       "accent": "red",
-      "badge": "CHAPTER 07 • ARCADE GAME 01",
-      "title": "Balloon Pop Frenzy",
-      "subtitle": "Thirty seconds. As many balloons as your aim allows.",
-      "storyTitle": "The Competitive Chapter",
+      "badge": "CHAPTER 07 • THE ARCADE, ROUND ONE",
+      "title": "Pop Balloons. Feel Something. Repeat.",
+      "subtitle": "Thirty seconds. No skill required. Suspiciously satisfying.",
+      "storyTitle": "Why This Is Secretly The Best Page",
       "paragraphs": [
-        "Every celebration site needs at least one arcade game, and this is the loudest of the seven. Balloons drift in, you pop them, the clock is rude about it.",
-        "There is no strategy guide worth writing for this game. Move fast, aim roughly, accept that you will miss the gold ones at least twice.",
-        "The balloons in question are the same transparent glass balloons that float across every chapter of this site — so if you have already been popping them absent-mindedly while reading, you are warmed up.",
-        "Score is not recorded anywhere, which means there is nothing to prove and everything to enjoy. That is a rare gift in a game.",
-        "Play once for the points, and a second time purely because the popping sound is satisfying."
+        "Nobody needs a balloon-popping game. That is exactly why it works. It asks nothing of you but aim and a tiny bit of aggression, and it gives back dopamine like a slot machine with better ethics.",
+        "The balloons on this site are also floating over every other chapter. Which means you have already popped six of them accidentally while reading, and now you get a score for it. Growth.",
+        "There is no leaderboard, no saving, no \"beat your personal best\" pressure. {{name}}, you spend enough of your life optimising things. This is the one thing you are allowed to do badly.",
+        "The timer is dramatic. The popping sound is arguably too satisfying. The confetti is genuinely unreasonable. We regret none of it.",
+        "Play once for the points. Play a second time because the noise is addictive. Play a third time and question your afternoon."
       ],
       "timeline": null,
       "funFacts": [
-        "Pops are counted for you, so you never have to keep score.",
-        "The balloons here use the same physics as the ones floating over the text.",
-        "Thirty seconds is the official limit, and it feels longer than it should."
+        "Every pop spawns fresh balloons, so the chaos never ends.",
+        "The full-screen confetti blast was a deliberate overreaction. It stays.",
+        "No high score is saved, so nothing can be ruined."
       ],
-      "quote": "A balloon exists to be admired, then, briefly, to be popped.",
+      "quote": "A balloon has one job: look joyful, then explode. Honestly? Respect.",
       "media": [
         {
           "title": "Balloon Cluster",
@@ -473,10 +489,10 @@
         }
       ],
       "reflection": {
-        "t": "The Point Of A Silly Game",
+        "t": "On Pointless Joy",
         "p": [
-          "Nobody needs a balloon-popping game. That is precisely why it works: it asks nothing of you except thirty seconds and a small amount of accuracy, and it gives back a completely disproportionate amount of satisfaction.",
-          "Competitive instinct is a strange gift. Give a person a score and a timer, and an ordinary Tuesday becomes a tournament."
+          "Everything does not need to be productive. That is the entire lesson of this chapter and it will not be repeated.",
+          "Some things are just fun. That is a full sentence and a full argument."
         ]
       },
       "quote2": null
@@ -486,20 +502,24 @@
       "slug": "chapter-08",
       "type": "gallery-page",
       "accent": "gold",
-      "badge": "CHAPTER 08 • THE ARCHIVE",
-      "title": "Photo Archive, Volume I",
-      "subtitle": "The first of two photo volumes. Every image opens full screen.",
-      "storyTitle": "On Keeping Photographs",
+      "badge": "CHAPTER 08 • THE ARCHIVE, EXHIBIT A",
+      "title": "Photographic Evidence, Volume One",
+      "subtitle": "The bright half of the story. Everyone still has energy. Everyone still looks at the camera.",
+      "storyTitle": "An Archive Is Just A Promise",
       "paragraphs": [
-        "People keep photographs for a reason that has nothing to do with vanity: photographs are the only proof that an ordinary afternoon was as good as it felt at the time.",
-        "Volume I is the brighter of the two archives — celebration scenes, gold light, the particular chaos of a room full of people who are all talking at once.",
-        "Each image here is clickable. That is not a technical boast; it is an invitation. Some of these photographs deserve to be seen at full size, on a large screen, with nothing else competing for attention.",
-        "The archive will keep growing. Admin can add photographs to any chapter at any time, by pasting a link or uploading a file, and this page will simply absorb them.",
-        "For now, eight images. Enough to keep you scrolling, not enough to make you tired."
+        "People keep photos because memory is a liar. It softens things, removes the boring bits, and eventually starts inventing nice details that never happened. Photos are the only honest witness left.",
+        "Volume one is the loud half: gold light, glitter on the floor, {{name}} mid-laugh with their eyes closed in the least photogenic and most genuine way possible.",
+        "Click any image and it opens full screen. Yes, even the one where someone looks terrible. Especially that one.",
+        "The archive is not curated by a professional. It was curated by someone who kept saying \"wait, no, this one\" for forty minutes, which is how real curation happens.",
+        "Enjoy it. Tomorrow you will look back at these and say \"we looked so young\", and you will be right, and it will be devastating."
       ],
       "timeline": null,
-      "funFacts": [],
-      "quote": "The best photograph is the one you almost did not take.",
+      "funFacts": [
+        "Every image is clickable — full screen, no half measures.",
+        "The archive will grow every year. Consider that a warning.",
+        "Somebody spent too long choosing these. Do not scroll fast."
+      ],
+      "quote": "The best photo is always the one taken half a second too late.",
       "media": [
         {
           "title": "Archive 01",
@@ -543,10 +563,10 @@
         }
       ],
       "reflection": {
-        "t": "On Keeping The Evidence",
+        "t": "Why Volume One Is Brighter",
         "p": [
-          "An archive is a promise that the day happened. Memory alone is generous but unreliable; it edits, it softens, and eventually it starts inventing.",
-          "Volume one is the bright half of the story. The photographs in it were taken while everyone still had the energy to look at the camera."
+          "Because it was taken before everyone got tired, hungry, and emotionally honest.",
+          "The second archive is the honest one. Give it time."
         ]
       },
       "quote2": null
@@ -556,20 +576,24 @@
       "slug": "chapter-09",
       "type": "game-memory",
       "accent": "green",
-      "badge": "CHAPTER 09 • ARCADE GAME 02",
-      "title": "Memory Match: Aik-Din Edition",
-      "subtitle": "Sixteen tiles, eight pairs, one very persistent memory.",
-      "storyTitle": "The Quiet Game",
+      "badge": "CHAPTER 09 • ARCADE, ROUND TWO",
+      "title": "Memory Match: Judging Your Brain Since Today",
+      "subtitle": "Sixteen tiles. Eight pairs. One brain that promised it was good at this.",
+      "storyTitle": "The Quiet, Mean One",
       "paragraphs": [
-        "After the noise of the balloon arcade, this chapter is deliberately still. Memory Match asks for patience rather than reflexes, and it is the only game on the site that rewards thinking before clicking.",
-        "The pairs are themed for Aik-Din: cakes, candles, crowns, and one extremely smug looking gift box.",
-        "There is a small strategy that experienced players use: work the board in a fixed pattern rather than chasing whichever tile you happen to remember. It is not a fun strategy, but it is effective, and this paragraph is its only home.",
-        "The game keeps count of your moves, entirely for your own information. Nobody else will ever see that number.",
-        "If you finish in fewer than twenty moves, consider that a genuinely good result and proceed to chapter ten with confidence."
+        "After the chaos of the balloons, this chapter gets personal. Memory Match does not care about your reflexes. It cares about whether you were paying attention, which is a much more uncomfortable question.",
+        "Everybody says the same thing at the start: \"I am really good at this.\" Everybody is wrong by move six.",
+        "The pairs are all birthday things — cakes, candles, crowns, and one smug gift box that everybody misses twice. That box is the villain of this chapter.",
+        "There is a strategy: work the board in a fixed pattern instead of chasing whatever tile you vaguely remember. It is boring. It works. Boring things usually work.",
+        "Beat twenty moves and you may quietly consider yourself a champion. Tell nobody. Champions are humble, allegedly."
       ],
       "timeline": null,
-      "funFacts": [],
-      "quote": "Memory is the only gift you can open twice.",
+      "funFacts": [
+        "The moves counter is for you only. Nobody else will ever see that number.",
+        "The gift box pair is objectively harder. That is not a coincidence.",
+        "Shuffle exists for when you decide the board is rigged."
+      ],
+      "quote": "Memory is the only gift you get to open twice and still be surprised by.",
       "media": [
         {
           "title": "Birthday Kitten Guest",
@@ -593,10 +617,10 @@
         }
       ],
       "reflection": {
-        "t": "Patience As A Party Trick",
+        "t": "A Small Life Lesson, Buried",
         "p": [
-          "A memory game is the only competitive thing on this site that actively punishes speed. Rushing turns a solvable board into a random one.",
-          "There is a small life lesson buried in that, but the chapter is not going to say it out loud, because a game that lectures you is not a game."
+          "Rushing turns a solvable board into a random one. Same goes for most problems.",
+          "We are not going to say that out loud again. It sounded too much like advice."
         ]
       },
       "quote2": null
@@ -606,16 +630,16 @@
       "slug": "chapter-10",
       "type": "list-page",
       "accent": "red",
-      "badge": "CHAPTER 10 • THE PILLARS",
-      "title": "Ten Reasons The Day Exists",
-      "subtitle": "A numbered list that takes itself seriously exactly once.",
-      "storyTitle": "The Case For Celebration",
+      "badge": "CHAPTER 10 • THE LIST NOBODY REQUESTED",
+      "title": "Ten Reasons, Ranked Completely Arbitrarily",
+      "subtitle": "A numbered list about why you are worth all of this. Try to read it without making a face.",
+      "storyTitle": "The Case For Making A Fuss",
       "paragraphs": [
-        "Ten reasons is a slightly arbitrary number, but arbitrary numbers make good chapters, so here are ten reasons this day exists, in no particular order of importance.",
-        "1. Because {{name}} shows up. Consistently, without announcement, which is the hardest way to be reliable. 2. Because the year asked a lot of questions and {{name}} answered most of them. 3. Because birthdays are the only holiday that cannot be outsourced.",
-        "4. Because there is a specific kind of laughter that only happens in a room where somebody is genuinely being celebrated. 5. Because cake exists. 6. Because it is possible to make an entire website for one person, and that possibility should be used more often than it is.",
-        "7. Because quiet competence deserves a loud day. 8. Because {{name}} has spent a year making other people’s days easier, and the ledger needs balancing. 9. Because the balloons were already built, and wasting them would be a shame.",
-        "10. Because \"happy birthday\" is four words that cost nothing and mean a great deal, and there is no rule limiting how many times they can be said."
+        "1. You show up. 2. You remember small things people mention once. 3. You are funny in a way that arrives without warning and ruins the mood of a serious conversation beautifully.",
+        "4. You never let anyone feel like a burden, which is a lot of work, and you do it without announcing it. 5. You have excellent taste in things you refuse to admit you like. 6. You are stubborn in the correct direction.",
+        "7. Your laugh is illegal in at least three libraries. 8. You give advice that you do not follow yourself, which is generous of you. 9. You make ordinary evenings feel like they were planned.",
+        "10. And because somebody had to be the person this whole ridiculous website was built for, and it was always going to be {{name}}.",
+        "Ten is an arbitrary number. So is twenty-four. Numbers exist to make feelings look organised, and this is a feeling wearing a numbered list as a disguise."
       ],
       "timeline": [
         [
@@ -631,8 +655,12 @@
           "The parts nobody was asked for."
         ]
       ],
-      "funFacts": [],
-      "quote": "Celebration is not a reward for the year. It is a response to the person.",
+      "funFacts": [
+        "The numbers are arbitrary. The reasons are not.",
+        "Nobody was consulted about the ranking. Complaints go to /dev/null.",
+        "Yes, number 3 is accurate and you know exactly which conversation it was."
+      ],
+      "quote": "Not a day goes by that you do not deserve this. Today is just the loud version.",
       "media": [
         {
           "title": "Pillar One",
@@ -656,10 +684,10 @@
         }
       ],
       "reflection": {
-        "t": "The Arithmetic Of A Good Year",
+        "t": "The Arithmetic Of Affection",
         "p": [
-          "Ten reasons is not a scientific number. It is the number at which a list stops feeling like an excuse and starts feeling like an argument.",
-          "What is genuinely surprising is how quickly the reasons stop being about events and start being about character. Nobody remembers the weather on a good year; they remember who was in it."
+          "Nobody remembers the weather of a good year. They remember who was in it.",
+          "You are in it. Front row. Loudly."
         ]
       },
       "quote2": null
@@ -669,20 +697,24 @@
       "slug": "chapter-11",
       "type": "game-catcher",
       "accent": "gold",
-      "badge": "CHAPTER 11 • ARCADE GAME 03",
-      "title": "Cake & Gift Catcher",
-      "subtitle": "Catch the cakes. Miss the empty plates.",
+      "badge": "CHAPTER 11 • ARCADE, ROUND THREE",
+      "title": "Catch The Cake. Drop Your Dignity.",
+      "subtitle": "Cakes and gifts are good. Empty plates are the enemy of the people.",
       "storyTitle": "The Reflex Chapter",
       "paragraphs": [
-        "This is the third arcade game and the second one that involves moving something left and right while things fall. That is a genre now, apparently, and Aik-Din is proud to contribute to it.",
-        "The rules are simple: cakes and gifts are good, empty plates are bad. The scoring system is not subtle about the difference.",
-        "The difficulty curve exists mostly to make the first ten seconds feel generous and the last ten feel personal.",
-        "Play with the arrow keys if you have a keyboard, or drag if you are on a phone. Both work, and neither is treated as the correct way.",
-        "A perfect run is theoretically possible. Nobody has confirmed this, but the code allows it, and that is enough."
+        "This is the third game and the second one where things fall and you must move quickly, which means we are officially a genre now, and the genre is \"birthday panic\".",
+        "The rules are simple and the scoring system is not subtle: catch cake, catch gifts, and if you catch an empty plate you will feel a small, disproportionate shame.",
+        "The difficulty curve is designed to be generous for the first ten seconds and personal for the last ten. That is not random. That is a villain arc.",
+        "Play with the arrow keys if you are on a laptop, drag if you are on your phone. Both are correct. Neither makes you better, but that is between you and your score.",
+        "A perfect run is theoretically possible. Nobody in the history of this site has done it. Somebody has to be first, {{name}}. Why not you."
       ],
       "timeline": null,
-      "funFacts": [],
-      "quote": "Catch what matters. Let the plates fall.",
+      "funFacts": [
+        "The plates fall faster the longer you survive. This is not a bug.",
+        "Gifts score more than cake, as is morally correct.",
+        "Nobody has beaten this game perfectly. You may become the first, or you may not. Ritual."
+      ],
+      "quote": "Catch what matters. Let the plates break.",
       "media": [
         {
           "title": "Falling Cake",
@@ -701,10 +733,10 @@
         }
       ],
       "reflection": {
-        "t": "Reflexes, Cake And Consequences",
+        "t": "Reflexes And Consequences",
         "p": [
-          "Catching things is the oldest game there is, and it survives every upgrade in technology because it maps directly onto how a brain works: see, judge, move, repeat.",
-          "The plates fall so that the cakes mean something. A game where everything is good is not a game at all."
+          "The plates exist so the cakes mean something. A game where everything is good is not a game.",
+          "Also they are very satisfying to avoid, which is a weird thing to enjoy."
         ]
       },
       "quote2": null
@@ -714,20 +746,24 @@
       "slug": "chapter-12",
       "type": "letter-page",
       "accent": "green",
-      "badge": "CHAPTER 12 • THE MIDPOINT",
-      "title": "Halfway: A Note At The Middle",
-      "subtitle": "Twelve chapters down, twelve to go, one short note in between.",
-      "storyTitle": "The Intermission",
+      "badge": "CHAPTER 12 • HALFTIME, GO STRETCH",
+      "title": "Intermission: Go Drink Some Water",
+      "subtitle": "Twelve down, twelve to go. You are halfway through a website, which is a heroic use of an afternoon.",
+      "storyTitle": "A Very Short Pause",
       "paragraphs": [
-        "Every long thing needs a middle that acknowledges it is the middle. Films have intermissions. Books have part two. This chapter is the polite pause between the first half of Aik-Din and the second.",
-        "If you have been reading every chapter properly, this is the point where a glass of water would be reasonable, and possibly a second slice of the chapter five cake.",
-        "The second half is louder. There are more games, more fireworks, a piano, a vault of gifts, and a finale that has been designed to be slightly too much on purpose.",
-        "So: rest here for a paragraph. Nothing on this page requires anything of you, which is the entire function of a midpoint.",
-        "When you are ready, the next chapter has a spinning wheel and a strong opinion about your luck."
+        "Every long thing needs a middle that admits it is a middle. Films have intermissions, books have parts, and this chapter exists so nobody says \"that site was a bit relentless\".",
+        "By now you have been roasted, called reliable, made to blow out candles, judged on your memory, and shown fourteen cakes. {{name}}, that is a lot of feelings for one scroll.",
+        "The second half is louder. More games, a spinning wheel with opinions, a piano nobody asked for, and a finale that is deliberately too much.",
+        "So rest here. This section genuinely does not require anything of you. It is just a pause with good typography.",
+        "Right. Breathe. Next chapter is a wheel, and the wheel is not going to be subtle about it."
       ],
       "timeline": null,
-      "funFacts": [],
-      "quote": "The middle of a celebration is still a celebration.",
+      "funFacts": [
+        "This is the shortest chapter. Use it to rest your thumb.",
+        "The second half has more interactivity, so the pause is strategic.",
+        "Water. Now. You will thank us at chapter eighteen."
+      ],
+      "quote": "Halfway through is still a long way from the end. Pace yourself.",
       "media": [
         {
           "title": "Midpoint Cake",
@@ -751,10 +787,10 @@
         }
       ],
       "reflection": {
-        "t": "The Value Of A Pause",
+        "t": "The Value Of A Breather",
         "p": [
-          "Midpoints are underrated. They are the only moment in a long experience where you can still change pace without breaking the structure.",
-          "Everything after this chapter is louder, faster and more interactive. The pause exists so that the loudness reads as an escalation instead of a wall of noise."
+          "Nobody notices pacing until it is missing. Then everything feels like shouting.",
+          "This is the quiet bit. Enjoy it before the noise resumes."
         ]
       },
       "quote2": null
@@ -764,24 +800,24 @@
       "slug": "chapter-13",
       "type": "game-wheel",
       "accent": "red",
-      "badge": "CHAPTER 13 • ARCADE GAME 04",
-      "title": "Spin The Aik-Din Wheel",
-      "subtitle": "Five colours, five fortunes, no skill required whatsoever.",
-      "storyTitle": "The Chapter About Luck",
+      "badge": "CHAPTER 13 • ARCADE, ROUND FOUR",
+      "title": "Spin The Wheel Of Dubious Destiny",
+      "subtitle": "Five colours, five fortunes, zero scientific credibility. Spin it.",
+      "storyTitle": "Chance, Dressed Up Nicely",
       "paragraphs": [
-        "There is something deeply satisfying about a wheel, and it has nothing to do with winning. A wheel converts chance into theatre — it slows down, it hesitates, it pretends it might land somewhere else, and then it decides.",
-        "The Aik-Din wheel has five segments, one for each colour of the palette: red for courage, black for rest, white for clarity, green for growth, gold for luck.",
-        "Wherever it lands is the fortune you get, and the site takes it seriously enough to write you a sentence about it. This is not astrology; it is just fun with a colour system.",
-        "Feel free to spin more than once. The wheel has no memory and no judgement.",
-        "If it lands on gold twice in a row, that is either luck or a rounding error, and both are acceptable outcomes for a birthday site."
+        "A wheel does not predict the future. It does something better: it makes the future hesitate for four seconds, and hesitation is entertainment.",
+        "Red for courage. Black for rest (you understand that one). White for clarity. Green for growth. Gold for the kind of luck that makes other people suspicious.",
+        "Whatever it lands on is your official reading for the year. It is not astrology. It has no scientific basis. It is also completely correct, because we wrote the fortunes and we are not going to be negative on a birthday.",
+        "Spin more than once. The wheel has no memory, no ego, and no intention of judging you for needing a better answer.",
+        "If it lands on gold twice, that is either luck or a rounding error. Either way, {{name}}, take the win."
       ],
       "timeline": null,
       "funFacts": [
-        "Red: courage. Black: rest. White: clarity. Green: growth. Gold: luck.",
-        "The wheel always slows down near gold, and rarely lands there.",
-        "No two spins in a row produce the same fortune."
+        "The wheel slows down near gold on purpose. It is a tease.",
+        "No two spins give the same exact wording.",
+        "The whole thing is rigged in your favour, character-wise."
       ],
-      "quote": "Luck is just probability that showed up dressed for the occasion.",
+      "quote": "Luck is just probability that turned up in a nice outfit.",
       "media": [
         {
           "title": "Birthday Kitten Guest",
@@ -805,10 +841,10 @@
         }
       ],
       "reflection": {
-        "t": "Chance Dressed As Ceremony",
+        "t": "On Asking The Universe",
         "p": [
-          "The wheel is honest about being arbitrary. It does not pretend the result means anything, and that lack of pretence is exactly why it is enjoyable.",
-          "The fortunes are written kindly in advance, which is a small cheat and a deliberate one. There is no version of a birthday wheel that should land on disappointment."
+          "People like asking something bigger than themselves. The wheel is smaller, but it is always available.",
+          "Also it is more responsive than most oracles."
         ]
       },
       "quote2": null
@@ -818,20 +854,24 @@
       "slug": "chapter-14",
       "type": "video-page",
       "accent": "gold",
-      "badge": "CHAPTER 14 • SECOND SCREENING",
-      "title": "Video Vault, Volume II",
-      "subtitle": "Three more clips, shorter than the first batch, brighter too.",
-      "storyTitle": "The Sequel Chapter",
+      "badge": "CHAPTER 14 • CINEMA, THE SEQUEL",
+      "title": "More Footage, Warmer Light, Same Chaos",
+      "subtitle": "Three more clips. Shorter, warmer, and containing more confetti per second.",
+      "storyTitle": "Why There Is A Volume Two",
       "paragraphs": [
-        "Volume II was added for a simple reason: one chapter of video was not enough to carry the whole cinematic ambition of this project, and a second one costs nothing but a few more links.",
-        "These clips lean warmer than the first set — more confetti, less fireworks, the particular soft gold that only appears late in an evening.",
-        "The admin can swap any of these for your own footage with a single paste, and the player will adapt automatically to whatever form the link arrives in.",
-        "Sit back. The next chapter requires actual participation, so this is the last comfortable one for a while.",
-        "When the third clip ends, the quiz begins, and the quiz has opinions about how closely you have been paying attention."
+        "Volume two exists for a very honest reason: one chapter of video was not enough to carry the entire cinematic ambition of this project, and a second one cost nothing but a few links.",
+        "These clips are softer — the gold that only shows up late in the evening, when the lights go down and the conversation gets quieter and better.",
+        "Swap any of them for your own footage in the Control Room. {{name}} has almost certainly done something worth filming at some point. If not, film something today and come back.",
+        "After this, the site requires actual participation again, so this is your last comfortable chapter for a while. Use it irresponsibly.",
+        "Enjoy it. Then let us go and argue with a quiz."
       ],
       "timeline": null,
-      "funFacts": [],
-      "quote": "Every celebration has a second act. This is ours.",
+      "funFacts": [
+        "Volume two has warmer light because it was shot later. Cinematic.",
+        "Any video link you paste will play, no format arguments.",
+        "The confetti-per-second ratio is deliberately higher than volume one."
+      ],
+      "quote": "Every good evening has a second act. This is ours.",
       "media": [
         {
           "title": "Warm Reel",
@@ -850,10 +890,10 @@
         }
       ],
       "reflection": {
-        "t": "The Second Screening",
+        "t": "Late Evening Is The Best Evening",
         "p": [
-          "Sequels get a bad reputation because most of them exist for commercial reasons. This one exists because the first volume of footage was too short to carry the chapter it belonged to.",
-          "The clips are warmer here. If volume one was the announcement, volume two is the part of the evening where people finally relax."
+          "The first half of a party is logistics. The second half is the story you tell afterwards.",
+          "We filmed the second half. Obviously."
         ]
       },
       "quote2": null
@@ -863,20 +903,24 @@
       "slug": "chapter-15",
       "type": "quiz-page",
       "accent": "green",
-      "badge": "CHAPTER 15 • ARCADE GAME 05",
-      "title": "The Aik-Din Quiz",
-      "subtitle": "Five questions. All of them are about this website. All are fair.",
-      "storyTitle": "A Test With No Consequences",
+      "badge": "CHAPTER 15 • ARCADE, ROUND FIVE",
+      "title": "The Quiz That Knows Too Much",
+      "subtitle": "Five questions about this website. Your excuse for not reading chapters one to fourteen is now up.",
+      "storyTitle": "A Test With No Stakes And One Roast",
       "paragraphs": [
-        "Quizzes are strange social objects: they make people nervous even when nothing is at stake. This one has deliberately nothing at stake, which makes it the safest quiz you will take this year.",
-        "The five questions are all answerable from the content of this website, which means a diligent reader has an unfair advantage and a skimmer has a fair chance.",
-        "The correct answers are also, in a small way, a summary of the entire project: the name, the person, the colours, the number of chapters, and the thing everyone always forgets — the candles.",
-        "Score five out of five and the site declares you a Royal Champion, which is a title with no legal standing and considerable emotional value.",
-        "Score lower and the quiz will still be polite about it. That is more than most quizzes manage."
+        "Quizzes make people nervous even when nothing is at stake. This one has deliberately nothing at stake, which makes it the safest quiz you will take this year and also the only one with a birthday theme.",
+        "Every answer is hidden somewhere in the previous chapters. Which means a diligent reader has an unfair advantage, and you, {{name}}, who skipped straight here, do not. We see everything.",
+        "The final question is a trap. Not a real trap, but a trap in spirit. If you get it wrong, the site will be polite about it, which is somehow worse.",
+        "Five out of five and you are officially a Royal Champion: a title with no legal standing and unreasonable emotional value.",
+        "Anything less and the quiz will still be charming about it. That is more than most exams manage."
       ],
       "timeline": null,
-      "funFacts": [],
-      "quote": "Every answer here leads back to the same name.",
+      "funFacts": [
+        "One question is a deliberate trap. It is not subtle. You will still fall for it.",
+        "Five out of five gets you a title with zero legal standing.",
+        "The restart button exists so nobody has to live with shame."
+      ],
+      "quote": "Every answer here leads back to the same name. Obviously.",
       "media": [
         {
           "title": "Quiz Night",
@@ -895,10 +939,10 @@
         }
       ],
       "reflection": {
-        "t": "Testing Attention Politely",
+        "t": "On Being Tested",
         "p": [
-          "A quiz measures almost nothing except whether somebody was paying attention, and that is a perfectly good thing to measure on a site like this one.",
-          "Every correct answer is a detail that was written deliberately, so a five-out-of-five is really a statement about how much of the site was read."
+          "The point is not the score. The point is discovering you were paying attention.",
+          "Or discovering you were not, which is also useful information."
         ]
       },
       "quote2": null
@@ -908,20 +952,24 @@
       "slug": "chapter-16",
       "type": "gallery-page",
       "accent": "red",
-      "badge": "CHAPTER 16 • THE SECOND ARCHIVE",
-      "title": "Photo Archive, Volume II",
-      "subtitle": "Darker, warmer, closer. Eight more photographs.",
-      "storyTitle": "The Later Photographs",
+      "badge": "CHAPTER 16 • THE ARCHIVE, EXHIBIT B",
+      "title": "Photographic Evidence, Volume Two: After Everyone Stopped Posing",
+      "subtitle": "Darker, warmer, closer. This is what actually happened.",
+      "storyTitle": "The Honest Half",
       "paragraphs": [
-        "Volume II is the archive after sunset. The light is warmer, the shadows are longer, and somebody has clearly found the good corner of the room again.",
-        "These are the photographs that get taken once the formal part of an evening is over — when people stop posing and start actually enjoying themselves, which is the moment worth documenting.",
-        "As always, each one opens full screen on a click. The resolution was chosen for that purpose.",
-        "The archive format exists because a wall of unlabelled images is a wall, not a collection. Every photograph here has a caption, because someone made a decision about what it was a photograph of.",
-        "After this chapter, the site returns to interactivity, and it does not stop again until the finale."
+        "Volume two is the archive after sunset. The light is warmer, the shadows are longer, and somebody has found the good corner of the room and refuses to leave it.",
+        "These are the photos taken after the formal part ended — when the posing stopped, the shoes came off, and {{name}} started telling the story that always gets told too loudly.",
+        "Click any of them. They are better at full size, and one of them is genuinely funny if you look at the background.",
+        "An archive becomes an exhibition the moment somebody writes captions. Every photo here has a caption because somebody made a decision about what it was evidence of.",
+        "After this, the site gets interactive again and does not stop until the fireworks. Enjoy the stillness."
       ],
       "timeline": null,
-      "funFacts": [],
-      "quote": "The best photographs happen after the posing stops.",
+      "funFacts": [
+        "Look at the background of image four. That is the whole chapter.",
+        "Volume two is darker because real evenings get darker. Artistic.",
+        "Every image opens full screen. Yes, including the embarrassing one."
+      ],
+      "quote": "The best photos happen after everyone has given up on looking nice.",
       "media": [
         {
           "title": "Archive 09",
@@ -965,10 +1013,10 @@
         }
       ],
       "reflection": {
-        "t": "After The Posing Stops",
+        "t": "Why Late Photos Are Better",
         "p": [
-          "The second archive is darker because real evenings get darker. Lights go down, conversation gets quieter, and the photographs get better.",
-          "Volume two is the honest half: less arrangement, more evidence that people were actually enjoying themselves."
+          "Because nobody is performing anymore, and performance is the enemy of a good photograph.",
+          "Also because the lighting flatters everyone, and we are not above flattery."
         ]
       },
       "quote2": null
@@ -978,16 +1026,16 @@
       "slug": "chapter-17",
       "type": "game-candles",
       "accent": "gold",
-      "badge": "CHAPTER 17 • ARCADE GAME 06",
-      "title": "Ignite Every Candle",
-      "subtitle": "Twenty-four candles. One purpose. Speed is optional.",
-      "storyTitle": "One Flame Per Chapter",
+      "badge": "CHAPTER 17 • ARCADE, ROUND SIX",
+      "title": "Light Every Candle Or Forever Feel Incomplete",
+      "subtitle": "Twenty-four candles. No timer. No failure. Just a growing urge to finish the grid.",
+      "storyTitle": "The Only Game You Cannot Lose",
       "paragraphs": [
-        "This chapter turns the site into its own birthday cake. There is one candle for every chapter of Aik-Din, and every candle begins unlit.",
-        "The mechanic is straightforward — tap a candle, it lights — but the effect is not: as the grid fills, the whole page warms up, and the counter at the top becomes a progress bar for the celebration itself.",
-        "It is the only game on the site with no time limit, no score, and no failure state. You cannot lose. You can only take longer than necessary.",
-        "When the last candle catches, something happens at the top of the screen that is worth not spoiling.",
-        "Chapter eighteen is the piano. Chapter seventeen is the warm-up."
+        "This chapter turns the entire website into a cake. There is one candle per chapter, and every single one starts unlit, which is frankly offensive to look at,{{name}}.",
+        "The mechanic is simple — tap, light, repeat — but the effect is not: the page warms up as you fill the grid, and the counter at the top turns into a progress bar for the whole celebration.",
+        "There is no timer, no score, no losing condition. You cannot fail. You can only take longer than necessary, and somebody will absolutely notice how long you took.",
+        "When the last candle catches, something happens at the top of the page that we are not going to spoil, because you have already read this far and you deserve a payoff.",
+        "Go on. All of them. Not most of them. All of them."
       ],
       "timeline": [
         [
@@ -1003,8 +1051,12 @@
           "The one worth reaching."
         ]
       ],
-      "funFacts": [],
-      "quote": "Every chapter of this site has a flame. This is where they live.",
+      "funFacts": [
+        "No timer, no losing, no pressure. The most relaxing game here.",
+        "The grid gets prettier as you go. That is the entire reward structure.",
+        "Twenty-four candles is one per chapter. Symmetry, or something."
+      ],
+      "quote": "Every chapter of this site has a flame. This is where they all live.",
       "media": [
         {
           "title": "Birthday Kitten Guest",
@@ -1033,10 +1085,10 @@
         }
       ],
       "reflection": {
-        "t": "Twenty-Four Small Flames",
+        "t": "On Completing Things",
         "p": [
-          "One candle per chapter turns the whole site into a cake, which is the most literal metaphor available and also the most satisfying.",
-          "It is the only game here with no failure state. That is not laziness; it is a decision about what a birthday should feel like when you are three minutes into it."
+          "A grid of dull tiles is unbearable. A grid of glowing ones is satisfying. Same grid.",
+          "Nothing changed except the effort. Annoyingly philosophical, but there it is."
         ]
       },
       "quote2": null
@@ -1046,24 +1098,24 @@
       "slug": "chapter-18",
       "type": "game-piano",
       "accent": "green",
-      "badge": "CHAPTER 18 • ARCADE GAME 07",
-      "title": "The Royal Piano",
-      "subtitle": "Five keys, five colours, one very short birthday tune.",
-      "storyTitle": "The Music Chapter",
+      "badge": "CHAPTER 18 • ARCADE, ROUND SEVEN",
+      "title": "A Piano, Because Obviously",
+      "subtitle": "Five keys. One tune. Absolutely no requirement to play it well.",
+      "storyTitle": "The Chapter Nobody Requested",
       "paragraphs": [
-        "Music was always going to be part of this project, and the piano chapter is where it finally becomes something you can touch.",
-        "The keyboard has five keys, one for each colour of the palette. Pressing them in the right order plays the birthday melody; pressing them in any order plays something that is at least pleasant.",
-        "There is an autoplay button for the impatient, and it is not a shameful thing to use. Some people prefer to listen rather than perform.",
-        "The tones are generated in the browser rather than downloaded, which means they are always in tune, always available, and never cost a megabyte.",
-        "Play the tune once for the tradition, then play it badly for the pleasure of it."
+        "Every celebration needs a soundtrack, and every soundtrack needs somebody to press a key badly and then insist it sounded fine. That person is you, {{name}}.",
+        "The keyboard has five keys, one per colour. Play them in the right order for the birthday melody, or in the wrong order for something that is technically music if you are generous.",
+        "There is an autoplay button for anyone who prefers listening to performing. It is not cheating. It is curating.",
+        "The tones are generated live in your browser, which means they are always in tune, always available, and never cost a megabyte of anyone's data.",
+        "Play it once for tradition. Play it badly for the pleasure of it. Play it a third time and someone will ask you to stop."
       ],
       "timeline": null,
       "funFacts": [
-        "The melody is generated, not downloaded.",
-        "Five keys, five colours, no sharps.",
-        "Autoplay exists for people who would rather listen."
+        "Autoplay exists for people who would rather listen. No judgement.",
+        "Five keys means you cannot really ruin it. That is a design choice.",
+        "The melody is generated, so it will never buffer, ever."
       ],
-      "quote": "Five notes are enough to say the whole thing.",
+      "quote": "Five notes are enough to say the entire thing. That is why it survived three hundred years.",
       "media": [
         {
           "title": "The Keyboard",
@@ -1082,10 +1134,10 @@
         }
       ],
       "reflection": {
-        "t": "Five Keys, One Tune",
+        "t": "The Pleasure Of Not Being Good",
         "p": [
-          "Every culture has a birthday melody, and every version of it is short enough to learn in a minute. That brevity is why it works across a hundred languages.",
-          "Play it badly. The pleasure of a keyboard is not accuracy, it is the moment your hands find the next note without being told."
+          "The joy of a keyboard is not accuracy. It is that moment your hands find the next note on their own.",
+          "That moment is worth playing badly for."
         ]
       },
       "quote2": null
@@ -1095,19 +1147,23 @@
       "slug": "chapter-19",
       "type": "game-scramble",
       "accent": "red",
-      "badge": "CHAPTER 19 • ARCADE GAME 08",
-      "title": "Unscramble The Wishes",
-      "subtitle": "Eight letters, jumbled. The words are all birthday words.",
-      "storyTitle": "The Word Chapter",
+      "badge": "CHAPTER 19 • ARCADE, ROUND EIGHT",
+      "title": "Unscramble This, Word Genius",
+      "subtitle": "Eight letters, jumbled, and a strong suspicion you will guess two and then need the hint.",
+      "storyTitle": "The Gentle One",
       "paragraphs": [
-        "Word games are the quietest kind of arcade game, and this chapter is the site’s only concession to that tradition.",
-        "Each round presents a scrambled celebration word. Type the correct order, press check, receive either a small triumph or a gentle hint — never a penalty.",
-        "The word list was chosen deliberately: none of them are obscure, all of them belong to the vocabulary of this site, and at least two of them will be guessed on the first attempt.",
-        "There is a hint button. Using it is not cheating, because there is nothing to cheat at.",
-        "By the end of this chapter you will have solved all the words, which is a better outcome than most word games allow."
+        "Word games are the politest form of competition: you are racing nobody, the puzzle cannot lose its temper, and there is a hint button that will not tell anyone.",
+        "Each round scrambles a birthday word. Type it, check it, accept either a small triumph or a gentle nudge — never a penalty, because we are not monsters.",
+        "The words are deliberately guessable. Being stuck is not a personality test, {{name}}. It is just a puzzle that has not been solved yet, and the hint button is right there, being very patient.",
+        "By the end you will have solved all of them, which is a better outcome than most word games allow and better than most Mondays.",
+        "Then the next chapter has nine cakes and zero puzzles, so consider this your intellectual service for the day."
       ],
       "timeline": null,
-      "funFacts": [],
+      "funFacts": [
+        "The hint button is free, unlimited, and silent. Use it.",
+        "None of the words are obscure. All of them are birthday-adjacent.",
+        "You will get at least one wrong and then feel personally attacked."
+      ],
       "quote": "Language is just celebration with better spelling.",
       "media": [
         {
@@ -1127,10 +1183,10 @@
         }
       ],
       "reflection": {
-        "t": "Words That Belong To The Day",
+        "t": "On Being Stuck",
         "p": [
-          "Word games are the most gentle form of competition: you are racing nobody, and the puzzle cannot lose its temper.",
-          "The vocabulary here was chosen to be guessable. Being stuck is not a personality test; it is just a puzzle that has not been solved yet."
+          "Everyone gets stuck on something obvious. The trick is to stop staring and start guessing.",
+          "Guessing wildly is a legitimate strategy. It is how we wrote this site."
         ]
       },
       "quote2": null
@@ -1140,16 +1196,16 @@
       "slug": "chapter-20",
       "type": "gallery-page",
       "accent": "gold",
-      "badge": "CHAPTER 20 • GRAND EXHIBITION",
-      "title": "The Imperial Cake Exhibition",
-      "subtitle": "The final and most excessive gallery on the site.",
-      "storyTitle": "The Most Cake Per Square Inch",
+      "badge": "CHAPTER 20 • THE EXHIBITION, FINAL ROUND",
+      "title": "Nine Cakes And No Self Control",
+      "subtitle": "The most cake per square inch on the entire internet. Click every single one.",
+      "storyTitle": "The Closing Exhibition",
       "paragraphs": [
-        "If chapter five was a patisserie, this is the museum retrospective. Every cake that was considered and rejected for the earlier galleries has been given its moment here.",
-        "The selection criteria were simple: it had to be a cake, and it had to look like somebody cared. Nine photographs passed.",
-        "This is also the chapter where the site stops pretending the cakes are metaphorical. They are not. They are cakes, and they are the point.",
-        "Click any image to open it full screen. On a phone, that is a genuinely good experience. On a laptop, it is a small event.",
-        "Chapter twenty-one gets interactive again, and this time it involves a locked box."
+        "If chapter five was a patisserie, this is the museum retrospective. Every cake that was considered and rejected for earlier galleries has been given its own wall and a slightly pretentious caption.",
+        "The selection criteria were simple: it had to be a cake, and it had to look like somebody cared. Nine photographs passed. Four were too smug. Two were technically bread, and we have standards.",
+        "This is also the chapter where the site stops pretending cake is a metaphor. It is not. It is cake, and it is the point.",
+        "Click any of them for full screen. On a phone that is genuinely a nice experience. On a laptop it is a small event. Either way, {{name}}, you get to look at cake for a while, which is a legitimate use of your time.",
+        "Next chapter has a locked box. We are not going to explain that sentence yet."
       ],
       "timeline": [
         [
@@ -1165,7 +1221,11 @@
           "The cakes nobody expected."
         ]
       ],
-      "funFacts": [],
+      "funFacts": [
+        "Two candidates were rejected for being technically bread. Standards.",
+        "Nine is the number at which a gallery becomes an exhibition. We made that up.",
+        "Every image is clickable. All nine. Do not skip any."
+      ],
       "quote": "Excess, when it is cake, is simply generosity.",
       "media": [
         {
@@ -1215,10 +1275,10 @@
         }
       ],
       "reflection": {
-        "t": "The Exhibition Argument",
+        "t": "A Closing Argument",
         "p": [
-          "A gallery only becomes an exhibition when somebody writes down why each piece is in it. That is what the captions on this page are for.",
-          "Nine photographs is the right number for a closing exhibition: enough to feel curated, few enough that you will actually look at all of them."
+          "Cake is not shallow. Cake is one of the few things everybody agrees on, across every culture, every age, every mood.",
+          "Nine photographs of something everybody agrees on. That is the exhibition."
         ]
       },
       "quote2": null
@@ -1228,20 +1288,24 @@
       "slug": "chapter-21",
       "type": "game-vault",
       "accent": "red",
-      "badge": "CHAPTER 21 • ARCADE GAME 09",
-      "title": "The Gift Vault",
-      "subtitle": "Four locked boxes. One contains the best message on the site.",
-      "storyTitle": "The Chapter About Opening Things",
+      "badge": "CHAPTER 21 • ARCADE, ROUND NINE",
+      "title": "Four Boxes. One Secret. Choose Badly.",
+      "subtitle": "A vault, four boxes, and no way of knowing which one contains the actual message.",
+      "storyTitle": "The Anticipation Chapter",
       "paragraphs": [
-        "A gift vault is a strange idea: a present you have to interact with before you can receive it. But anticipation is half the pleasure of a gift, and this chapter is built entirely out of anticipation.",
-        "Four boxes sit below, each with a different colour trim. Only one contains the message that was actually written for {{name}}. The others contain consolation prizes of varying quality.",
-        "There is no way to know which is which, and no penalty for opening all four. This is deliberate: the vault rewards curiosity rather than luck.",
-        "When the good box is found, the page responds with gold and fireworks, because that is the house style.",
-        "It is not a real gift, of course. The real gifts are the twenty chapters around this one."
+        "A gift vault is a strange idea: a present you must interact with before you can receive it. But anticipation is half of any good gift, and this chapter is built entirely out of anticipation and mild suspicion.",
+        "Four boxes sit below, each with a different colour trim. Exactly one contains the message that was written specifically for {{name}}. The others contain consolation prizes of varying quality, and one is frankly rude.",
+        "There is no way of knowing which is which, and no penalty for opening all four. That is deliberate. The vault rewards curiosity, not luck.",
+        "You will open all four. Everyone opens all four. Saying you \"only opened one\" is the single most common lie on this website.",
+        "When you find the good box, the page goes gold and slightly over the top. That is the house style, and we are not apologising for it."
       ],
       "timeline": null,
-      "funFacts": [],
-      "quote": "The best gifts are the ones you open twice: once now, once in memory.",
+      "funFacts": [
+        "Opening all four is allowed. Encouraged. Inevitable.",
+        "One box is rude. You will know it when you find it.",
+        "The gold box responds with fireworks. Loudly."
+      ],
+      "quote": "The best gifts are opened twice: once now, and once in memory.",
       "media": [
         {
           "title": "Birthday Kitten Guest",
@@ -1265,10 +1329,10 @@
         }
       ],
       "reflection": {
-        "t": "Opening Things Slowly",
+        "t": "On Opening Things Slowly",
         "p": [
-          "A gift you can open immediately is a transaction. A gift you have to unlock is a small piece of theatre, and theatre is what memories are made of.",
-          "The vault rewards curiosity over luck, which is a polite fiction. In practice you will open all four boxes, and that is the intended experience."
+          "A gift you can open instantly is a transaction. A gift that makes you work for it is theatre.",
+          "And theatre is what you actually remember."
         ]
       },
       "quote2": null
@@ -1278,20 +1342,24 @@
       "slug": "chapter-22",
       "type": "list-page",
       "accent": "green",
-      "badge": "CHAPTER 22 • THE BLESSINGS",
-      "title": "Twenty-Four Blessings",
-      "subtitle": "One blessing for each chapter. Tap them to light them up.",
-      "storyTitle": "The Blessing Chapter",
+      "badge": "CHAPTER 22 • THE BLESSINGS, SPECIFICALLY",
+      "title": "Twenty-Four Blessings, None Of Them Vague",
+      "subtitle": "\"May you be happy\" is lazy. These are real ones. Tap them and light them up.",
+      "storyTitle": "Specific Wishes Are The Only Ones That Work",
       "paragraphs": [
-        "Every chapter of Aik-Din gets one blessing, and they are all on this page, arranged in a grid that exists to be tapped.",
-        "The blessings are deliberately concrete rather than abstract. Not \"may you be happy\", but \"may your morning coffee be exactly the right temperature\". Specific wishes are easier to grant.",
-        "Tap each tile and it illuminates, which is a small thing, but the page becomes brighter as you work through it, and that is the whole design.",
-        "There is no requirement to tap them all, but the people who do tend to leave this chapter feeling slightly better than when they arrived.",
-        "Chapter twenty-three is the site’s own reflection. Chapter twenty-four is the fireworks. Pace yourself accordingly."
+        "A good blessing is specific. \"Be happy\" is a greeting card. \"May your coffee be exactly the right temperature\" is a wish somebody actually thought about.",
+        "There are twenty-four here, one per chapter, because the chapter count and the wish count being the same number felt like the kind of pointless symmetry this site is built on.",
+        "Tap each one and it lights up. The page gets brighter as you work through it, which is not a metaphor, it is literally what happens to the pixels.",
+        "You do not have to tap all of them. But people who do tend to leave this chapter feeling slightly better than when they arrived, and we have decided that is evidence.",
+        "Chapter twenty-three is a wall you can write on. Chapter twenty-four has the fireworks. Pace yourself, {{name}}."
       ],
       "timeline": null,
-      "funFacts": [],
-      "quote": "A blessing is just a wish that has been said out loud.",
+      "funFacts": [
+        "Twenty-four blessings, one per chapter. Yes, that was on purpose.",
+        "Tapping is optional but the page is prettier when you do.",
+        "One of them is about parking. It counts."
+      ],
+      "quote": "A blessing is a wish that has been said out loud properly.",
       "media": [
         {
           "title": "Blessing Grid",
@@ -1315,10 +1383,10 @@
         }
       ],
       "reflection": {
-        "t": "Specific Wishes Are Stronger",
+        "t": "Why Specific Is Better",
         "p": [
-          "The trick to a good blessing is specificity. \"Be happy\" is a greeting; \"may your coffee be exactly the right temperature\" is a wish.",
-          "Twenty-four blessings is one per chapter, which means the chapter count and the wish count are the same number. That was not an accident."
+          "Vague wishes cannot come true, because you would not recognise them if they did.",
+          "Specific ones can. So we made them specific."
         ]
       },
       "quote2": null
@@ -1328,20 +1396,24 @@
       "slug": "chapter-23",
       "type": "guestbook-page",
       "accent": "gold",
-      "badge": "CHAPTER 23 • THE GUESTBOOK",
-      "title": "The Wishes Wall",
-      "subtitle": "Leave a wish. It stays on this page for the next reader.",
-      "storyTitle": "Why A Guestbook Still Works",
+      "badge": "CHAPTER 23 • THE WALL OF WISHES",
+      "title": "Write Something Nice (Or Funny, We Are Not Fussy)",
+      "subtitle": "Leave a message. It stays here. Other people will read it and judge you. Lovely.",
+      "storyTitle": "Why Guestbooks Refuse To Die",
       "paragraphs": [
-        "Guestbooks are one of the oldest features on the web and one of the few that never really became obsolete. The reason is simple: people like leaving a mark somewhere it will be seen.",
-        "This wall accepts any wish you want to write, and it will still be there the next time this page is opened in the same browser.",
-        "There is no moderation queue and no approval step, because the audience for this site is small, trusted, and personally invested in {{name}}.",
-        "The wishes that are already there were written by the site itself, as examples, and they can be replaced the moment you add your own.",
-        "Chapter twenty-four is waiting. It is the last one, and it has the biggest ending."
+        "Guestbooks are one of the oldest things on the internet and one of the few that never went out of fashion. The reason is obvious: people like leaving a mark somewhere it will be seen.",
+        "This wall accepts anything you write — a wish, a joke, a confession, a friendly insult. {{name}} will read it, which is either the point or the threat, depending on your message.",
+        "There is no approval queue and no moderation. The audience for this site is small, trusted, and personally invested, so behave approximately.",
+        "The wishes already on the wall were written as examples. Replace them the moment you post your own, because honestly yours will be better.",
+        "Chapter twenty-four has the fireworks and the final speech. Make this one count first."
       ],
       "timeline": null,
-      "funFacts": [],
-      "quote": "A wall of wishes is a wall built out of other people’s hopes.",
+      "funFacts": [
+        "Your wish stays in this browser, which counts as permanence.",
+        "No moderation. No ranking. No likes. Blissfully old-fashioned.",
+        "The sample wishes can be deleted by simply writing a better one."
+      ],
+      "quote": "A wall of wishes is a wall built out of other people being brave.",
       "media": [
         {
           "title": "The Wall",
@@ -1360,10 +1432,10 @@
         }
       ],
       "reflection": {
-        "t": "Why A Wall Still Works",
+        "t": "On Leaving A Mark",
         "p": [
-          "The web is full of features that solved a problem nobody had. A guestbook survives because it solves one everybody has: wanting to leave a mark somewhere it will be read.",
-          "The wishes on this wall are not moderated, not ranked and not counted publicly. They are just there, in the order people felt like writing them."
+          "Most things you write online vanish in an hour. A guestbook entry just sits there, quietly outliving the argument.",
+          "Small permanence. Underrated."
         ]
       },
       "quote2": null
@@ -1373,16 +1445,16 @@
       "slug": "chapter-24",
       "type": "finale",
       "accent": "red",
-      "badge": "CHAPTER 24 • THE GRAND FINALE",
-      "title": "Happy Birthday, {{name}}",
-      "subtitle": "Twenty-four chapters, one name, and a sky full of fireworks.",
-      "storyTitle": "The Last Page Is The Loudest",
+      "badge": "CHAPTER 24 • THE FINALE, EXCESSIVELY",
+      "title": "Happy Birthday, {{name}}. Now Sit Down And Let Us Finish.",
+      "subtitle": "The last chapter, the loudest one, and the only place on this site that is allowed to be too much.",
+      "storyTitle": "The Last Page Is Always The Loudest",
       "paragraphs": [
-        "A finale has one job: to end things in a way that makes the whole journey feel worth it. This one takes that job seriously enough to include fireworks.",
-        "Everything you have encountered is here in miniature: the balloons are still floating, the confetti is still falling, the candles are still lit, and the letters are still sealed on every other chapter.",
-        "But this chapter is not really about the site. It is about {{name}}, and about the simple fact that a day was made for one person and twenty-four chapters were filled to honour it.",
-        "If you take one thing from all of this, take the first paragraph of the letter in chapter three, because that is the sentence that actually matters.",
-        "Happy birthday, {{name}}. The whole site says it, and now so does this page."
+        "A finale has one job: end things in a way that makes the whole ridiculous journey feel worth it. This one takes that job seriously enough to include fireworks, which is the correct level of drama for {{name}}.",
+        "Everything you met along the way is still here in miniature: the balloons are drifting, the confetti is falling, the candles are lit, and the cakes have been photographed from every possible angle.",
+        "But this chapter is not really about the website. It is about the fact that one person got twenty-four chapters, a piano, nine arcade games, twenty-four candles and an unreasonable amount of cake, and it was still not enough to say the thing properly.",
+        "So here it is, plainly, without a joke attached for exactly one sentence: you are loved, {{name}}, loudly and inconveniently and by more people than you realise.",
+        "Right. Joke's back on. Happy birthday. Launch the fireworks, eat the cake, and let someone else do the washing up for once. You have earned it, and we have run out of chapters."
       ],
       "timeline": [
         [
@@ -1403,11 +1475,11 @@
         ]
       ],
       "funFacts": [
-        "This is the last chapter, but not the last time you can revisit any of them.",
-        "Every page is reachable directly by its own link.",
-        "The finale has the highest firework count on the whole site."
+        "This chapter has the highest firework count on the site. Deliberately.",
+        "You can replay any chapter from the dot strip at the bottom.",
+        "The name in the title comes from one field — so this site works for anybody."
       ],
-      "quote": "Aik-Din is not a website. It is a day that decided to be one.",
+      "quote": "This was never really a website. It was an excuse to make a fuss about you.",
       "media": [
         {
           "title": "Final Fireworks",
@@ -1431,13 +1503,39 @@
         }
       ],
       "reflection": {
-        "t": "Ending Loudly, On Purpose",
+        "t": "One Last Thing",
         "p": [
-          "A finale that ends quietly is a wasted finale. This one uses fireworks, because the last thing you should remember about a celebration is the sky.",
-          "Everything else on this site is a chapter. This one is the closing credits, and it is allowed to be a little too much."
+          "Whoever built this spent far too long on it, which is the entire review, really.",
+          "Happy birthday, {{name}}. See you next year, with more chapters and worse jokes."
         ]
       },
       "quote2": null
     }
-  ]
+  ],
+  "ui": {
+    "interactiveLabel": "Play with this",
+    "storyLabel": "The story bit",
+    "galleryLabel": "Look at this",
+    "galleryHeading": "Cakes, photos and film",
+    "gallerySub": "Click any photo and it goes full screen. Yes, all of them.",
+    "timelineLabel": "In order",
+    "timelineHeading": "How this happened",
+    "reflectionLabel": "Serious bit",
+    "factsLabel": "Small details",
+    "factsHeading": "Three things worth knowing",
+    "nextLabel": "Keep going",
+    "nextHeading": "Next up",
+    "prevLabel": "← Previous",
+    "nextLabel2": "Next →",
+    "heroCta": "Dive in ↓",
+    "heroNext": "Skip to next →",
+    "gateTitle": "Oi. Password.",
+    "gateCopy": "Private party. Enter the passcode or go and think about what you have done.",
+    "gateButton": "Let me in",
+    "gateError": "Wrong. Try again, genius.",
+    "introTagline": "One birthday. Twenty-four chapters. No self control.",
+    "introButton": "Open the curtains",
+    "saluteLabel": "Fireworks",
+    "musicLabel": "Music"
+  }
 }
