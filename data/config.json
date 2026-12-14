@@ -32,9 +32,6 @@
     "birthdayDay": 25,
     "birthdayMonth": "December",
     "birthdayDate": "2026-12-25T00:00:00",
-    "letterTitle": "A Sealed Letter For {{name}}",
-    "letterBody": "{{name}},\n\nBefore the celebration opens, this letter was sealed and kept only for you.\n\nToday the world is dressed in Red, White and Black — and touched softly with Green and Gold — because the {{day}} of {{month}} belongs to you.\n\nEvery page inside this letter was written for one name only: {{name}}.",
-    "letterButton": "Open the Celebration →",
     "footerText": "Aik-Din • Made for {{name}}"
   },
   "pages": [
@@ -51,7 +48,7 @@
         "There are days that arrive quietly, almost apologetically, and then there is Aik-Din — a day that announces itself with a golden trumpet and insists that everyone stop and notice. This is that day, and it belongs to {{name}}.",
         "The idea for Aik-Din was simple: take one ordinary calendar square and refuse to let it behave like an ordinary day. Twenty-four chapters later, you are standing at the doorway of a celebration that has cakes, arcade games, fireworks, letters, and an unreasonable number of balloons.",
         "Nothing here was auto-generated for the sake of filling space. Every chapter was designed to do one of two things — make {{name}} smile, or make {{name}} feel genuinely celebrated. Most of them do both.",
-        "You will notice that the site does not ask for permission to be joyful. It simply is. Scroll slowly, play the games, pop the balloons, open the sealed notes, and let the day take exactly as long as it wants to take.",
+        "You will notice that the site does not ask for permission to be joyful. It simply is. Scroll slowly, play the games, pop the balloons, open the sealed decree, and let the day take exactly as long as it wants to take.",
         "If this were a book, this page would be the title spread. If it were a film, this would be the opening crane shot. Instead it is a website, which means you are not a reader — you are a guest, and the celebration begins the moment the page loads."
       ],
       "timeline": [

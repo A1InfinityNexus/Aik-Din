@@ -1832,56 +1832,32 @@ document.addEventListener('DOMContentLoaded', async () => {
     fireworks.salute();
   });
 
-  /* ---- First visit: password -> sealed letter -> website ---- */
+  /* ---- First visit: passcode (if enabled) -> website ---- */
   const gateModal = document.getElementById('site-private-gate');
-  const letterModal = document.getElementById('first-letter');
   const gateCfg = CONFIG.meta?.privateSiteGate || {};
   const gateUnlocked = sessionStorage.getItem('aik_din_gate_unlocked') === 'true';
-  const letterOpened = sessionStorage.getItem('aik_din_letter_opened') === 'true';
 
-  document.getElementById('letter-title').textContent =
-    CONFIG.meta?.letterTitle || `A Sealed Letter For ${recipient}`;
-  document.getElementById('letter-body').innerHTML = String(
-    CONFIG.meta?.letterBody || ''
-  )
-    .split(/\n\s*\n/)
-    .filter((p) => p.trim())
-    .map((p) => `<p>${esc(p)}</p>`)
-    .join('');
-  const letterBtn = document.getElementById('letter-open-btn');
-  letterBtn.textContent = CONFIG.meta?.letterButton || 'Open the Celebration →';
-
-  function showLetter() {
-    letterModal.classList.add('open');
-  }
-  function enterSite() {
-    letterModal.classList.remove('open');
-    sessionStorage.setItem('aik_din_letter_opened', 'true');
-    renderPage(1);
+  const gateForm = document.getElementById('site-gate-form');
+  if (gateForm) {
+    gateForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = document.getElementById('site-gate-input').value.trim();
+      if (code === String(gateCfg.accessPin || '2026')) {
+        sessionStorage.setItem('aik_din_gate_unlocked', 'true');
+        gateModal.classList.remove('open');
+      } else {
+        document.getElementById('site-gate-error').textContent = 'That passcode does not match the seal.';
+      }
+    });
   }
 
-  letterBtn.addEventListener('click', enterSite);
-
-  document.getElementById('site-gate-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const code = document.getElementById('site-gate-input').value.trim();
-    if (code === String(gateCfg.accessPin || '2026')) {
-      sessionStorage.setItem('aik_din_gate_unlocked', 'true');
-      gateModal.classList.remove('open');
-      showLetter();
-    } else {
-      document.getElementById('site-gate-error').textContent = 'That passcode does not match the seal.';
-    }
-  });
-
-  /* Cinematic opening: curtains part, then passcode (if enabled), then the letter */
+  /* Cinematic opening: curtains part, then passcode (if enabled) */
   const intro = document.getElementById('cinema-intro');
   const enterBtn = document.getElementById('cinema-enter');
   const seenIntro = sessionStorage.getItem('aik_din_intro_seen') === 'true';
 
   function afterCurtains() {
     if (gateCfg.enabled && !gateUnlocked) gateModal.classList.add('open');
-    else if (!letterOpened) showLetter();
   }
 
   if (intro) {

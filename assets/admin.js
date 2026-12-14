@@ -97,9 +97,6 @@ function bindGlobals() {
 
   $('g-gatePin').value = gate.accessPin || '2026';
   $('g-gateEnabled').value = gate.enabled ? 'yes' : 'no';
-  $('g-letterTitle').value = m.letterTitle || '';
-  $('g-letterBody').value = m.letterBody || '';
-  $('g-letterButton').value = m.letterButton || 'Open the Celebration →';
 
   $('g-balloonsEnabled').checked = bal.enabled !== false;
   $('g-balloonsPoppable').checked = bal.poppable !== false;
@@ -146,9 +143,6 @@ function collectGlobals() {
   m.birthdayDate = `${year}-${pad(mIdx + 1)}-${pad(day)}T00:00:00`;
 
   m.privateSiteGate = { enabled: $('g-gateEnabled').value === 'yes', accessPin: $('g-gatePin').value.trim() || '2026' };
-  m.letterTitle = $('g-letterTitle').value.trim();
-  m.letterBody = $('g-letterBody').value;
-  m.letterButton = $('g-letterButton').value.trim();
 
   m.balloons = {
     enabled: $('g-balloonsEnabled').checked,

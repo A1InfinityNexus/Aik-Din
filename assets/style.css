@@ -821,22 +821,12 @@ main {
 .gate-input:focus { outline: none; border-color: var(--c-gold); }
 .gate-error { font-size: 0.8rem; color: var(--c-red); min-height: 20px; margin-bottom: 12px; }
 
-.letter-paper {
-  position: relative;
-  width: min(700px, 96vw);
-  max-height: 88vh;
-  overflow-y: auto;
-  border: 1px solid rgba(212, 175, 55, 0.5);
-  border-radius: 24px;
-  padding: 52px 44px 42px;
-  background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), rgba(8, 8, 8, 0.99));
-  box-shadow: 0 40px 110px rgba(0, 0, 0, 0.7);
-}
-.letter-kicker { font-size: 0.64rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--c-red); margin-bottom: 12px; }
-.letter-title { font-family: var(--font-serif); font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.08; margin-bottom: 20px; }
-.letter-body p { font-size: 1rem; line-height: 1.9; color: rgba(255, 255, 255, 0.86); margin-bottom: 15px; }
-.letter-body p:first-child { font-family: var(--font-serif); font-size: 1.3rem; color: var(--c-gold); font-style: italic; }
-.letter-sign { font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: var(--c-gold); margin: 20px 0 26px; }
+
+
+
+
+
+
 
 .lightbox-img { max-width: 92vw; max-height: 80vh; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); }
 .lightbox-close {
@@ -881,7 +871,6 @@ main {
   .media-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
   .memory-board { grid-template-columns: repeat(4, 1fr); gap: 7px; max-width: 100%; }
   .piano-key { width: 46px; height: 120px; }
-  .letter-paper { padding: 34px 22px 30px; }
   .chapter-endnav { flex-direction: column; align-items: stretch; }
   .endnav-pair { justify-content: center; }
 }
@@ -1168,3 +1157,6 @@ body.animations-off .seal-scroll { animation: none !important; }
   letter-spacing: 0.24em;
   color: rgba(255, 255, 255, 0.45);
 }
+
+
+/* opening overlay - full-bleed cinematic curtain */
