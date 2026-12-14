@@ -99,7 +99,15 @@
           "caption": "Warm light for a warm day",
           "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "Why This Chapter Opens The Site",
+        "p": [
+          "Chapter one carries a quiet responsibility: it has to convince you, in about ten seconds, that scrolling further is worth it. That is why it opens with a name, a date and an invitation instead of a menu of features.",
+          "The countdown below the title is not decoration. It is the only element on the page that changes every second, and that small constant movement is what makes the rest of the design feel alive rather than printed."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 2,
@@ -136,7 +144,15 @@
           "caption": "Tied and untied again",
           "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "On Ceremony And Seals",
+        "p": [
+          "A seal exists to be broken once. That single-use quality is what gives it weight — you cannot reseal an envelope, and you cannot un-open a birthday.",
+          "The decree in this chapter is short on purpose. Long proclamations are read once and forgotten; short ones get repeated out loud, and being repeated is the whole ambition of a wish."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 3,
@@ -173,7 +189,15 @@
           "caption": "Where letters get finished",
           "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "The Case For Long Letters",
+        "p": [
+          "There is a version of this chapter that would have fitted on a card: two lines, a signature, a small heart. It would have been fine, and it would have been forgotten by Thursday.",
+          "Letters work because they hold attention for longer than a sentence. Everything worth saying about a person usually requires a paragraph, and everything worth keeping requires two."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 4,
@@ -214,7 +238,15 @@
           "caption": "Gold leaf and cream",
           "url": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "The Physics Of A Wish",
+        "p": [
+          "A candle flame is the smallest stage light in the world, and for one minute a year it is the most important light in the room. Everybody watches it, and everybody waits for the same thing.",
+          "The ceremony in this chapter is deliberately interactive because passivity is the enemy of celebration. You cannot experience a wish by reading about somebody else making one."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 5,
@@ -323,7 +355,15 @@
           "caption": "The moment before the wish",
           "url": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "Why Cake Photographs Work",
+        "p": [
+          "Cake is one of the few subjects that photographs honestly. It does not pose, it does not need good posture, and it is never improved by being seen from a better angle.",
+          "A gallery of cake is therefore a gallery of small, sincere efforts — every tier and every swirl is evidence that somebody decided the day deserved more than a supermarket sheet bake."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 6,
@@ -365,7 +405,15 @@
           "caption": "Wait for the last burst",
           "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "Notes On Moving Pictures",
+        "p": [
+          "Video is the only medium on this site that can surprise you, because it keeps going after you have formed an opinion. A photograph is fixed; a clip can still change its mind.",
+          "The clips here are short for the same reason fireworks are short. A celebration that never ends stops registering as a celebration and starts registering as weather."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 7,
@@ -406,7 +454,15 @@
           "caption": "An audience of sorts",
           "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "The Point Of A Silly Game",
+        "p": [
+          "Nobody needs a balloon-popping game. That is precisely why it works: it asks nothing of you except thirty seconds and a small amount of accuracy, and it gives back a completely disproportionate amount of satisfaction.",
+          "Competitive instinct is a strange gift. Give a person a score and a timer, and an ordinary Tuesday becomes a tournament."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 8,
@@ -468,7 +524,15 @@
           "caption": "The end of the evening",
           "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "On Keeping The Evidence",
+        "p": [
+          "An archive is a promise that the day happened. Memory alone is generous but unreliable; it edits, it softens, and eventually it starts inventing.",
+          "Volume one is the bright half of the story. The photographs in it were taken while everyone still had the energy to look at the camera."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 9,
@@ -505,7 +569,15 @@
           "caption": "The one everybody misses",
           "url": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "Patience As A Party Trick",
+        "p": [
+          "A memory game is the only competitive thing on this site that actively punishes speed. Rushing turns a solvable board into a random one.",
+          "There is a small life lesson buried in that, but the chapter is not going to say it out loud, because a game that lectures you is not a game."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 10,
@@ -560,7 +632,15 @@
           "caption": "Cake, again",
           "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "The Arithmetic Of A Good Year",
+        "p": [
+          "Ten reasons is not a scientific number. It is the number at which a list stops feeling like an excuse and starts feeling like an argument.",
+          "What is genuinely surprising is how quickly the reasons stop being about events and start being about character. Nobody remembers the weather on a good year; they remember who was in it."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 11,
@@ -597,7 +677,15 @@
           "caption": "The whole idea, illustrated",
           "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "Reflexes, Cake And Consequences",
+        "p": [
+          "Catching things is the oldest game there is, and it survives every upgrade in technology because it maps directly onto how a brain works: see, judge, move, repeat.",
+          "The plates fall so that the cakes mean something. A game where everything is good is not a game at all."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 12,
@@ -634,7 +722,15 @@
           "caption": "Louder from here",
           "url": "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "The Value Of A Pause",
+        "p": [
+          "Midpoints are underrated. They are the only moment in a long experience where you can still change pace without breaking the structure.",
+          "Everything after this chapter is louder, faster and more interactive. The pause exists so that the loudness reads as an escalation instead of a wall of noise."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 13,
@@ -675,7 +771,15 @@
           "caption": "Chance, in progress",
           "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "Chance Dressed As Ceremony",
+        "p": [
+          "The wheel is honest about being arbitrary. It does not pretend the result means anything, and that lack of pretence is exactly why it is enjoyable.",
+          "The fortunes are written kindly in advance, which is a small cheat and a deliberate one. There is no version of a birthday wheel that should land on disappointment."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 14,
@@ -712,7 +816,15 @@
           "caption": "A slow look at the room",
           "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "The Second Screening",
+        "p": [
+          "Sequels get a bad reputation because most of them exist for commercial reasons. This one exists because the first volume of footage was too short to carry the chapter it belonged to.",
+          "The clips are warmer here. If volume one was the announcement, volume two is the part of the evening where people finally relax."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 15,
@@ -749,7 +861,15 @@
           "caption": "Brain food, allegedly",
           "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "Testing Attention Politely",
+        "p": [
+          "A quiz measures almost nothing except whether somebody was paying attention, and that is a perfectly good thing to measure on a site like this one.",
+          "Every correct answer is a detail that was written deliberately, so a five-out-of-five is really a statement about how much of the site was read."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 16,
@@ -811,7 +931,15 @@
           "caption": "The end, almost",
           "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "After The Posing Stops",
+        "p": [
+          "The second archive is darker because real evenings get darker. Lights go down, conversation gets quieter, and the photographs get better.",
+          "Volume two is the honest half: less arrangement, more evidence that people were actually enjoying themselves."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 17,
@@ -861,7 +989,15 @@
           "caption": "The completed cake",
           "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "Twenty-Four Small Flames",
+        "p": [
+          "One candle per chapter turns the whole site into a cake, which is the most literal metaphor available and also the most satisfying.",
+          "It is the only game here with no failure state. That is not laziness; it is a decision about what a birthday should feel like when you are three minutes into it."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 18,
@@ -902,7 +1038,15 @@
           "caption": "For an audience of one",
           "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "Five Keys, One Tune",
+        "p": [
+          "Every culture has a birthday melody, and every version of it is short enough to learn in a minute. That brevity is why it works across a hundred languages.",
+          "Play it badly. The pleasure of a keyboard is not accuracy, it is the moment your hands find the next note without being told."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 19,
@@ -939,7 +1083,15 @@
           "caption": "For the winners",
           "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "Words That Belong To The Day",
+        "p": [
+          "Word games are the most gentle form of competition: you are racing nobody, and the puzzle cannot lose its temper.",
+          "The vocabulary here was chosen to be guessable. Being stuck is not a personality test; it is just a puzzle that has not been solved yet."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 20,
@@ -1019,7 +1171,15 @@
           "caption": "Closing exhibit",
           "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "The Exhibition Argument",
+        "p": [
+          "A gallery only becomes an exhibition when somebody writes down why each piece is in it. That is what the captions on this page are for.",
+          "Nine photographs is the right number for a closing exhibition: enough to feel curated, few enough that you will actually look at all of them."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 21,
@@ -1056,7 +1216,15 @@
           "caption": "Tied by somebody careful",
           "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "Opening Things Slowly",
+        "p": [
+          "A gift you can open immediately is a transaction. A gift you have to unlock is a small piece of theatre, and theatre is what memories are made of.",
+          "The vault rewards curiosity over luck, which is a polite fiction. In practice you will open all four boxes, and that is the intended experience."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 22,
@@ -1093,7 +1261,15 @@
           "caption": "The last one, usually",
           "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "Specific Wishes Are Stronger",
+        "p": [
+          "The trick to a good blessing is specificity. \"Be happy\" is a greeting; \"may your coffee be exactly the right temperature\" is a wish.",
+          "Twenty-four blessings is one per chapter, which means the chapter count and the wish count are the same number. That was not an accident."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 23,
@@ -1130,7 +1306,15 @@
           "caption": "Saved for the finale",
           "url": "https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "Why A Wall Still Works",
+        "p": [
+          "The web is full of features that solved a problem nobody had. A guestbook survives because it solves one everybody has: wanting to leave a mark somewhere it will be read.",
+          "The wishes on this wall are not moderated, not ranked and not counted publicly. They are just there, in the order people felt like writing them."
+        ]
+      },
+      "quote2": null
     },
     {
       "id": 24,
@@ -1193,7 +1377,15 @@
           "caption": "Until next year",
           "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80"
         }
-      ]
+      ],
+      "reflection": {
+        "t": "Ending Loudly, On Purpose",
+        "p": [
+          "A finale that ends quietly is a wasted finale. This one uses fireworks, because the last thing you should remember about a celebration is the sky.",
+          "Everything else on this site is a chapter. This one is the closing credits, and it is allowed to be a little too much."
+        ]
+      },
+      "quote2": null
     }
   ]
 }

@@ -215,7 +215,7 @@ class WindowsScreensaverBalloons {
       { name: 'gold',  a1: '#D4AF37', a1d: '#D4AF37', a2: '#D4AF37', a2d: '#D4AF37', hi: '#FFFFFF' },
       { name: 'green', a1: '#008751', a1d: '#008751', a2: '#008751', a2d: '#008751', hi: '#FFFFFF' },
       { name: 'white', a1: '#FFFFFF', a1d: '#FFFFFF', a2: '#FFFFFF', a2d: '#FFFFFF', hi: '#FFFFFF' },
-      { name: 'black', a1: '#FFFFFF', a1d: '#D4AF37', a2: '#FFFFFF', a2d: '#D4AF37', hi: '#FFFFFF' }
+      { name: 'frost', a1: '#FFFFFF', a1d: '#D4AF37', a2: '#D90429', a2d: '#D4AF37', hi: '#FFFFFF' }
     ];
 
     if (this.canvas) {
@@ -311,9 +311,9 @@ class WindowsScreensaverBalloons {
 
     /* 2. Glass body: very light translucent tint (page stays visible through it) */
     const body = ctx.createRadialGradient(-rx * 0.3, -ry * 0.34, r * 0.05, 0, 0, ry * 1.15);
-    body.addColorStop(0, this.withAlpha(style.a1, 0.14));
-    body.addColorStop(0.55, this.withAlpha(style.a2, 0.09));
-    body.addColorStop(1, this.withAlpha(style.a2d, 0.04));
+    body.addColorStop(0, this.withAlpha(style.a1, 0.26));
+    body.addColorStop(0.55, this.withAlpha(style.a2, 0.16));
+    body.addColorStop(1, this.withAlpha(style.a2d, 0.07));
 
     ctx.globalAlpha = 1;
     ctx.beginPath();
@@ -323,7 +323,7 @@ class WindowsScreensaverBalloons {
 
     /* 3. Crisp 1px glass rim so the balloon reads clearly on any background */
     ctx.lineWidth = 1;
-    ctx.strokeStyle = this.withAlpha(style.a1, 0.35);
+    ctx.strokeStyle = this.withAlpha(style.a1, 0.55);
     ctx.stroke();
 
     /* 5. Soft specular highlight (the classic screensaver glass gleam) */
@@ -902,6 +902,63 @@ function initScrollReveals() {
   }, 60);
 }
 
+
+/* ============================================================================
+   Cursor-reactive motion layer
+   ============================================================================ */
+function initCursorLayer() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(hover: none)').matches) return;
+
+  const spot = document.getElementById('cursor-spotlight');
+  const dot = document.getElementById('cursor-dot');
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    tx = e.clientX;
+    ty = e.clientY;
+    if (spot) {
+      spot.style.setProperty('--mx', `${tx}px`);
+      spot.style.setProperty('--my', `${ty}px`);
+    }
+    if (dot) dot.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+    const hot = e.target.closest('a, button, .media-card, .mem-tile, .gift-chest-card, .blessing-tile');
+    if (dot) dot.classList.toggle('hot', Boolean(hot));
+  }, { passive: true });
+
+  /* subtle parallax tilt on cards following the cursor */
+  let current = null;
+  document.addEventListener('mousemove', (e) => {
+    if (current) {
+      current.style.transform = '';
+      current = null;
+    }
+    const card = e.target.closest('.media-card, .cd-card, .gift-chest-card, .mem-tile');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(760px) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 9).toFixed(2)}deg) translateY(-4px)`;
+    current = card;
+  }, { passive: true });
+
+  /* cursor-following glow inside each section */
+  document.addEventListener('mousemove', (e) => {
+    const block = e.target.closest('.long-section-block, .page-section');
+    if (!block) return;
+    const r = block.getBoundingClientRect();
+    block.style.setProperty('--gx', `${e.clientX - r.left}px`);
+    block.style.setProperty('--gy', `${e.clientY - r.top}px`);
+  }, { passive: true });
+
+  requestAnimationFrame(function loop() {
+    cx += (tx - cx) * 0.16;
+    cy += (ty - cy) * 0.16;
+    if (dot) dot.style.left = `${cx}px`, dot.style.top = `${cy}px`;
+    requestAnimationFrame(loop);
+  });
+}
+
 function initScrollProgress() {
   const bar = document.getElementById('scroll-progress');
   if (!bar) return;
@@ -978,20 +1035,66 @@ function renderPage(pageNum) {
       </section>
 
       <section class="page-section">
-        <span class="section-kicker">Chapter ${String(currentPageNum).padStart(2, '0')}</span>
-        <h2 class="block-heading">${esc(page.storyTitle || `Celebrating ${recipient}`)}</h2>
-        <div class="story-paragraphs">${paragraphsHTML}</div>
-        ${page.quote ? `<div class="royal-quote-banner"><blockquote>${esc(page.quote)}</blockquote></div>` : ''}
-      </section>
+        <div class="editorial-grid">
+          <div class="editorial-main">
+            <span class="section-kicker">Chapter ${String(currentPageNum).padStart(2, '0')}</span>
+            <h2 class="block-heading">${esc(page.storyTitle || `Celebrating ${recipient}`)}</h2>
+            <div class="story-paragraphs">${paragraphsHTML}</div>
+            ${page.quote ? `<div class="royal-quote-banner"><blockquote>${esc(page.quote)}</blockquote></div>` : ''}
 
-      ${timelineHTML}
-      ${factsHTML}
+            ${page.reflection ? `<div style="margin-top:34px;">
+              <span class="section-kicker">Reflection</span>
+              <h2 class="block-heading" style="font-size:clamp(1.4rem,2.4vw,1.9rem);">${esc(page.reflection.t)}</h2>
+              <div class="reflection-grid">${(page.reflection.p || []).map((t) => `<p>${esc(t)}</p>`).join('')}</div>
+            </div>` : ''}
+
+            ${(page.funFacts && page.funFacts.length) ? `<div style="margin-top:34px;">
+              <span class="section-kicker">Details</span>
+              <h2 class="block-heading" style="font-size:clamp(1.4rem,2.4vw,1.9rem);">Three things worth knowing</h2>
+              <div class="fact-grid">${page.funFacts.map((f) => `<div class="fact-card">${esc(f)}</div>`).join('')}</div>
+            </div>` : ''}
+          </div>
+
+          <aside class="editorial-rail">
+            ${(page.timeline && page.timeline.length) ? `<div class="rail-card">
+              <h3>Timeline</h3>
+              <div class="chapter-timeline">
+                ${page.timeline.map((t) => `<div class="timeline-item"><strong>${esc(t[0])}</strong><span>${esc(t[1])}</span></div>`).join('')}
+              </div>
+            </div>` : ''}
+            <div class="rail-card">
+              <h3>This chapter</h3>
+              <div class="game-hud" style="margin:0;">
+                <span class="hud-pill">Chapter <strong>${String(currentPageNum).padStart(2, '0')}</strong></span>
+                <span class="hud-pill">${esc((page.media || []).length)} media</span>
+                <span class="hud-pill green">${esc(page.accent || 'gold')}</span>
+              </div>
+              <p class="tiny" style="margin-top:12px;">${esc(page.subtitle)}</p>
+            </div>
+          </aside>
+        </div>
+      </section>
 
       <section class="page-section">
         <span class="section-kicker">Gallery</span>
         <h2 class="block-heading">Cakes, snapshots &amp; film</h2>
         <p class="page-main-subtitle" style="margin-bottom:0;">Every photograph opens full screen. Videos play in place.</p>
         ${renderMediaGridHTML(page.media || [])}
+      </section>
+
+      <section class="page-section">
+        <span class="section-kicker">Keep going</span>
+        <h2 class="block-heading">Next in Aik-Din</h2>
+        <div class="next-grid">
+          ${[1, 2, 3].map((step) => {
+            const target = CONFIG.pages[(currentPageNum - 1 + step) % total];
+            return `<button type="button" class="next-card" data-goto="${target.id}">
+              <span class="next-num">${String(target.id).padStart(2, '0')}</span>
+              <strong>${esc(target.title)}</strong>
+              <small>${esc((target.reflection && target.reflection.t) || target.storyTitle || '')}</small>
+            </button>`;
+          }).join('')}
+        </div>
       </section>
 
       <nav class="chapter-endnav" aria-label="Chapter navigation">
@@ -1612,6 +1715,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   balloonsEngine.configure(CONFIG.meta?.balloons);
   initLightbox();
   initScrollProgress();
+  initCursorLayer();
+  document.body.classList.add('release');
+
+  /* reflection section support is rendered in renderPage */
 
   /* ---- Header controls ---- */
   const prevBtn = document.getElementById('btn-prev-page');
@@ -1682,10 +1789,34 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
-  if (gateCfg.enabled && !gateUnlocked) {
-    gateModal.classList.add('open');
-  } else if (!letterOpened) {
-    showLetter();
+  /* Cinematic opening: curtains part, then passcode (if enabled), then the letter */
+  const intro = document.getElementById('cinema-intro');
+  const enterBtn = document.getElementById('cinema-enter');
+  const seenIntro = sessionStorage.getItem('aik_din_intro_seen') === 'true';
+
+  function afterCurtains() {
+    if (gateCfg.enabled && !gateUnlocked) gateModal.classList.add('open');
+    else if (!letterOpened) showLetter();
+  }
+
+  if (intro) {
+    if (seenIntro) {
+      intro.classList.add('done');
+      afterCurtains();
+    } else {
+      enterBtn.addEventListener('click', () => {
+        sessionStorage.setItem('aik_din_intro_seen', 'true');
+        document.body.classList.add('cinema-bars');
+        intro.classList.add('open');
+        setTimeout(() => {
+          intro.classList.add('done');
+          afterCurtains();
+        }, 1450);
+        setTimeout(() => document.body.classList.add('release'), 700);
+      });
+    }
+  } else {
+    afterCurtains();
   }
 
   /* ---- Render the first page ---- */
