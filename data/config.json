@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "Aik-Din",
-    "siteTitle": "Aik-Din — A Celebration In Twenty-Four Chapters",
+    "siteTitle": "Aik-Din — A Birthday Celebration in Twenty-Four Chapters",
     "recipientName": "A---A",
     "logoUrl": "assets/logo.svg",
     "logoWordmark": "Aik-Din",
@@ -20,7 +20,7 @@
     },
     "balloons": {
       "enabled": true,
-      "count": 12,
+      "count": 18,
       "speed": 0.9,
       "poppable": true
     },
@@ -32,25 +32,25 @@
     "birthdayDay": 25,
     "birthdayMonth": "December",
     "birthdayDate": "2026-12-25T00:00:00",
-    "letterTitle": "A Sealed Letter For A---A",
-    "letterBody": "A---A,\n\nBefore the celebration opens, this letter was sealed and kept only for you.\n\nToday the world is dressed in Red, White and Black — and touched softly with Green and Gold — because the {{day}} of {{month}} belongs to you.\n\nEvery page inside this letter was written for one name only: A---A.",
+    "letterTitle": "A Sealed Letter For {{name}}",
+    "letterBody": "{{name}},\n\nBefore the celebration opens, this letter was sealed and kept only for you.\n\nToday the world is dressed in Red, White and Black — and touched softly with Green and Gold — because the {{day}} of {{month}} belongs to you.\n\nEvery page inside this letter was written for one name only: {{name}}.",
     "letterButton": "Open the Celebration →",
-    "footerText": "Aik-Din • A celebration in twenty-four chapters"
+    "footerText": "Aik-Din • Made for {{name}}"
   },
   "pages": [
     {
       "id": 1,
       "slug": "chapter-01",
-      "type": "hero",
+      "type": "gallery-page",
       "accent": "gold",
       "badge": "CHAPTER 01 • THE GRAND OPENING",
       "title": "Aik-Din: The Day Written In Gold",
-      "subtitle": "One name, twenty-four chapters, and an entire day built only for A---A.",
+      "subtitle": "One name, twenty-four chapters, and an entire day built only for {{name}}.",
       "storyTitle": "Before The First Candle Is Lit",
       "paragraphs": [
-        "There are days that arrive quietly, almost apologetically, and then there is Aik-Din — a day that announces itself with a golden trumpet and insists that everyone stop and notice. This is that day, and it belongs to A---A.",
+        "There are days that arrive quietly, almost apologetically, and then there is Aik-Din — a day that announces itself with a golden trumpet and insists that everyone stop and notice. This is that day, and it belongs to {{name}}.",
         "The idea for Aik-Din was simple: take one ordinary calendar square and refuse to let it behave like an ordinary day. Twenty-four chapters later, you are standing at the doorway of a celebration that has cakes, arcade games, fireworks, letters, and an unreasonable number of balloons.",
-        "Nothing here was auto-generated for the sake of filling space. Every chapter was designed to do one of two things — make A---A smile, or make A---A feel genuinely celebrated. Most of them do both.",
+        "Nothing here was auto-generated for the sake of filling space. Every chapter was designed to do one of two things — make {{name}} smile, or make {{name}} feel genuinely celebrated. Most of them do both.",
         "You will notice that the site does not ask for permission to be joyful. It simply is. Scroll slowly, play the games, pop the balloons, open the sealed notes, and let the day take exactly as long as it wants to take.",
         "If this were a book, this page would be the title spread. If it were a film, this would be the opening crane shot. Instead it is a website, which means you are not a reader — you are a guest, and the celebration begins the moment the page loads."
       ],
@@ -79,6 +79,11 @@
       ],
       "quote": "Some days simply happen. Aik-Din happens on purpose.",
       "media": [
+        {
+          "title": "Birthday Kitten Guest",
+          "caption": "A very small guest with a very small hat",
+          "url": "assets/img/cat-birthday.jpg"
+        },
         {
           "title": "The Opening Cake",
           "caption": "Royal gold and crimson centrepiece",
@@ -119,14 +124,14 @@
       "subtitle": "Break the golden wax seal and read the official decree of Aik-Din.",
       "storyTitle": "By Order Of The Day Itself",
       "paragraphs": [
-        "Official documents are usually dry things, full of clauses and small print. This one is not. The Proclamation of Aik-Din has exactly one clause, and that clause is A---A.",
+        "Official documents are usually dry things, full of clauses and small print. This one is not. The Proclamation of Aik-Din has exactly one clause, and that clause is {{name}}.",
         "The scroll below is interactive, which is a polite way of saying it does nothing until you have the courage to press your finger to a red envelope and break a wax seal that has existed, in a metaphysical sense, for approximately a year.",
         "Behind the seal there is no legal text, no terms and conditions, and no hidden fee. There is only a wish, written as plainly as it can be written: may this year be better than the last, and may the next be better than this.",
         "Wax seals are dramatic. They are also slow, fragile, and impossible to reseal once broken — which is, if you think about it, an accurate description of a good year.",
         "So break it. Nothing bad happens when you do. Something quite good happens, actually: the page responds with gold, and a small celebration begins."
       ],
       "timeline": null,
-      "funFacts": null,
+      "funFacts": [],
       "quote": "Sealed in wax, opened in gold, kept for a lifetime.",
       "media": [
         {
@@ -143,6 +148,11 @@
           "title": "Gold Ribbon Curl",
           "caption": "Tied and untied again",
           "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "The Royal Cake",
+          "caption": "Red, green and gold — one candle lit",
+          "url": "assets/img/bday-cake-art.jpg"
         }
       ],
       "reflection": {
@@ -160,18 +170,18 @@
       "type": "letter-page",
       "accent": "green",
       "badge": "CHAPTER 03 • THE PERSONAL LETTER",
-      "title": "A Letter Written To A---A",
+      "title": "A Letter Written To {{name}}",
       "subtitle": "Not a greeting card. A proper letter, with paragraphs and everything.",
       "storyTitle": "The Long Version",
       "paragraphs": [
         "Greeting cards are efficient: two lines, one signature, done. This chapter is the opposite of efficient. It is a letter that takes its time, because the person it is addressed to is worth more than two lines.",
         "Letters have one advantage over conversations: you can edit them. You can find the exact word instead of the approximate one. You can say the true thing instead of the convenient thing. That advantage has been used here, repeatedly.",
-        "A---A, if there is anything this year has taught everyone watching from a respectful distance, it is that you are the sort of person who shows up. Not loudly, not for credit — just consistently, which is much rarer and much harder.",
+        "{{name}}, if there is anything this year has taught everyone watching from a respectful distance, it is that you are the sort of person who shows up. Not loudly, not for credit — just consistently, which is much rarer and much harder.",
         "So the letter does not say \"happy birthday\" and stop there. It says: thank you for the ordinary reliability, the unannounced kindness, the way a room changes temperature when you finally arrive in it.",
         "Read it slowly. It is addressed to you, and it has been waiting since the first chapter was written."
       ],
       "timeline": null,
-      "funFacts": null,
+      "funFacts": [],
       "quote": "Most letters are about news. This one is about worth.",
       "media": [
         {
@@ -282,9 +292,14 @@
           "Cake mostly eaten."
         ]
       ],
-      "funFacts": null,
+      "funFacts": [],
       "quote": "Dessert is not the end of a meal. It is the point of one.",
       "media": [
+        {
+          "title": "Birthday Kitten Guest",
+          "caption": "A very small guest with a very small hat",
+          "url": "assets/img/cat-birthday.jpg"
+        },
         {
           "title": "Tiered Celebration Cake",
           "caption": "The formal centrepiece",
@@ -382,7 +397,7 @@
         "Watch all three. Then watch the first one again, because it is the one with the confetti."
       ],
       "timeline": null,
-      "funFacts": null,
+      "funFacts": [],
       "quote": "A photograph remembers. A film relives.",
       "media": [
         {
@@ -453,6 +468,11 @@
           "title": "Party Crowd",
           "caption": "An audience of sorts",
           "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "The Royal Cake",
+          "caption": "Red, green and gold — one candle lit",
+          "url": "assets/img/bday-cake-art.jpg"
         }
       ],
       "reflection": {
@@ -481,7 +501,7 @@
         "For now, eight images. Enough to keep you scrolling, not enough to make you tired."
       ],
       "timeline": null,
-      "funFacts": null,
+      "funFacts": [],
       "quote": "The best photograph is the one you almost did not take.",
       "media": [
         {
@@ -551,9 +571,14 @@
         "If you finish in fewer than twenty moves, consider that a genuinely good result and proceed to chapter ten with confidence."
       ],
       "timeline": null,
-      "funFacts": null,
+      "funFacts": [],
       "quote": "Memory is the only gift you can open twice.",
       "media": [
+        {
+          "title": "Birthday Kitten Guest",
+          "caption": "A very small guest with a very small hat",
+          "url": "assets/img/cat-birthday.jpg"
+        },
         {
           "title": "Tile Design",
           "caption": "Eight pairs of celebration",
@@ -590,9 +615,9 @@
       "storyTitle": "The Case For Celebration",
       "paragraphs": [
         "Ten reasons is a slightly arbitrary number, but arbitrary numbers make good chapters, so here are ten reasons this day exists, in no particular order of importance.",
-        "1. Because A---A shows up. Consistently, without announcement, which is the hardest way to be reliable. 2. Because the year asked a lot of questions and A---A answered most of them. 3. Because birthdays are the only holiday that cannot be outsourced.",
+        "1. Because {{name}} shows up. Consistently, without announcement, which is the hardest way to be reliable. 2. Because the year asked a lot of questions and {{name}} answered most of them. 3. Because birthdays are the only holiday that cannot be outsourced.",
         "4. Because there is a specific kind of laughter that only happens in a room where somebody is genuinely being celebrated. 5. Because cake exists. 6. Because it is possible to make an entire website for one person, and that possibility should be used more often than it is.",
-        "7. Because quiet competence deserves a loud day. 8. Because A---A has spent a year making other people’s days easier, and the ledger needs balancing. 9. Because the balloons were already built, and wasting them would be a shame.",
+        "7. Because quiet competence deserves a loud day. 8. Because {{name}} has spent a year making other people’s days easier, and the ledger needs balancing. 9. Because the balloons were already built, and wasting them would be a shame.",
         "10. Because \"happy birthday\" is four words that cost nothing and mean a great deal, and there is no rule limiting how many times they can be said."
       ],
       "timeline": [
@@ -609,7 +634,7 @@
           "The parts nobody was asked for."
         ]
       ],
-      "funFacts": null,
+      "funFacts": [],
       "quote": "Celebration is not a reward for the year. It is a response to the person.",
       "media": [
         {
@@ -659,7 +684,7 @@
         "A perfect run is theoretically possible. Nobody has confirmed this, but the code allows it, and that is enough."
       ],
       "timeline": null,
-      "funFacts": null,
+      "funFacts": [],
       "quote": "Catch what matters. Let the plates fall.",
       "media": [
         {
@@ -704,7 +729,7 @@
         "When you are ready, the next chapter has a spinning wheel and a strong opinion about your luck."
       ],
       "timeline": null,
-      "funFacts": null,
+      "funFacts": [],
       "quote": "The middle of a celebration is still a celebration.",
       "media": [
         {
@@ -721,6 +746,11 @@
           "title": "Second Half Ahead",
           "caption": "Louder from here",
           "url": "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "The Royal Cake",
+          "caption": "Red, green and gold — one candle lit",
+          "url": "assets/img/bday-cake-art.jpg"
         }
       ],
       "reflection": {
@@ -756,6 +786,11 @@
       ],
       "quote": "Luck is just probability that showed up dressed for the occasion.",
       "media": [
+        {
+          "title": "Birthday Kitten Guest",
+          "caption": "A very small guest with a very small hat",
+          "url": "assets/img/cat-birthday.jpg"
+        },
         {
           "title": "The Wheel",
           "caption": "Five colours, five outcomes",
@@ -798,7 +833,7 @@
         "When the third clip ends, the quiz begins, and the quiz has opinions about how closely you have been paying attention."
       ],
       "timeline": null,
-      "funFacts": null,
+      "funFacts": [],
       "quote": "Every celebration has a second act. This is ours.",
       "media": [
         {
@@ -843,7 +878,7 @@
         "Score lower and the quiz will still be polite about it. That is more than most quizzes manage."
       ],
       "timeline": null,
-      "funFacts": null,
+      "funFacts": [],
       "quote": "Every answer here leads back to the same name.",
       "media": [
         {
@@ -888,7 +923,7 @@
         "After this chapter, the site returns to interactivity, and it does not stop again until the finale."
       ],
       "timeline": null,
-      "funFacts": null,
+      "funFacts": [],
       "quote": "The best photographs happen after the posing stops.",
       "media": [
         {
@@ -971,9 +1006,14 @@
           "The one worth reaching."
         ]
       ],
-      "funFacts": null,
+      "funFacts": [],
       "quote": "Every chapter of this site has a flame. This is where they live.",
       "media": [
+        {
+          "title": "Birthday Kitten Guest",
+          "caption": "A very small guest with a very small hat",
+          "url": "assets/img/cat-birthday.jpg"
+        },
         {
           "title": "Candle Grid",
           "caption": "Twenty-four small flames",
@@ -988,6 +1028,11 @@
           "title": "All Lit",
           "caption": "The completed cake",
           "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "The Royal Cake",
+          "caption": "Red, green and gold — one candle lit",
+          "url": "assets/img/bday-cake-art.jpg"
         }
       ],
       "reflection": {
@@ -1065,7 +1110,7 @@
         "By the end of this chapter you will have solved all the words, which is a better outcome than most word games allow."
       ],
       "timeline": null,
-      "funFacts": null,
+      "funFacts": [],
       "quote": "Language is just celebration with better spelling.",
       "media": [
         {
@@ -1123,7 +1168,7 @@
           "The cakes nobody expected."
         ]
       ],
-      "funFacts": null,
+      "funFacts": [],
       "quote": "Excess, when it is cake, is simply generosity.",
       "media": [
         {
@@ -1192,15 +1237,20 @@
       "storyTitle": "The Chapter About Opening Things",
       "paragraphs": [
         "A gift vault is a strange idea: a present you have to interact with before you can receive it. But anticipation is half the pleasure of a gift, and this chapter is built entirely out of anticipation.",
-        "Four boxes sit below, each with a different colour trim. Only one contains the message that was actually written for A---A. The others contain consolation prizes of varying quality.",
+        "Four boxes sit below, each with a different colour trim. Only one contains the message that was actually written for {{name}}. The others contain consolation prizes of varying quality.",
         "There is no way to know which is which, and no penalty for opening all four. This is deliberate: the vault rewards curiosity rather than luck.",
         "When the good box is found, the page responds with gold and fireworks, because that is the house style.",
         "It is not a real gift, of course. The real gifts are the twenty chapters around this one."
       ],
       "timeline": null,
-      "funFacts": null,
+      "funFacts": [],
       "quote": "The best gifts are the ones you open twice: once now, once in memory.",
       "media": [
+        {
+          "title": "Birthday Kitten Guest",
+          "caption": "A very small guest with a very small hat",
+          "url": "assets/img/cat-birthday.jpg"
+        },
         {
           "title": "The Vault",
           "caption": "Four boxes, one secret",
@@ -1243,7 +1293,7 @@
         "Chapter twenty-three is the site’s own reflection. Chapter twenty-four is the fireworks. Pace yourself accordingly."
       ],
       "timeline": null,
-      "funFacts": null,
+      "funFacts": [],
       "quote": "A blessing is just a wish that has been said out loud.",
       "media": [
         {
@@ -1260,6 +1310,11 @@
           "title": "Golden Hour Wish",
           "caption": "The last one, usually",
           "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "title": "The Royal Cake",
+          "caption": "Red, green and gold — one candle lit",
+          "url": "assets/img/bday-cake-art.jpg"
         }
       ],
       "reflection": {
@@ -1283,12 +1338,12 @@
       "paragraphs": [
         "Guestbooks are one of the oldest features on the web and one of the few that never really became obsolete. The reason is simple: people like leaving a mark somewhere it will be seen.",
         "This wall accepts any wish you want to write, and it will still be there the next time this page is opened in the same browser.",
-        "There is no moderation queue and no approval step, because the audience for this site is small, trusted, and personally invested in A---A.",
+        "There is no moderation queue and no approval step, because the audience for this site is small, trusted, and personally invested in {{name}}.",
         "The wishes that are already there were written by the site itself, as examples, and they can be replaced the moment you add your own.",
         "Chapter twenty-four is waiting. It is the last one, and it has the biggest ending."
       ],
       "timeline": null,
-      "funFacts": null,
+      "funFacts": [],
       "quote": "A wall of wishes is a wall built out of other people’s hopes.",
       "media": [
         {
@@ -1322,15 +1377,15 @@
       "type": "finale",
       "accent": "red",
       "badge": "CHAPTER 24 • THE GRAND FINALE",
-      "title": "Happy Birthday, A---A",
+      "title": "Happy Birthday, {{name}}",
       "subtitle": "Twenty-four chapters, one name, and a sky full of fireworks.",
       "storyTitle": "The Last Page Is The Loudest",
       "paragraphs": [
         "A finale has one job: to end things in a way that makes the whole journey feel worth it. This one takes that job seriously enough to include fireworks.",
         "Everything you have encountered is here in miniature: the balloons are still floating, the confetti is still falling, the candles are still lit, and the letters are still sealed on every other chapter.",
-        "But this chapter is not really about the site. It is about A---A, and about the simple fact that a day was made for one person and twenty-four chapters were filled to honour it.",
+        "But this chapter is not really about the site. It is about {{name}}, and about the simple fact that a day was made for one person and twenty-four chapters were filled to honour it.",
         "If you take one thing from all of this, take the first paragraph of the letter in chapter three, because that is the sentence that actually matters.",
-        "Happy birthday, A---A. The whole site says it, and now so does this page."
+        "Happy birthday, {{name}}. The whole site says it, and now so does this page."
       ],
       "timeline": [
         [

@@ -153,7 +153,7 @@ function collectGlobals() {
   m.balloons = {
     enabled: $('g-balloonsEnabled').checked,
     poppable: $('g-balloonsPoppable').checked,
-    count: Math.max(5, Math.min(28, Number($('g-balloonsCount').value) || 12)),
+    count: Math.max(5, Math.min(40, Number($('g-balloonsCount').value) || 12)),
     speed: Math.max(0.4, Math.min(3, Number($('g-balloonsSpeed').value) || 0.9))
   };
   m.animations = { enabled: $('g-animEnabled').checked, intensity: $('g-animIntensity').value };
@@ -207,6 +207,14 @@ function renderPageEditor() {
       <textarea id="pe-paragraphs" class="textarea" style="min-height:190px;">${esc(page.paragraphs.join('\n'))}</textarea>
     </div>
     <div class="field"><label>Quote</label><input id="pe-quote" class="input" type="text" value="${esc(page.quote)}" /></div>
+
+    <div class="panel" style="background:rgba(212,175,55,0.06);">
+      <h2 style="font-size:1.15rem;">Reflection block</h2>
+      <div class="field"><label>Reflection heading</label><input id="pe-refTitle" class="input" type="text" value="${esc(page.reflection ? page.reflection.t : '')}" placeholder="Optional — leave empty to hide" /></div>
+      <div class="field"><label>Reflection paragraphs — one per line</label>
+        <textarea id="pe-refBody" class="textarea" style="min-height:110px;">${esc(page.reflection ? (page.reflection.p || []).join('\n') : '')}</textarea>
+      </div>
+    </div>
 
     <div class="field">
       <label>Timeline steps (label + description)</label>
@@ -333,6 +341,17 @@ function bindPageEditor() {
     page().paragraphs = e.target.value.split('\n').map((s) => s.trim()).filter(Boolean);
   });
   $('pe-quote').addEventListener('input', (e) => { page().quote = e.target.value; });
+  $('pe-refTitle').addEventListener('input', (e) => {
+    const pg = page();
+    pg.reflection = pg.reflection || { t: '', p: [] };
+    pg.reflection.t = e.target.value;
+    if (!e.target.value && !(pg.reflection.p || []).length) delete pg.reflection;
+  });
+  $('pe-refBody').addEventListener('input', (e) => {
+    const pg = page();
+    pg.reflection = pg.reflection || { t: '', p: [] };
+    pg.reflection.p = e.target.value.split('\n').map((s) => s.trim()).filter(Boolean);
+  });
   $('pe-facts').addEventListener('input', (e) => {
     page().funFacts = e.target.value.split('\n').map((s) => s.trim()).filter(Boolean);
   });

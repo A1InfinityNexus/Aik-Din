@@ -1136,3 +1136,35 @@ body.animations-off .seal-scroll { animation: none !important; }
 .next-num { font-family: var(--font-serif); font-size: 1.6rem; color: var(--c-gold); line-height: 1; }
 .next-card strong { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; }
 .next-card small { font-size: 0.78rem; color: var(--muted, rgba(255,255,255,0.6)); }
+
+
+/* compact hero countdown */
+.hero-countdown {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 26px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+}
+.hero-countdown .hc-item strong {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--c-gold);
+  letter-spacing: 0.02em;
+  margin-right: 2px;
+}
+.hero-countdown .hc-dot {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--c-red);
+  opacity: 0.8;
+}
+.hero-countdown .hc-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.45);
+}

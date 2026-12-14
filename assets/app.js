@@ -211,11 +211,11 @@ class WindowsScreensaverBalloons {
 
     // 5-Color Glossy 3D Shading Definitions
     this.styles = [
-      { name: 'red',   a1: '#D90429', a1d: '#D90429', a2: '#D90429', a2d: '#D90429', hi: '#FFFFFF' },
-      { name: 'gold',  a1: '#D4AF37', a1d: '#D4AF37', a2: '#D4AF37', a2d: '#D4AF37', hi: '#FFFFFF' },
-      { name: 'green', a1: '#008751', a1d: '#008751', a2: '#008751', a2d: '#008751', hi: '#FFFFFF' },
-      { name: 'white', a1: '#FFFFFF', a1d: '#FFFFFF', a2: '#FFFFFF', a2d: '#FFFFFF', hi: '#FFFFFF' },
-      { name: 'frost', a1: '#FFFFFF', a1d: '#D4AF37', a2: '#D90429', a2d: '#D4AF37', hi: '#FFFFFF' }
+      { name: 'red',   a1: '#FF2D4B', a1d: '#D90429', a2: '#FF7A8C', a2d: '#8E0018', hi: '#FFFFFF' },
+      { name: 'gold',  a1: '#FFE07A', a1d: '#D4AF37', a2: '#FFF6CC', a2d: '#8A6A12', hi: '#FFFFFF' },
+      { name: 'green', a1: '#25D48C', a1d: '#008751', a2: '#A8F5CF', a2d: '#004E2E', hi: '#FFFFFF' },
+      { name: 'white', a1: '#FFFFFF', a1d: '#E7E7E7', a2: '#FFFFFF', a2d: '#B9B9B9', hi: '#FFFFFF' },
+      { name: 'rose',  a1: '#FFB3C6', a1d: '#D90429', a2: '#FFE3EA', a2d: '#8E0018', hi: '#FFFFFF' }
     ];
 
     if (this.canvas) {
@@ -235,7 +235,8 @@ class WindowsScreensaverBalloons {
     this.enabled = balloonCfg.enabled !== false;
     this.poppable = balloonCfg.poppable !== false;
     this.speedMult = Number(balloonCfg.speed) || 1.0;
-    const count = Math.min(28, Math.max(5, Number(balloonCfg.count) || 14));
+    const count = Math.min(40, Math.max(5, Number(balloonCfg.count) || 14));
+    this.maxBalloons = count;
 
     this.balloons = [];
     for (let i = 0; i < count; i++) {
@@ -268,7 +269,8 @@ class WindowsScreensaverBalloons {
     window.addEventListener('click', (e) => {
       if (!this.enabled || !this.poppable) return;
       // Do not intercept clicks on interactive UI elements
-      if (e.target.closest('button, a, input, select, textarea, video, iframe, .clickable-photo, .mem-tile, .piano-key')) {
+      const target = e.target && e.target.closest ? e.target : document.body;
+      if (target.closest('button, a, input, select, textarea, video, iframe, .clickable-photo, .mem-tile, .piano-key')) {
         return;
       }
       const mx = e.clientX;
@@ -279,8 +281,7 @@ class WindowsScreensaverBalloons {
         const dy = my - b.y;
         if (dx * dx + dy * dy <= b.r * b.r * 1.2) {
           sfx.popSound();
-          fireworks.burst(b.x, b.y, 26);
-          this.balloons[i] = this.createBalloon(false);
+          this.popBalloon(i, b);
           break;
         }
       }
@@ -311,9 +312,9 @@ class WindowsScreensaverBalloons {
 
     /* 2. Glass body: very light translucent tint (page stays visible through it) */
     const body = ctx.createRadialGradient(-rx * 0.3, -ry * 0.34, r * 0.05, 0, 0, ry * 1.15);
-    body.addColorStop(0, this.withAlpha(style.a1, 0.26));
-    body.addColorStop(0.55, this.withAlpha(style.a2, 0.16));
-    body.addColorStop(1, this.withAlpha(style.a2d, 0.07));
+    body.addColorStop(0, this.withAlpha(style.a1, 0.55));
+    body.addColorStop(0.45, this.withAlpha(style.a2, 0.34));
+    body.addColorStop(1, this.withAlpha(style.a2d, 0.20));
 
     ctx.globalAlpha = 1;
     ctx.beginPath();
@@ -323,7 +324,7 @@ class WindowsScreensaverBalloons {
 
     /* 3. Crisp 1px glass rim so the balloon reads clearly on any background */
     ctx.lineWidth = 1;
-    ctx.strokeStyle = this.withAlpha(style.a1, 0.55);
+    ctx.strokeStyle = this.withAlpha(style.a1, 0.85);
     ctx.stroke();
 
     /* 5. Soft specular highlight (the classic screensaver glass gleam) */
@@ -352,6 +353,22 @@ class WindowsScreensaverBalloons {
     ctx.globalAlpha = 1;
 
     ctx.restore();
+  }
+
+  /** One pop => three brand-new balloons + a full-screen colour explosion */
+  popBalloon(index, balloon) {
+    const cap = Math.min(46, this.maxBalloons + 18);
+    const make = () => {
+      const nb = this.createBalloon(false);
+      nb.x = balloon.x + (Math.random() - 0.5) * 80;
+      nb.y = balloon.y + (Math.random() - 0.5) * 60;
+      return nb;
+    };
+    this.balloons[index] = make();
+    for (let k = 0; k < 2; k++) {
+      if (this.balloons.length < cap) this.balloons.push(make());
+    }
+    fireworks.burst(balloon.x, balloon.y, 90, true);
   }
 
   withAlpha(hex, alpha) {
@@ -439,7 +456,7 @@ class FiveColorFireworks {
     this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
     this.particles = [];
     this.running = false;
-    this.colors = ['#D90429', '#FFFFFF', '#008751', '#D4AF37'];
+    this.colors = ['#FF2D4B', '#FFFFFF', '#25D48C', '#D4AF37', '#FF7A8C', '#FFE07A'];
 
     if (this.canvas) {
       this.resize();
@@ -453,21 +470,46 @@ class FiveColorFireworks {
     this.canvas.height = window.innerHeight;
   }
 
-  burst(x, y, count = 65) {
+  burst(x, y, count = 65, fullScreen = false) {
     if (!this.ctx) return;
+    const W = this.canvas.width;
+    const H = this.canvas.height;
+
     for (let i = 0; i < count; i++) {
-      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
-      const spd = Math.random() * 6 + 2;
-      this.particles.push({
-        x,
-        y,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 1,
-        size: Math.random() * 4.5 + 2.5,
-        color: this.colors[Math.floor(Math.random() * this.colors.length)],
-        alpha: 1,
-        decay: Math.random() * 0.015 + 0.012
-      });
+      if (fullScreen) {
+        /* one pop floods the whole screen with colour */
+        const sx = Math.random() * W;
+        const sy = Math.random() * H * 0.85;
+        this.particles.push({
+          x: sx,
+          y: sy,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 0.5) * 6 - 1.4,
+          size: Math.random() * 9 + 4,
+          w: Math.random() * 7 + 3,
+          h: Math.random() * 12 + 5,
+          spin: (Math.random() - 0.5) * 0.28,
+          rot: Math.random() * Math.PI,
+          shape: Math.random() > 0.45 ? 'strip' : 'dot',
+          color: this.colors[Math.floor(Math.random() * this.colors.length)],
+          alpha: 1,
+          decay: Math.random() * 0.006 + 0.004
+        });
+      } else {
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const spd = Math.random() * 6 + 2;
+        this.particles.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1,
+          size: Math.random() * 4.5 + 2.5,
+          w: 4, h: 4, rot: 0, spin: 0, shape: 'dot',
+          color: this.colors[Math.floor(Math.random() * this.colors.length)],
+          alpha: 1,
+          decay: Math.random() * 0.015 + 0.012
+        });
+      }
     }
     if (!this.running) {
       this.running = true;
@@ -498,7 +540,18 @@ class FiveColorFireworks {
       }
       this.ctx.globalAlpha = p.alpha;
       this.ctx.fillStyle = p.color;
-      this.ctx.fillRect(p.x, p.y, p.size, p.size);
+      if (p.shape === 'strip') {
+        p.rot += p.spin;
+        this.ctx.save();
+        this.ctx.translate(p.x, p.y);
+        this.ctx.rotate(p.rot);
+        this.ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        this.ctx.restore();
+      } else {
+        this.ctx.beginPath();
+        this.ctx.arc(p.x, p.y, p.size / 2, 0, Math.PI * 2);
+        this.ctx.fill();
+      }
     }
     this.ctx.globalAlpha = 1;
     if (this.particles.length > 0) requestAnimationFrame(() => this.loop());
@@ -1023,6 +1076,16 @@ function renderPage(pageNum) {
           <em>${dayLabel} — written for ${recipient}.</em>
         </h1>
         <p class="page-main-subtitle">${esc(page.subtitle)}</p>
+        <div class="hero-countdown" aria-label="Countdown to the birthday">
+          <span class="hc-item"><strong id="hc-d">00</strong> days</span>
+          <span class="hc-dot"></span>
+          <span class="hc-item"><strong id="hc-h">00</strong> hrs</span>
+          <span class="hc-dot"></span>
+          <span class="hc-item"><strong id="hc-m">00</strong> min</span>
+          <span class="hc-dot"></span>
+          <span class="hc-item"><strong id="hc-s">00</strong> sec</span>
+          <span class="hc-label">to the big day</span>
+        </div>
         <div class="hero-actions">
           <a href="#chapter-interactive" class="btn-action">Explore this chapter ↓</a>
           <button type="button" class="btn-action outline" id="hero-next">Next chapter →</button>
@@ -1129,8 +1192,22 @@ function renderPage(pageNum) {
 function bindPageInteractiveWidgets(page) {
   const recipient = CONFIG.meta?.recipientName || 'A---A';
 
-  // Countdown
-  if (page.type === 'hero' || page.type === 'countdown-page') {
+  // Countdown (hero strip on every chapter + full module where present)
+  {
+    const tickHero = () => {
+      const diff = celebrationTimestamp() - Date.now();
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      if (diff <= 0) { ['hc-d', 'hc-h', 'hc-m', 'hc-s'].forEach((i) => set(i, '00')); return; }
+      set('hc-d', String(Math.floor(diff / 86400000)).padStart(2, '0'));
+      set('hc-h', String(Math.floor((diff / 3600000) % 24)).padStart(2, '0'));
+      set('hc-m', String(Math.floor((diff / 60000) % 60)).padStart(2, '0'));
+      set('hc-s', String(Math.floor((diff / 1000) % 60)).padStart(2, '0'));
+    };
+    tickHero();
+    activeCountdownInterval = setInterval(tickHero, 1000);
+  }
+
+  if (page.type === 'countdown-page') {
     const tick = () => {
       const target = celebrationTimestamp();
       const diff = target - Date.now();
@@ -1704,10 +1781,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     img.src = logoUrl;
     img.alt = `${siteName} logo`;
   });
+  const subline = document.getElementById('header-subline');
+  if (subline) subline.textContent = `Celebrating ${recipient}`;
+  const gateCopy = document.getElementById('gate-copy');
+  if (gateCopy) gateCopy.innerHTML = `Enter the passcode to break the seal of the letter written for <strong>${escapeHtml(recipient)}</strong>.`;
   const wordmark = document.getElementById('header-site-name');
   if (wordmark) wordmark.textContent = CONFIG.meta?.logoWordmark || siteName;
   const footerHeading = document.getElementById('footer-brand-heading');
-  if (footerHeading) footerHeading.textContent = CONFIG.meta?.footerText || `${siteName} • A celebration in chapters`;
+  if (footerHeading) {
+    footerHeading.textContent = applyTokens(
+      CONFIG.meta?.footerText || `${siteName} • Made for ${recipient}`
+    );
+  }
 
   const animCfg = CONFIG.meta?.animations || {};
   if (animCfg.enabled === false) document.body.classList.add('animations-off');
