@@ -35,6 +35,235 @@
     "footerText": "Aik-Din • Now stop reading and go eat cake, {{name}}",
     "siteDescription": "Aik-Din — a birthday celebration in 24 chapters, made for {{name}}."
   },
+  "music": {
+    "main": {
+      "name": "Happy Birthday — Acoustic Guitar",
+      "url": "https://media.vole.wtf/happy-birthday/acoustic-guitar.mp3",
+      "source": "url",
+      "credit": "Tom Kincaid / VOLE.wtf",
+      "license": "CC0 1.0 Universal (public domain)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourcePage": "https://vole.wtf/happy-birthday/"
+    },
+    "chapters": [
+      {
+        "name": "Happy Birthday — Jazz Trio",
+        "url": "https://media.vole.wtf/happy-birthday/jazz-trio.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Chamber Music",
+        "url": "https://media.vole.wtf/happy-birthday/chamber-music.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Orchestral",
+        "url": "https://media.vole.wtf/happy-birthday/orchestral.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Church Organ",
+        "url": "https://media.vole.wtf/happy-birthday/church-organ.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Choir",
+        "url": "https://media.vole.wtf/happy-birthday/choir.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Country",
+        "url": "https://media.vole.wtf/happy-birthday/country.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Marching Band",
+        "url": "https://media.vole.wtf/happy-birthday/marching-band.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Reggae",
+        "url": "https://media.vole.wtf/happy-birthday/reggae.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Techno",
+        "url": "https://media.vole.wtf/happy-birthday/techno.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Drum’n’Bass",
+        "url": "https://media.vole.wtf/happy-birthday/drum-n-bass.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — 8-bit",
+        "url": "https://media.vole.wtf/happy-birthday/8-bit.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Theremin",
+        "url": "https://media.vole.wtf/happy-birthday/theremin.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — ’90s TV Theme",
+        "url": "https://media.vole.wtf/happy-birthday/90s-tv-theme.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Les Dawson",
+        "url": "https://media.vole.wtf/happy-birthday/les-dawson.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Unenthusiastic Colleagues",
+        "url": "https://media.vole.wtf/happy-birthday/unenthusiastic-colleagues.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Death Metal",
+        "url": "https://media.vole.wtf/happy-birthday/death-metal.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Jurassic Park Melodica",
+        "url": "https://media.vole.wtf/happy-birthday/jurassic-park-melodica.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Acoustic Guitar",
+        "url": "https://media.vole.wtf/happy-birthday/acoustic-guitar.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Jazz Trio",
+        "url": "https://media.vole.wtf/happy-birthday/jazz-trio.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Chamber Music",
+        "url": "https://media.vole.wtf/happy-birthday/chamber-music.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Orchestral",
+        "url": "https://media.vole.wtf/happy-birthday/orchestral.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Choir",
+        "url": "https://media.vole.wtf/happy-birthday/choir.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Country",
+        "url": "https://media.vole.wtf/happy-birthday/country.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      },
+      {
+        "name": "Happy Birthday — Techno",
+        "url": "https://media.vole.wtf/happy-birthday/techno.mp3",
+        "source": "url",
+        "credit": "Tom Kincaid / VOLE.wtf",
+        "license": "CC0 1.0 Universal (public domain)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourcePage": "https://vole.wtf/happy-birthday/"
+      }
+    ]
+  },
   "pages": [
     {
       "id": 1,
@@ -78,9 +307,9 @@
       "quote": "You did not age. You levelled up. There is a difference, and we are being generous.",
       "media": [
         {
-          "title": "Birthday Kitten Guest",
-          "caption": "A very small guest with a very small hat",
-          "url": "assets/img/cat-birthday.jpg"
+          "title": "Aik-Din Celebration Cake",
+          "caption": "A golden moment for {{name}}",
+          "url": "assets/img/bday-cake-art.jpg"
         },
         {
           "title": "The Opening Cake",
@@ -101,6 +330,36 @@
           "title": "Golden Hour Glow",
           "caption": "Warm light for a warm day",
           "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -155,6 +414,36 @@
           "title": "The Royal Cake",
           "caption": "Red, green and gold — one candle lit",
           "url": "assets/img/bday-cake-art.jpg"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -204,6 +493,36 @@
           "title": "Desk Light",
           "caption": "Where letters get finished",
           "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -253,6 +572,36 @@
           "title": "Frosting Detail",
           "caption": "Gold leaf and cream",
           "url": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -306,9 +655,9 @@
       "quote": "Dessert is not the end of a meal. It is the entire reason the meal happened.",
       "media": [
         {
-          "title": "Birthday Kitten Guest",
-          "caption": "A very small guest with a very small hat",
-          "url": "assets/img/cat-birthday.jpg"
+          "title": "Aik-Din Celebration Cake",
+          "caption": "A golden moment for {{name}}",
+          "url": "assets/img/bday-cake-art.jpg"
         },
         {
           "title": "Tiered Celebration Cake",
@@ -379,6 +728,36 @@
           "title": "Candlelit Cake",
           "caption": "The moment before the wish",
           "url": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -433,6 +812,36 @@
           "title": "Closing Fireworks",
           "caption": "Wait for the last burst",
           "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -487,6 +896,36 @@
           "title": "The Royal Cake",
           "caption": "Red, green and gold — one candle lit",
           "url": "assets/img/bday-cake-art.jpg"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -561,6 +1000,36 @@
           "title": "Archive 08",
           "caption": "The end of the evening",
           "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -578,28 +1047,28 @@
       "type": "game-memory",
       "accent": "green",
       "badge": "CHAPTER 09 • ARCADE, ROUND TWO",
-      "title": "Memory Match: Judging Your Brain Since Today",
-      "subtitle": "Sixteen tiles. Eight pairs. One brain that promised it was good at this.",
+      "title": "Memory Match: {{name}}’s Name, Card By Card",
+      "subtitle": "Two cards for every letter in {{name}}’s name. Reveal one, then find its match.",
       "storyTitle": "The Quiet, Mean One",
       "paragraphs": [
-        "After the chaos of the balloons, this chapter gets personal. Memory Match does not care about your reflexes. It cares about whether you were paying attention, which is a much more uncomfortable question.",
-        "Everybody says the same thing at the start: \"I am really good at this.\" Everybody is wrong by move six.",
-        "The pairs are all birthday things — cakes, candles, crowns, and one smug gift box that everybody misses twice. That box is the villain of this chapter.",
-        "There is a strategy: work the board in a fixed pattern instead of chasing whatever tile you vaguely remember. It is boring. It works. Boring things usually work.",
-        "Beat twenty moves and you may quietly consider yourself a champion. Tell nobody. Champions are humble, allegedly."
+        "After the chaos of the balloons, this chapter gets personal. The cards are made from the letters in {{name}}’s name, controlled once in the Control Room.",
+        "{{name}}’s letters appear in order above the board. Every letter gets two cards, so the board changes whenever the Admin recipient name changes.",
+        "Tap one card to reveal its letter. Tap a second card to select its match. Matching letters stay illuminated; different letters turn back after a short pause.",
+        "There is a strategy: work the board in a fixed pattern instead of chasing whatever tile you vaguely remember. Rapid extra taps are ignored while a pair is being checked.",
+        "Shuffle whenever you like. The moves and matched-pair counters reset cleanly, and every letter can be matched without getting stuck."
       ],
       "timeline": null,
       "funFacts": [
-        "The moves counter is for you only. Nobody else will ever see that number.",
-        "The gift box pair is objectively harder. That is not a coincidence.",
-        "Shuffle exists for when you decide the board is rigged."
+        "The letter sequence above the board always comes from the Admin recipient name.",
+        "Repeated letters are welcome: any two revealed cards with the same letter make a valid match.",
+        "Reset cancels the previous round cleanly, including a pending mismatch timer."
       ],
-      "quote": "Memory is the only gift you get to open twice and still be surprised by.",
+      "quote": "Your name is the key. Turn the cards and find every letter.",
       "media": [
         {
-          "title": "Birthday Kitten Guest",
-          "caption": "A very small guest with a very small hat",
-          "url": "assets/img/cat-birthday.jpg"
+          "title": "Aik-Din Celebration Cake",
+          "caption": "A golden moment for {{name}}",
+          "url": "assets/img/bday-cake-art.jpg"
         },
         {
           "title": "Tile Design",
@@ -615,6 +1084,36 @@
           "title": "Gift Pair",
           "caption": "The one everybody misses",
           "url": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -624,19 +1123,7 @@
           "We are not going to say that out loud again. It sounded too much like advice."
         ]
       },
-      "quote2": null,
-      "moduleData": {
-        "memoryIcons": [
-          "🎂",
-          "👑",
-          "🎁",
-          "🎈",
-          "🕯️",
-          "🎆",
-          "🍰",
-          "🥂"
-        ]
-      }
+      "quote2": null
     },
     {
       "id": 10,
@@ -694,6 +1181,36 @@
           "title": "Pillar Four",
           "caption": "Cake, again",
           "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -743,6 +1260,36 @@
           "title": "Dessert Spread",
           "caption": "The whole idea, illustrated",
           "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -797,6 +1344,36 @@
           "title": "The Royal Cake",
           "caption": "Red, green and gold — one candle lit",
           "url": "assets/img/bday-cake-art.jpg"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -833,9 +1410,9 @@
       "quote": "Luck is just probability that turned up in a nice outfit.",
       "media": [
         {
-          "title": "Birthday Kitten Guest",
-          "caption": "A very small guest with a very small hat",
-          "url": "assets/img/cat-birthday.jpg"
+          "title": "Aik-Din Celebration Cake",
+          "caption": "A golden moment for {{name}}",
+          "url": "assets/img/bday-cake-art.jpg"
         },
         {
           "title": "The Wheel",
@@ -851,6 +1428,36 @@
           "title": "Spin Motion",
           "caption": "Chance, in progress",
           "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -934,6 +1541,36 @@
           "title": "Candlelight Pan",
           "caption": "A slow look at the room",
           "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -983,6 +1620,36 @@
           "title": "Thinking Cake",
           "caption": "Brain food, allegedly",
           "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -1106,6 +1773,36 @@
           "title": "Archive 16",
           "caption": "The end, almost",
           "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -1155,9 +1852,9 @@
       "quote": "Every chapter of this site has a flame. This is where they all live.",
       "media": [
         {
-          "title": "Birthday Kitten Guest",
-          "caption": "A very small guest with a very small hat",
-          "url": "assets/img/cat-birthday.jpg"
+          "title": "Aik-Din Celebration Cake",
+          "caption": "A golden moment for {{name}}",
+          "url": "assets/img/bday-cake-art.jpg"
         },
         {
           "title": "Candle Grid",
@@ -1178,6 +1875,36 @@
           "title": "The Royal Cake",
           "caption": "Red, green and gold — one candle lit",
           "url": "assets/img/bday-cake-art.jpg"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -1227,6 +1954,36 @@
           "title": "Concert Lighting",
           "caption": "For an audience of one",
           "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -1276,6 +2033,36 @@
           "title": "Dictionary Cake",
           "caption": "For the winners",
           "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -1388,6 +2175,36 @@
           "title": "Exhibit I",
           "caption": "Closing exhibit",
           "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -1424,9 +2241,9 @@
       "quote": "The best gifts are opened twice: once now, and once in memory.",
       "media": [
         {
-          "title": "Birthday Kitten Guest",
-          "caption": "A very small guest with a very small hat",
-          "url": "assets/img/cat-birthday.jpg"
+          "title": "Aik-Din Celebration Cake",
+          "caption": "A golden moment for {{name}}",
+          "url": "assets/img/bday-cake-art.jpg"
         },
         {
           "title": "The Vault",
@@ -1442,6 +2259,36 @@
           "title": "Ribbon Detail",
           "caption": "Tied by somebody careful",
           "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -1524,6 +2371,36 @@
           "title": "The Royal Cake",
           "caption": "Red, green and gold — one candle lit",
           "url": "assets/img/bday-cake-art.jpg"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -1601,6 +2478,36 @@
           "title": "Last Wish",
           "caption": "Saved for the finale",
           "url": "https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -1672,6 +2579,36 @@
           "title": "Closing Sparkle",
           "caption": "Until next year",
           "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80"
+        },
+        {
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "auto",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 1",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 2",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "auto",
+          "title": "Celebration TikTok · 3",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
+        },
+        {
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "auto",
+          "title": "Celebration TikTok · 5",
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "reflection": {
@@ -1742,10 +2679,10 @@
     "balloonScoreLabel": "Score:",
     "balloonTimeLabel": "Time Left:",
     "balloonStartButton": "▶ Start 30s Balloon Challenge",
-    "memoryHeading": "Memory Match: Judge Yourself",
+    "memoryHeading": "Memory Match: {{name}}’s Letters",
     "memoryMovesLabel": "Moves:",
     "memoryMatchedLabel": "Matched:",
-    "memoryResetButton": "🔄 Shuffle New Board",
+    "memoryResetButton": "🔄 Shuffle Letter Cards",
     "catcherHeading": "Arcade Game #3: Royal Cake & Gift Catcher",
     "catcherInstructions": "Move your mouse or finger inside the arena to catch cakes (🎂 +15) & gifts (🎁 +20) for {{name}}!",
     "catcherScoreLabel": "Score:",
@@ -1789,8 +2726,17 @@
     "mediaDefaultTitle": "Aik-Din Celebration",
     "mediaDefaultCaption": "Exclusively for {{name}}",
     "mediaZoomBadge": "🔍 Click to Enlarge",
-    "lightboxCaption": "Aik-Din • {{name}}",
     "lightboxCloseLabel": "Close photo",
-    "footerHeading": "Aik-Din • A celebration in chapters"
+    "footerHeading": "Aik-Din • A celebration in chapters",
+    "memoryInstructions": "Tap one card to reveal its letter, then tap another to find the match.",
+    "mainMusicLabel": "Shared main · quiet",
+    "mainMusicPlayLabel": "Play main",
+    "mainMusicPauseLabel": "Pause main",
+    "videoColumnLabel": "Videos",
+    "tiktokOpenLabel": "Open TikTok ↗",
+    "lightboxPrevLabel": "Previous photo",
+    "lightboxNextLabel": "Next photo",
+    "gateKeyboardTitle": "Birthday RGB Keyboard",
+    "gateKeyboardHint": "A–Z + numpad · use the keys or type physically"
   }
 }

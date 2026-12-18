@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120" role="img" aria-label="Aik-Din crest">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F5DA7E"/>
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.55"/>
       <stop offset="50%" stop-color="#D4AF37"/>
-      <stop offset="100%" stop-color="#8A6A12"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.55"/>
     </linearGradient>
   </defs>
 

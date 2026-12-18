@@ -41,6 +41,7 @@
         </div>
         <button class="tab-btn active" data-tab="tab-chapters" type="button">Chapters 1–24</button>
         <button class="tab-btn" data-tab="tab-media" type="button">Media Studio</button>
+        <button class="tab-btn" data-tab="tab-music" type="button">Music</button>
         <button class="tab-btn" data-tab="tab-brand" type="button">Text &amp; Branding</button>
         <button class="tab-btn" data-tab="tab-date" type="button">Date &amp; Gate</button>
         <button class="tab-btn" data-tab="tab-motion" type="button">Balloons &amp; Animations</button>
@@ -86,7 +87,8 @@
         <section id="tab-media" class="tab-pane">
           <div class="panel">
             <h2>Add public photos &amp; videos</h2>
-            <p class="muted">Paste a public image URL, direct MP4/WebM link, YouTube, Vimeo or a public Google Drive link. Preview or play it here, then add it to a chapter gallery.</p>
+            <p class="muted">Paste a public image URL, direct MP4/WebM link, YouTube, Vimeo, TikTok or a public Google Drive link—or upload multiple files. There is no item-count cap.</p>
+            <p class="hint">Image and video frames auto-fit with <strong>contain</strong>, so nothing is cropped. TikTok embeds may include TikTok’s watermark; use an original watermark-free upload when clean video is required.</p>
             <div class="grid2">
               <div class="field"><label>Put it in chapter</label><select id="ms-chapter" class="select"></select></div>
               <div class="field"><label>Link type</label>
@@ -99,23 +101,41 @@
               </div>
             </div>
             <div class="field"><label>Public media URL</label><input id="ms-url" class="input" type="url" placeholder="https://…" autocomplete="url" /></div>
+            <div class="field">
+              <label>Or upload photos / videos (multiple files allowed)</label>
+              <input id="ms-files" class="input file-input" type="file" accept="image/*,video/*,.mp4,.webm,.ogg,.mov,.m4v" multiple />
+              <p class="hint">Each selected file becomes its own media item. Uploads are embedded in the draft/config; public URLs are recommended for large videos.</p>
+            </div>
             <div class="grid2">
-              <div class="field"><label>Title shown under media</label><input id="ms-title" class="input" type="text" placeholder="A birthday cake" /></div>
-              <div class="field"><label>Caption</label><input id="ms-caption" class="input" type="text" placeholder="A little note about this photo/video" /></div>
+              <div class="field"><label>Media title / accessible name</label><input id="ms-title" class="input" type="text" placeholder="A birthday cake" /></div>
+              <div class="field"><label>Internal caption (not shown in the photo viewer)</label><input id="ms-caption" class="input" type="text" placeholder="An Admin-only note" /></div>
             </div>
             <div class="media-preview media-studio-preview" id="ms-preview"><p class="tiny">Paste a public link to preview it here.</p></div>
             <div class="media-studio-actions">
-              <button class="btn green" id="ms-add" type="button">Add to chapter gallery</button>
+              <button class="btn green" id="ms-add" type="button">Add URL to chapter gallery</button>
+              <button class="btn outline" id="ms-add-files" type="button" disabled>Add uploaded files</button>
               <a class="btn outline" id="ms-open-link" href="#" target="_blank" rel="noopener" hidden>Open original link</a>
             </div>
             <p id="ms-status" class="status"></p>
-            <div class="publish-note"><strong>How it goes live:</strong> adding it previews and saves a draft in this browser. Use <em>Preview draft</em> to see it on the site. Press <em>Publish site</em> to make it public for everyone; GitHub Pages may take about a minute to rebuild.</div>
+            <div class="publish-note"><strong>How it goes live:</strong> adding it previews and saves a draft in this browser. Use <em>Preview draft</em> to see it on the site. Press <em>Publish site</em> to make it public for everyone; GitHub Pages may take about a minute to rebuild. URL and upload items have no arbitrary count limit; browser storage and GitHub file-size limits still apply to embedded uploads.</div>
           </div>
           <div class="panel">
             <h2>Media in this chapter</h2>
             <p class="muted">Preview or remove existing media here. To change its link, type or caption, use the Chapters tab’s media editor. Every item appears in that chapter’s gallery after publishing.</p>
             <div id="ms-library"></div>
           </div>
+        </section>
+
+        <!-- Music manager -->
+        <section id="tab-music" class="tab-pane">
+          <div class="panel">
+            <h2>Music for Shared Main &amp; Pages 01–24</h2>
+            <p class="muted">Give Shared Main and every page its own birthday music name, direct public audio URL or upload. After the first valid visitor gesture, quiet Main and the current page track start together when the browser permits. Either can be paused independently; changing pages switches only the page track and never force-restarts a paused Main.</p>
+            <div class="toggle-row"><span>Enable chapter and Shared Main music controls</span><input id="g-musicEnabled" type="checkbox" /></div>
+            <div class="publish-note"><strong>Use direct audio files, not page links.</strong> MP3, OGG, WAV, M4A and other browser-supported audio URLs work best. YouTube, Spotify and ordinary webpage URLs are not direct music files. The host must allow public hotlinking; CORS is not required for ordinary HTML audio playback. Only upload music you have the right to share.</div>
+            <div class="publish-note"><strong>Uploads and publishing:</strong> a chosen file is embedded in this browser’s draft and can be previewed immediately on the assigned page. Save or publish the config to keep it; publishing makes the embedded audio part of the public config. Browser-storage and GitHub file-size limits apply, so a direct public URL is recommended for large files. Clearing a row restores its original synthesized fallback.</div>
+          </div>
+          <div id="music-track-list" class="music-track-list"></div>
         </section>
 
         <!-- Branding -->
@@ -175,29 +195,17 @@
         <section id="tab-date" class="tab-pane">
           <div class="panel">
             <h2>One date controls the whole site</h2>
-            <p class="muted">Change the day here once — every headline, badge and countdown follows it.</p>
-            <div class="grid3">
-              <div class="field">
-                <label>Birthday day</label>
-                <input id="g-birthdayDay" class="input" type="number" min="1" max="31" />
-              </div>
-              <div class="field">
-                <label>Month</label>
-                <select id="g-birthdayMonth" class="select">
-                  <option>January</option><option>February</option><option>March</option><option>April</option>
-                  <option>May</option><option>June</option><option>July</option><option>August</option>
-                  <option>September</option><option>October</option><option>November</option><option>December</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Year (countdown only)</label>
-                <input id="g-year" class="input" type="number" min="2020" max="2100" />
-              </div>
+            <p class="muted">Choose the birthday date once. Every date token, headline and countdown uses this exact local date.</p>
+            <div class="field">
+              <label for="g-birthdayDate">Admin birthday date</label>
+              <input id="g-birthdayDate" class="input" type="date" min="2020-01-01" max="2100-12-31" required />
+              <p class="hint">The countdown targets midnight at the start of this date in the visitor’s local timezone.</p>
             </div>
           </div>
 
           <div class="panel">
             <h2>First password</h2>
+            <p class="hint">Visitors can type physically or use the birthday RGB-style A–Z + numpad keyboard on the login screen. Letter and number passcodes are supported.</p>
             <div class="grid2">
               <div class="field">
                 <label>Passcode shown at the door</label>
