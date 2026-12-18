@@ -33,234 +33,135 @@
     "birthdayMonth": "December",
     "birthdayDate": "2026-12-25T00:00:00",
     "footerText": "Aik-Din • Now stop reading and go eat cake, {{name}}",
-    "siteDescription": "Aik-Din — a birthday celebration in 24 chapters, made for {{name}}."
+    "siteDescription": "Aik-Din — a birthday celebration in 24 chapters, made for {{name}}.",
+    "contentRevision": 2
   },
   "music": {
     "main": {
-      "name": "Happy Birthday — Acoustic Guitar",
-      "url": "https://media.vole.wtf/happy-birthday/acoustic-guitar.mp3",
-      "source": "url",
-      "credit": "Tom Kincaid / VOLE.wtf",
-      "license": "CC0 1.0 Universal (public domain)",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "sourcePage": "https://vole.wtf/happy-birthday/"
+      "name": "Happy Birthday — Shared Wish",
+      "url": "",
+      "source": "synth"
     },
     "chapters": [
       {
-        "name": "Happy Birthday — Jazz Trio",
-        "url": "https://media.vole.wtf/happy-birthday/jazz-trio.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Golden Welcome",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Chamber Music",
-        "url": "https://media.vole.wtf/happy-birthday/chamber-music.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Royal Ribbon",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Orchestral",
-        "url": "https://media.vole.wtf/happy-birthday/orchestral.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Midnight Wishes",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Church Organ",
-        "url": "https://media.vole.wtf/happy-birthday/church-organ.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Candle Waltz",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Choir",
-        "url": "https://media.vole.wtf/happy-birthday/choir.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Crimson Spark",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Country",
-        "url": "https://media.vole.wtf/happy-birthday/country.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Green Gold Day",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Marching Band",
-        "url": "https://media.vole.wtf/happy-birthday/marching-band.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Velvet Victory",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Reggae",
-        "url": "https://media.vole.wtf/happy-birthday/reggae.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Golden Hour",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Techno",
-        "url": "https://media.vole.wtf/happy-birthday/techno.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Letter Light",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Drum’n’Bass",
-        "url": "https://media.vole.wtf/happy-birthday/drum-n-bass.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Ten Bright Reasons",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — 8-bit",
-        "url": "https://media.vole.wtf/happy-birthday/8-bit.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Peaceful Protocol",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Theremin",
-        "url": "https://media.vole.wtf/happy-birthday/theremin.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Royal Spin",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — ’90s TV Theme",
-        "url": "https://media.vole.wtf/happy-birthday/90s-tv-theme.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Twenty Four Stars",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Les Dawson",
-        "url": "https://media.vole.wtf/happy-birthday/les-dawson.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Falling Confetti",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Unenthusiastic Colleagues",
-        "url": "https://media.vole.wtf/happy-birthday/unenthusiastic-colleagues.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Wish Upon Gold",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Death Metal",
-        "url": "https://media.vole.wtf/happy-birthday/death-metal.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Emerald Echo",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Jurassic Park Melodica",
-        "url": "https://media.vole.wtf/happy-birthday/jurassic-park-melodica.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Sweet Surprise",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Acoustic Guitar",
-        "url": "https://media.vole.wtf/happy-birthday/acoustic-guitar.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Cake And Candlelight",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Jazz Trio",
-        "url": "https://media.vole.wtf/happy-birthday/jazz-trio.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Vault Of Wishes",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Chamber Music",
-        "url": "https://media.vole.wtf/happy-birthday/chamber-music.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Quiet Candle Court",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Orchestral",
-        "url": "https://media.vole.wtf/happy-birthday/orchestral.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Golden Blessings",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Choir",
-        "url": "https://media.vole.wtf/happy-birthday/choir.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Warm Wishing Wall",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Country",
-        "url": "https://media.vole.wtf/happy-birthday/country.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Guestbook Glow",
+        "url": "",
+        "source": "synth"
       },
       {
-        "name": "Happy Birthday — Techno",
-        "url": "https://media.vole.wtf/happy-birthday/techno.mp3",
-        "source": "url",
-        "credit": "Tom Kincaid / VOLE.wtf",
-        "license": "CC0 1.0 Universal (public domain)",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "sourcePage": "https://vole.wtf/happy-birthday/"
+        "name": "Happy Birthday — Grand Aik-Din Finale",
+        "url": "",
+        "source": "synth"
       }
     ]
   },
@@ -1919,41 +1820,44 @@
     {
       "id": 18,
       "slug": "chapter-18",
-      "type": "game-piano",
+      "type": "gallery-page",
       "accent": "green",
-      "badge": "CHAPTER 18 • ARCADE, ROUND SEVEN",
-      "title": "A Piano, Because Obviously",
-      "subtitle": "Five keys. One tune. Absolutely no requirement to play it well.",
-      "storyTitle": "The Chapter Nobody Requested",
+      "badge": "CHAPTER 18 • FLOWERS & WISHES",
+      "title": "Flowers, Because Obviously",
+      "subtitle": "No keys to press. Just flowers, wishes and one more reason to smile.",
+      "storyTitle": "The Chapter That Brought Flowers",
       "paragraphs": [
-        "Every celebration needs a soundtrack, and every soundtrack needs somebody to press a key badly and then insist it sounded fine. That person is you, {{name}}.",
-        "The keyboard has five keys, one per colour. Play them in the right order for the birthday melody, or in the wrong order for something that is technically music if you are generous.",
-        "There is an autoplay button for anyone who prefers listening to performing. It is not cheating. It is curating.",
-        "The tones are generated live in your browser, which means they are always in tune, always available, and never cost a megabyte of anyone's data.",
-        "Play it once for tradition. Play it badly for the pleasure of it. Play it a third time and someone will ask you to stop."
+        "Every birthday needs a moment that is not a game, a quiz or a countdown. This is that moment, {{name}}. Flowers arrived; nobody had to win anything.",
+        "Red for the dramatic entrance, gold for the main-character lighting, and green for the leaves pretending they were not part of the plan.",
+        "Make a wish before you scroll. It does not need to be sensible. This website has never been sensible either.",
+        "The floral artwork stays here while the photos and videos below do their job. No blank side rail and no extra homework.",
+        "One more year, one more wish, and absolutely no requirement to share the cake."
       ],
       "timeline": null,
       "funFacts": [
-        "Autoplay exists for people who would rather listen. No judgement.",
-        "Five keys means you cannot really ruin it. That is a design choice.",
-        "The melody is generated, so it will never buffer, ever."
+        "The floral artwork is stored locally with the website.",
+        "Photos and videos have separate sections.",
+        "You can replace every image and video in Admin."
       ],
-      "quote": "Five notes are enough to say the entire thing. That is why it survived three hundred years.",
+      "quote": "Flowers do not need a soundtrack to make an entrance. Fortunately, we have one anyway.",
       "media": [
         {
-          "title": "The Keyboard",
-          "caption": "Five keys, five colours",
-          "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
+          "title": "Crimson Birthday Flowers",
+          "caption": "A local floral celebration",
+          "url": "assets/img/flowers-crimson.png",
+          "kind": "image"
         },
         {
-          "title": "Sheet Music",
-          "caption": "A very short score",
-          "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
+          "title": "Golden Birthday Flowers",
+          "caption": "Gold for the main-character lighting",
+          "url": "assets/img/flowers-gold.png",
+          "kind": "image"
         },
         {
-          "title": "Concert Lighting",
-          "caption": "For an audience of one",
-          "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80"
+          "title": "Birthday Cake",
+          "caption": "Cake remains non-negotiable",
+          "url": "assets/img/bday-cake-art.jpg",
+          "kind": "image"
         },
         {
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
@@ -1987,10 +1891,10 @@
         }
       ],
       "reflection": {
-        "t": "The Pleasure Of Not Being Good",
+        "t": "The Softest Part Of The Day",
         "p": [
-          "The joy of a keyboard is not accuracy. It is that moment your hands find the next note on their own.",
-          "That moment is worth playing badly for."
+          "Not every chapter needs a challenge, a score or a winner. Some moments can simply be here and look good.",
+          "This one is for you, {{name}}. No performance required."
         ]
       },
       "quote2": null
@@ -2643,11 +2547,11 @@
     "heroMinutesLabel": "min",
     "heroSecondsLabel": "sec",
     "heroCountdownTail": "to the big day",
-    "interactiveLabel": "Play with this",
+    "interactiveLabel": "Birthday moment",
     "storyLabel": "The story bit",
     "galleryLabel": "Look at this",
-    "galleryHeading": "Cakes, photos and film",
-    "gallerySub": "Click any photo and it goes full screen. Yes, all of them.",
+    "galleryHeading": "Birthday photos & videos",
+    "gallerySub": "Photos open full screen. Use the outside arrows to browse videos without opening a new page.",
     "timelineLabel": "In order",
     "timelineHeading": "How this happened",
     "reflectionLabel": "Serious bit",
@@ -2711,9 +2615,6 @@
     "scrambleNextButton": "Next Word",
     "scrambleCorrect": "🎉 Correct! Royal Genius!",
     "scrambleRetry": "Try again! Check the hint above.",
-    "pianoHeading": "Arcade Game #8: Aik-Din Royal Synthesizer",
-    "pianoInstructions": "Click the 5-color keys below or press keys 1–8 on your keyboard!",
-    "pianoAutoplayButton": "🎶 Auto-Play Happy Birthday For {{name}}",
     "blessingsHeading": "✨ Click Any Of The {{pages}} Blessings To Illuminate",
     "blessingIndexLabel": "WISH #{{number}}",
     "guestbookHeading": "🥂 Aik-Din Tribute Wall For {{name}}",
@@ -2729,14 +2630,17 @@
     "lightboxCloseLabel": "Close photo",
     "footerHeading": "Aik-Din • A celebration in chapters",
     "memoryInstructions": "Tap one card to reveal its letter, then tap another to find the match.",
-    "mainMusicLabel": "Shared main · quiet",
+    "mainMusicLabel": "Shared main",
     "mainMusicPlayLabel": "Play main",
     "mainMusicPauseLabel": "Pause main",
     "videoColumnLabel": "Videos",
-    "tiktokOpenLabel": "Open TikTok ↗",
     "lightboxPrevLabel": "Previous photo",
     "lightboxNextLabel": "Next photo",
     "gateKeyboardTitle": "Birthday RGB Keyboard",
-    "gateKeyboardHint": "A–Z + numpad · use the keys or type physically"
+    "gateKeyboardHint": "A–Z + numpad · use the keys or type physically",
+    "photoGalleryHeading": "Birthday photos",
+    "videoGalleryHeading": "Birthday videos",
+    "videoPrevLabel": "Previous video",
+    "videoNextLabel": "Next video"
   }
 }

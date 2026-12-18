@@ -3,11 +3,18 @@
  * Reads/writes the same config the public site uses.
  */
 const STORAGE_KEY = 'aik_din_config_v3';
+const BACKUP_KEY = 'aik_din_config_v3_pre_publish_backup';
 const GH_KEY = 'aik_din_github_v3';
 const UNLOCK_KEY = 'aik_din_admin_unlocked_v3';
 
 let state = null;
 let pageIndex = 0;
+let latestPublishedRevision = 0;
+
+const revisionOf = (config) => Math.max(0, Number(config?.meta?.contentRevision) || 0);
+function nextDraftRevision() {
+  return Math.max(revisionOf(state), latestPublishedRevision) + 1;
+}
 
 const TYPES = [
   ['hero', 'Hero + countdown'],
@@ -23,7 +30,6 @@ const TYPES = [
   ['game-catcher', 'Game: cake catcher'],
   ['game-wheel', 'Game: spin wheel'],
   ['game-candles', 'Game: light the candles'],
-  ['game-piano', 'Game: royal piano'],
   ['game-scramble', 'Game: word scramble'],
   ['game-vault', 'Game: gift vault'],
   ['guestbook-page', 'Guestbook'],
@@ -39,7 +45,7 @@ const COPY_GROUPS = [
     ['headerSubline', 'Header subtitle', 'Celebrating {{name}}'],
     ['musicLabel', 'Music button', 'Music'],
     ['musicPauseLabel', 'Music button while playing', 'Pause'],
-    ['mainMusicLabel', 'Shared main control label', 'Shared main · quiet'],
+    ['mainMusicLabel', 'Shared main control label', 'Shared main'],
     ['mainMusicPlayLabel', 'Shared main play button', 'Play main'],
     ['mainMusicPauseLabel', 'Shared main pause button', 'Pause main'],
     ['saluteLabel', 'Fireworks button', 'Salute'],
@@ -62,11 +68,11 @@ const COPY_GROUPS = [
     ['heroMinutesLabel', 'Countdown: minutes', 'min'],
     ['heroSecondsLabel', 'Countdown: seconds', 'sec'],
     ['heroCountdownTail', 'Countdown ending', 'to the big day'],
-    ['interactiveLabel', 'Interactive section label', 'Play with this'],
+    ['interactiveLabel', 'Interactive section label', 'Birthday moment'],
     ['storyLabel', 'Story section label', 'The story bit'],
     ['galleryLabel', 'Gallery section label', 'Look at this'],
-    ['galleryHeading', 'Gallery heading', 'Cakes, photos and film'],
-    ['gallerySub', 'Gallery subtitle', 'Click any photo and it goes full screen. Yes, all of them.', 'textarea'],
+    ['galleryHeading', 'Gallery heading', 'Birthday photos & videos'],
+    ['gallerySub', 'Gallery subtitle', 'Photos open full screen. Use the outside arrows to browse videos without opening a new page.', 'textarea'],
     ['timelineLabel', 'Timeline label', 'In order'],
     ['timelineHeading', 'Timeline heading', 'How this happened'],
     ['reflectionLabel', 'Reflection label', 'Serious bit'],
@@ -135,9 +141,6 @@ const COPY_GROUPS = [
     ['scrambleNextButton', 'Next word button', 'Next Word'],
     ['scrambleCorrect', 'Correct answer message', '🎉 Correct! Royal Genius!'],
     ['scrambleRetry', 'Incorrect answer message', 'Try again! Check the hint above.'],
-    ['pianoHeading', 'Piano heading', 'Arcade Game #8: Aik-Din Royal Synthesizer'],
-    ['pianoInstructions', 'Piano instructions', 'Click the 5-color keys below or press keys 1–8 on your keyboard!'],
-    ['pianoAutoplayButton', 'Piano autoplay button', '🎶 Auto-Play Happy Birthday For {{name}}'],
     ['blessingsHeading', 'Blessings heading', '✨ Click Any Of The {{pages}} Blessings To Illuminate'],
     ['blessingIndexLabel', 'Blessing number label', 'WISH #{{number}}'],
     ['guestbookHeading', 'Guestbook heading', '🥂 Aik-Din Tribute Wall For {{name}}'],
@@ -152,8 +155,11 @@ const COPY_GROUPS = [
     ['mediaDefaultTitle', 'Media title when blank', 'Aik-Din Celebration'],
     ['mediaDefaultCaption', 'Media caption when blank', 'Exclusively for {{name}}'],
     ['mediaZoomBadge', 'Photo zoom hint', '🔍 Click to Enlarge'],
-    ['videoColumnLabel', 'Video column accessibility label', 'Videos'],
-    ['tiktokOpenLabel', 'Short TikTok link button', 'Open TikTok ↗'],
+    ['photoGalleryHeading', 'Photo section heading', 'Birthday photos'],
+    ['videoGalleryHeading', 'Video section heading', 'Birthday videos'],
+    ['videoColumnLabel', 'Video carousel accessibility label', 'Videos'],
+    ['videoPrevLabel', 'Previous video button accessibility text', 'Previous video'],
+    ['videoNextLabel', 'Next video button accessibility text', 'Next video'],
     ['lightboxCloseLabel', 'Lightbox close button accessibility text', 'Close photo'],
     ['lightboxPrevLabel', 'Lightbox previous button accessibility text', 'Previous photo'],
     ['lightboxNextLabel', 'Lightbox next button accessibility text', 'Next photo'],
@@ -273,7 +279,7 @@ function mediaPreviewHtml(url, hint = 'auto', title = 'Media preview') {
   if (d.kind === 'iframe') {
     return `<iframe class="media-iframe${d.label === 'TIKTOK' ? ' tiktok-preview' : ''}" src="${esc(d.src)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   }
-  if (d.kind === 'external') return `<a class="btn outline" href="${esc(d.src)}" target="_blank" rel="noopener noreferrer">Open TikTok in a new tab</a>`;
+  if (d.kind === 'external') return '<p class="status bad">Short TikTok links cannot be embedded as a clean video player. Use the full /video/ URL or a direct MP4/WebM file.</p>';
   if (d.kind === 'video') return `<video src="${esc(d.src)}" controls playsinline preload="metadata"></video>`;
   return `<img src="${esc(d.src)}" alt="${esc(title)}" onerror="this.style.opacity=.3;this.alt='Preview unavailable — check that the link is public';" />`;
 }
@@ -311,7 +317,10 @@ function normalizeConfig(config) {
   Object.entries(COPY_DEFAULTS).forEach(([key, value]) => {
     if (cfg.ui[key] == null || cfg.ui[key] === '') cfg.ui[key] = value;
   });
+  ['pianoHeading', 'pianoInstructions', 'pianoAutoplayButton', 'tiktokOpenLabel'].forEach((key) => delete cfg.ui[key]);
   cfg.pages.forEach((page) => {
+    // Legacy drafts cannot resurrect the rejected piano/Play-with-this screen.
+    if (page.type === 'game-piano' || page.type === 'piano') page.type = 'gallery-page';
     page.media = Array.isArray(page.media) ? page.media : [];
     page.media.forEach((item) => { if (!item.kind) item.kind = 'auto'; });
   });
@@ -319,15 +328,33 @@ function normalizeConfig(config) {
 }
 
 async function loadConfig() {
-  const local = localStorage.getItem(STORAGE_KEY);
-  if (local) {
-    try { return normalizeConfig(JSON.parse(local)); } catch (e) { /* ignore */ }
+  const rawLocal = localStorage.getItem(STORAGE_KEY);
+  let local = null;
+  if (rawLocal) {
+    try { local = JSON.parse(rawLocal); } catch (e) { /* ignore malformed drafts */ }
   }
+  let remote = null;
   try {
     const res = await fetch(`data/config.json?t=${Date.now()}`);
-    if (res.ok) return normalizeConfig(await res.json());
-  } catch (e) { /* offline */ }
-  return normalizeConfig({ meta: {}, pages: [] });
+    if (res.ok) remote = await res.json();
+  } catch (e) { /* offline: use the local draft below */ }
+  if (remote) {
+    latestPublishedRevision = revisionOf(remote);
+    if (local && revisionOf(local) >= latestPublishedRevision) return normalizeConfig(local);
+    const normalizedRemote = normalizeConfig(remote);
+    if (rawLocal) {
+      // Never discard an older draft when a newer published revision wins.
+      let backedUp = false;
+      try { localStorage.setItem(BACKUP_KEY, rawLocal); backedUp = true; } catch (e) { /* storage may be full */ }
+      // Keep Preview draft aligned with the Admin state. The old raw JSON is
+      // already safe in BACKUP_KEY before the active draft slot is advanced.
+      if (backedUp) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(normalizedRemote)); } catch (e) { /* keep the backup */ }
+      }
+    }
+    return normalizedRemote;
+  }
+  return normalizeConfig(local || { meta: {}, pages: [] });
 }
 
 const ADMIN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -649,7 +676,7 @@ function renderMedia() {
           <div class="field"><label>Internal caption (not shown in the viewer)</label><input class="input" data-media-caption="${i}" value="${esc(m.caption)}" /></div>
         </div>
         <div class="media-preview">${mediaPreviewHtml(m.url, m.kind || 'auto', m.title || 'Media preview')}</div>
-        <p class="tiny">Direct uploads/videos use an inline player. YouTube, Vimeo, TikTok and public Drive links use embedded players. Short TikTok links open in a new tab. Public URLs must be accessible to visitors.</p>
+        <p class="tiny">Photos fill five columns on wide screens and new items append to the next row. Videos appear below in a separate previous/next carousel with no public Open link cards. Direct MP4/WebM uploads give the cleanest video-only player. Full TikTok /video/ URLs use TikTok’s own embed, which can retain TikTok branding/watermark; replace short links with a full URL or direct video. Public URLs must be accessible to visitors.</p>
       </div>`;
     })
     .join('');
@@ -813,7 +840,7 @@ function renderMediaStudioPreview() {
     status.textContent = 'Video detected — use the controls above to play it.';
   } else if (d.kind === 'external') {
     status.className = 'status ok';
-    status.textContent = 'TikTok short link detected — visitors will open it in a new tab. Use the full /video/ URL for an embedded player.';
+    status.textContent = 'Short TikTok link detected — replace it with the full /video/ URL or a direct MP4/WebM. The public carousel never adds an Open link card.';
   } else {
     status.className = 'status ok';
     status.textContent = 'Image detected — it will open in the site’s centered photo viewer.';
@@ -881,6 +908,11 @@ function bindMediaStudio() {
     if (!url) {
       $('ms-status').className = 'status bad';
       $('ms-status').textContent = 'Add a valid public link first.';
+      return;
+    }
+    if (detect(url, $('ms-kind').value || 'auto').kind === 'external') {
+      $('ms-status').className = 'status bad';
+      $('ms-status').textContent = 'Use the full TikTok /video/ URL or a direct MP4/WebM; short links are not added as Open link cards.';
       return;
     }
     const page = state.pages[pageIndex];
@@ -965,7 +997,7 @@ function clearMusicMetadata(track) {
 }
 
 function musicSourceHtml(track) {
-  if (!track.url) return 'No audio file assigned · the original synthesized fallback will play.';
+  if (!track.url) return 'Birthday melody synthesized in this browser · no external audio file required.';
   if (/^data:audio\//i.test(track.url)) {
     return `Uploaded audio · ${esc(track.fileName || 'embedded file')} · saved inside this draft/config.`;
   }
@@ -977,7 +1009,7 @@ function musicSourceHtml(track) {
 }
 
 function musicPreviewHtml(track) {
-  if (!track.url) return '<p class="tiny">No file assigned. The synthesized fallback is ready.</p>';
+  if (!track.url) return '<p class="tiny">No file assigned. This row’s Happy Birthday browser arrangement is ready.</p>';
   const url = safeMusicUrl(track.url);
   if (!url) return '<p class="status bad">Enter a valid public HTTP/HTTPS audio URL, a site-relative audio path, or upload a file.</p>';
   const label = track.name || 'Assigned music';
@@ -990,8 +1022,8 @@ function musicCardHtml(scope, index, page) {
   const embedded = /^data:audio\//i.test(track.url || '');
   const hasAudio = Boolean(safeMusicUrl(track.url));
   const eyebrow = scope === 'main' ? 'SHARED MAIN' : `PAGE ${String(index + 1).padStart(2, '0')}`;
-  const title = scope === 'main' ? 'Independent background music' : (page.title || `Chapter ${index + 1}`);
-  const badge = embedded ? 'UPLOADED AUDIO' : (hasAudio ? 'PUBLIC AUDIO URL' : (track.url ? 'CHECK URL' : 'SYNTH FALLBACK'));
+  const title = scope === 'main' ? 'Shared background music' : (page.title || `Chapter ${index + 1}`);
+  const badge = embedded ? 'UPLOADED AUDIO' : (hasAudio ? 'PUBLIC AUDIO URL' : (track.url ? 'CHECK URL' : 'BIRTHDAY SYNTH'));
   return `<article class="music-track-card" data-music-track data-music-scope="${scope}" data-music-index="${index}">
     <div class="music-track-head">
       <div><span class="music-page-number">${eyebrow}</span><h3>${esc(title)}</h3></div>
@@ -1068,7 +1100,7 @@ function refreshMusicCard(card, syncInputs = false) {
   urlInput.dataset.embedded = embedded ? 'true' : 'false';
   const badge = card.querySelector('[data-music-badge]');
   const hasAudio = Boolean(safeMusicUrl(track.url));
-  badge.textContent = embedded ? 'UPLOADED AUDIO' : (hasAudio ? 'PUBLIC AUDIO URL' : (track.url ? 'CHECK URL' : 'SYNTH FALLBACK'));
+  badge.textContent = embedded ? 'UPLOADED AUDIO' : (hasAudio ? 'PUBLIC AUDIO URL' : (track.url ? 'CHECK URL' : 'BIRTHDAY SYNTH'));
   badge.classList.toggle('assigned', hasAudio);
   card.querySelector('[data-music-preview]').innerHTML = musicPreviewHtml(track);
   card.querySelector('[data-music-source]').innerHTML = musicSourceHtml(track);
@@ -1171,7 +1203,7 @@ function bindMusicManager() {
     track.source = 'synth';
     card.dataset.uploadToken = String(Number(card.dataset.uploadToken || 0) + 1);
     refreshMusicCard(card, true);
-    setMusicMessage(card, 'Assigned audio cleared. This row now uses its original synthesized fallback.', 'ok');
+    setMusicMessage(card, 'Assigned audio cleared. This row now uses its Happy Birthday browser arrangement.', 'ok');
     scheduleAutoSave();
   });
 
@@ -1204,6 +1236,7 @@ function scheduleAutoSave() {
   draftTimer = setTimeout(() => {
     try {
       collectGlobals();
+      state.meta.contentRevision = nextDraftRevision();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       refreshAdvancedJson();
       setDraftStatus(`Draft saved in this browser at ${new Date().toLocaleTimeString()}. Publish to update the public site.`, 'saved');
@@ -1220,6 +1253,7 @@ function applyAdvancedJson() {
     if (!parsed.meta || !Array.isArray(parsed.pages)) throw new Error('Config must contain meta and a pages array.');
     if (parsed.pages.length !== 24) throw new Error('Aik-Din must keep all 24 chapters.');
     state = normalizeConfig(parsed);
+    state.meta.contentRevision = nextDraftRevision();
     pageIndex = Math.min(pageIndex, Math.max(0, state.pages.length - 1));
     bindGlobals();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1237,6 +1271,7 @@ function applyAdvancedJson() {
 function saveLocal() {
   collectGlobals();
   try {
+    state.meta.contentRevision = nextDraftRevision();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     refreshAdvancedJson();
     setDraftStatus(`Draft saved in this browser at ${new Date().toLocaleTimeString()}. Publish to update the public site.`, 'saved');
@@ -1291,9 +1326,23 @@ async function pushToGitHub() {
     setDraftStatus('Publishing your draft to GitHub…', 'working');
     let sha = null;
     const get = await fetch(`${url}?ref=${encodeURIComponent(branch)}`, { headers });
-    if (get.ok) sha = (await get.json()).sha;
-    else if (get.status !== 404) throw new Error(`read failed (${get.status})`);
+    if (get.ok) {
+      const current = await get.json();
+      sha = current.sha;
+      if (current.content) {
+        try {
+          const binary = atob(String(current.content).replace(/\s/g, ''));
+          const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+          const currentConfig = JSON.parse(new TextDecoder().decode(bytes));
+          latestPublishedRevision = Math.max(latestPublishedRevision, revisionOf(currentConfig));
+        } catch (e) { /* large GitHub responses may omit inline content */ }
+      }
+    } else if (get.status !== 404) throw new Error(`read failed (${get.status})`);
 
+    // Monotonic revisions let every browser distinguish a newer publish from
+    // an older local draft without deleting that draft.
+    state.meta.contentRevision = nextDraftRevision();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     out.textContent = 'Pushing…';
     const put = await fetch(url, {
       method: 'PUT',
@@ -1413,6 +1462,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const parsed = JSON.parse(String(reader.result));
         if (!parsed.meta || !Array.isArray(parsed.pages) || parsed.pages.length !== 24) throw new Error('bad file');
         state = normalizeConfig(parsed);
+        state.meta.contentRevision = nextDraftRevision();
         pageIndex = 0;
         bindGlobals();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));

@@ -9,38 +9,46 @@ A fully animated, long-form birthday celebration site for **A---A**, styled in *
 ## Entry flow
 1. The cinema curtains open.
 2. The private passcode gate (default `2026`, changeable in the Control Room), with a birthday RGB-style **A–Z + numpad** on-screen keyboard and physical keyboard support.
-3. Twenty-four long, distinct birthday chapters.
+3. Twenty-four long, distinct birthday chapters. The rejected piano/“Play with this” module is not available; legacy Admin drafts normalize it to a gallery chapter.
 
 ## Music
 - The Control Room’s **Music** tab manages **Shared Main + Page 01–24**. Every row has an editable music name, direct public audio URL, audio upload, preview and **Clear & use fallback** action.
-- Defaults use 18 birthday-related MP3 styles from [VOLE.wtf](https://vole.wtf/happy-birthday/), whose recordings are released by Tom Kincaid under **CC0/public domain**. The 25 assignments use 18 distinct styles, with seven styles repeated; source and license details are stored in `data/config.json`.
-- After the first valid visitor gesture (gate entry, curtain entry or a site click/keypress), the quieter **Shared Main** and current chapter track start together when the browser permits. The header **Music** and separate **Main** controls pause/resume independently. Changing chapters switches only the chapter track and never force-restarts a manually paused Main.
-- Clearing a row restores the original synthesized Web Audio fallback: 24 chapter loops plus a shared main loop. URL and uploaded tracks use ordinary HTML audio and loop until paused.
+- Empty rows use gentle, browser-generated arrangements of the recognizable **Happy Birthday** melody. Main and all 24 chapters have separate arrangements, so the defaults do not depend on remote MP3 hosts or unrelated fallback loops.
+- After the first valid visitor gesture, **Shared Main only** starts when the browser permits. The header **Music** button manually starts the current chapter and pauses Main; **Play Main** switches back. Only one destination is audible at a time.
+- Pausing a chapter returns to Main unless Main was manually paused. Changing chapters switches the chapter arrangement only when chapter playback was already active. Public visitors can always pause Main with the separate Main control.
 - Browsers do not allow reliable audio autoplay before a user gesture. Direct URLs must remain publicly accessible and permit hotlinking; webpage links such as YouTube or Spotify are not direct audio files. Only upload music you have the right to share.
 - Uploads are embedded as audio data URLs in the local draft/config, so they can be previewed in the same browser and included when the config is published. Browser-storage and GitHub file-size limits apply; use a public URL for large files. A local draft is not public until published.
 
-## Chapters and games
+## Chapters, header and countdown
 - Animated hero with editable badge, title, Admin-driven date line and subtitle
 - An interactive module (cake ceremony, games, quiz, gifts, guestbook, finale and more)
 - Editable story, quote, reflection, timeline, facts and media gallery
 - End-of-chapter Previous / Next buttons and chapter dots (no page navigation in the header)
+- The shared header appears on every chapter with the logo, a **center countdown**, Music and Salute. Its countdown and the chapter countdowns use the exact local date set in Admin.
+- The header hides after downward scrolling and returns on upward scrolling, at the top of the page, on pointer press or keyboard focus. Pointer movement alone does not force it open.
 - The memory game builds stylish letter cards from the Admin recipient name: **Rizwan → R-I-Z-W-A-N**. One tap reveals a card and the next tap selects its match; rapid taps and resets are handled safely.
 
-## Media and photo viewer
-- Photos are centered and uncropped; videos use a responsive right-side rail that stacks on smaller screens. Image/video frames use `contain`, not cropping.
-- Paste public image/video URLs, direct MP4/WebM files, YouTube, Vimeo, TikTok or public Google Drive links. Full TikTok `/video/` URLs embed; short links open in a new tab.
-- Five supplied TikTok URLs are duplicated across all 24 pages as replaceable Admin media items, with the Royal Alphabet Art link featured first. Every embed also has an **Open TikTok** fallback. TikTok may add its own watermark; guaranteed watermark-free playback requires an original clean video file/upload.
+## Media, flowers and video carousel
+- Photos use **five columns per row on wide screens**, then responsive smaller grids. Items retain their Admin order and new items append into the next available row. Frames use `contain`, not cropping.
+- Videos have a **separate heading below the photos** and a one-player carousel. Outside previous/next buttons and keyboard arrows browse any number of videos without opening a page. Hidden direct videos pause; hidden cross-origin players are unloaded to stop their audio.
+- The public gallery has no right-side video rail, blank media cards, captions or **Open TikTok** cards. Original local floral artwork from `assets/img/flowers-crimson.png` and `assets/img/flowers-gold.png` decorates the desktop story rail and former gallery right-side gaps; it is hidden where it would add mobile space.
+- Direct MP4/WebM uploads provide the cleanest video-only player. Full TikTok `/video/` URLs use TikTok’s own embedded player, which can retain TikTok branding, interface and watermark; the site does not promise video-only or watermark-free TikTok playback. Short TikTok links are rejected by the Media Studio instead of becoming public Open link cards.
+- Five supplied TikTok URLs remain duplicated across all 24 pages as replaceable Admin media items, with the Royal Alphabet Art link first.
 - Admin supports multiple image/video uploads as well as URLs, with **no arbitrary item-count cap**. Embedded uploads remain subject to browser-storage and GitHub file-size limits, so public URLs are recommended for large videos.
 - The centered photo viewer includes previous/next buttons and keyboard arrows, with no visible filename or caption.
 
-## Control Room
+## Control Room, drafts and publishing
 The Admin edits all 24 chapters’ prose and interactive module copy, shared site wording, game data, logo/wordmark/recipient, browser title and description, footer, one birthday date/countdown, passcode gate, balloons, animations, the 25-destination music manager and the five-color palette. It also supports advanced full-config JSON editing, import/export, preview and GitHub publishing.
 
-Edits auto-save as a draft in the current browser and can be previewed immediately there. **Publish site** sends the config to GitHub; the public GitHub Pages site updates after its rebuild (usually around a minute). A local draft is not public until it is published.
+Edits auto-save as a draft in the current browser. **Preview draft** opens `index.html?preview=draft` and explicitly uses that saved draft. Normal public visits load the published `data/config.json`, so an old browser draft cannot hide new GitHub updates; the local draft is used only as an offline fallback. **Published site** opens the normal public URL.
+
+Admin drafts and publishes carry a monotonic `meta.contentRevision`. A newer published revision loads instead of an older Admin draft, while a newer local draft remains preferred. Before an older draft is set aside, its raw JSON is preserved in browser storage under `aik_din_config_v3_pre_publish_backup`; no draft is intentionally deleted. Imports, manual saves, auto-saves and GitHub publishes advance the revision so other browsers receive the newer work.
+
+**Publish site** sends the config to GitHub; the public GitHub Pages site updates after its rebuild (usually around a minute). Code and asset changes are published through the repository branch/PR workflow. A local draft is not public until it is published.
 
 The PIN gate is client-side because this is a static GitHub Pages site; it is a convenience lock, not server-side authentication. Keep any GitHub token private and only enter it in your own browser.
 
 ## Design and motion
-Dark luxury, the approved five-color palette and approved birthday media, transparent floating balloons behind readable content, pop-triggered confetti, candle effects and interactive mini-games. The header contains only the logo, Music and Salute; it hides on downward scroll and returns on upward scroll or pointer movement. Reduced-motion preferences disable non-essential animation and smooth scrolling.
+Dark luxury, the approved five-color palette and approved birthday media, transparent floating balloons behind readable content, pop-triggered confetti, candle effects and interactive mini-games. Reduced-motion preferences disable non-essential animation and smooth scrolling. Balloon transparency is unchanged.
 
-Files: `index.html`, `admin-panel-aikdin.html`, `assets/{style,admin}.css`, `assets/{app,admin}.js`, `assets/logo.svg`, `data/config.json`.
+Files: `index.html`, `admin-panel-aikdin.html`, `assets/{style,admin}.css`, `assets/{app,admin}.js`, `assets/logo.svg`, `assets/img/flowers-{crimson,gold}.png`, `data/config.json`.

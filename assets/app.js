@@ -231,41 +231,47 @@ const midiToFreq = (note) => 440 * (2 ** ((note - 69) / 12));
 const makeTune = (name, bpm, root, wave, melody, bass = [0, -5, -3, -7], bassEvery = 4, gap = 0.5) =>
   ({ name, bpm, root, wave, melody, bass, bassEvery, gap });
 
-/* One quiet, shared instrumental that continues across all 24 chapters. */
-const MAIN_TUNE = makeTune('Aik-Din Shared Wish', 82, 60, 'sine', [
+/* One quiet, shared Happy Birthday instrumental that continues across all 24 chapters. */
+const MAIN_TUNE = makeTune('Happy Birthday — Shared Wish', 76, 60, 'sine', [
   [0, 0.5], [0, 0.25], [2, 0.75], [0, 0.75], [5, 0.75], [4, 1.5],
   [0, 0.5], [0, 0.25], [2, 0.75], [0, 0.75], [7, 0.75], [5, 1.5],
   [0, 0.5], [0, 0.25], [12, 0.75], [9, 0.75], [5, 0.75], [4, 0.75], [2, 1.5],
   [10, 0.5], [10, 0.25], [9, 0.75], [5, 0.75], [7, 0.75], [5, 1.5]
 ], [0, -5, -3, -7], 6, 1);
 
-/* Twenty-four different original melodies, tempi, registers and timbres. */
-const CHAPTER_TUNES = [
-  makeTune('Golden Welcome', 96, 60, 'triangle', [[0,1],[4,0.5],[7,0.5],[12,1],[7,0.5],[4,0.5],[2,1],[5,0.5],[9,0.5],[5,1],[2,0.5],[0,1.5]], [0,5,3,-2]),
-  makeTune('Royal Ribbon', 104, 62, 'sine', [[0,0.5],[2,0.5],[4,1],[7,0.5],[4,0.5],[2,1],[-3,0.5],[0,0.5],[2,1],[5,0.5],[4,0.5],[2,1.5]], [0,-3,5,-5], 3),
-  makeTune('Midnight Wishes', 78, 57, 'sine', [[0,1],[3,0.5],[7,0.5],[10,1.5],[7,0.5],[3,0.5],[5,1],[8,0.5],[12,0.5],[8,1],[5,0.5],[3,1.5]], [0,-2,-5,-7], 4, 0.8),
-  makeTune('Candle Waltz', 112, 60, 'triangle', [[0,1],[4,1],[7,1],[4,1],[2,1],[5,1],[9,1],[5,1],[0,1],[4,1],[7,1],[12,2]], [0,5,-3,-5], 3, 0.4),
-  makeTune('Crimson Spark', 122, 64, 'square', [[12,0.5],[7,0.5],[4,0.5],[7,0.5],[9,1],[5,0.5],[2,0.5],[5,1],[7,0.5],[4,0.5],[2,0.5],[0,1.5]], [0,-5,3,-2], 4),
-  makeTune('Green Gold Day', 90, 59, 'triangle', [[0,0.75],[7,0.25],[4,0.5],[9,0.5],[5,1],[12,0.5],[7,0.5],[4,1],[2,0.5],[5,0.5],[4,0.5],[0,1.5]], [0,5,-2,-7], 4),
-  makeTune('Velvet Victory', 84, 55, 'sine', [[0,1],[3,0.5],[5,0.5],[7,1],[10,0.5],[7,0.5],[5,1],[3,0.5],[2,0.5],[5,1],[3,0.5],[0,1.5]], [0,-5,-2,-7], 4, 0.7),
-  makeTune('Golden Hour', 100, 62, 'triangle', [[0,0.5],[2,0.5],[5,0.5],[7,0.5],[9,1],[7,0.5],[5,0.5],[2,1],[4,0.5],[7,0.5],[11,0.5],[7,1.5]], [0,5,7,-5], 4),
-  makeTune('Letter Light', 108, 60, 'square', [[0,0.5],[4,0.5],[2,0.5],[5,0.5],[4,0.5],[7,0.5],[5,0.5],[9,0.5],[7,0.5],[12,0.5],[9,0.5],[7,1]], [0,4,5,-3], 3),
-  makeTune('Ten Bright Reasons', 94, 65, 'sine', [[0,0.75],[5,0.25],[9,0.5],[12,0.5],[9,0.5],[5,0.5],[4,1],[7,0.5],[11,0.5],[7,0.5],[4,0.5],[2,1.5]], [0,5,-3,-5], 5),
-  makeTune('Peaceful Protocol', 76, 57, 'sine', [[0,1],[3,0.5],[7,0.5],[8,1],[7,0.5],[3,0.5],[0,1],[-2,0.5],[0,0.5],[3,1],[5,0.5],[7,1.5]], [0,-2,-5,-7], 4, 0.9),
-  makeTune('Royal Spin', 118, 60, 'triangle', [[0,0.5],[4,0.5],[7,0.5],[11,0.5],[7,0.5],[4,0.5],[2,0.5],[6,0.5],[9,0.5],[6,0.5],[2,0.5],[0,1]], [0,6,-3,5], 3),
-  makeTune('Twenty Four Stars', 102, 62, 'sine', [[0,0.5],[2,0.5],[4,0.5],[5,0.5],[7,0.5],[9,0.5],[11,0.5],[12,1],[11,0.5],[9,0.5],[7,0.5],[4,1.5]], [0,5,7,12], 6),
-  makeTune('Falling Confetti', 116, 67, 'triangle', [[12,0.5],[11,0.5],[7,0.5],[9,0.5],[5,0.5],[4,0.5],[2,0.5],[0,1],[2,0.5],[4,0.5],[7,0.5],[0,1.5]], [0,-5,-3,-7], 4),
-  makeTune('Wish Upon Gold', 88, 60, 'sine', [[0,1],[7,0.5],[12,0.5],[7,1],[5,0.5],[9,0.5],[12,1],[9,0.5],[4,0.5],[7,1],[11,0.5],[7,1.5]], [0,5,-3,-5], 4, 0.8),
-  makeTune('Emerald Echo', 92, 55, 'triangle', [[0,0.75],[3,0.25],[5,0.5],[8,0.5],[7,1],[3,0.5],[10,0.5],[7,0.5],[5,1],[3,0.5],[2,0.5],[0,1.5]], [0,-2,3,-5], 4),
-  makeTune('Sweet Surprise', 110, 64, 'square', [[0,0.5],[4,0.5],[5,0.5],[7,0.5],[9,1],[7,0.5],[5,0.5],[4,1],[2,0.5],[4,0.5],[0,0.5],[-3,1.5]], [0,5,-5,-3], 3),
-  makeTune('Cake And Candlelight', 86, 59, 'sine', [[0,1],[5,0.5],[7,0.5],[12,1],[10,0.5],[7,0.5],[5,1],[3,0.5],[2,0.5],[3,1],[5,0.5],[0,1.5]], [0,-5,-3,-7], 4, 0.7),
-  makeTune('Vault Of Wishes', 106, 60, 'triangle', [[0,0.5],[2,0.5],[7,0.5],[4,0.5],[9,0.5],[5,0.5],[12,1],[7,0.5],[4,0.5],[2,0.5],[5,0.5],[0,1.5]], [0,7,-3,5], 4),
-  makeTune('Quiet Candle Court', 80, 57, 'sine', [[0,1],[3,0.5],[7,0.5],[12,1.5],[10,0.5],[7,0.5],[3,1],[5,0.5],[8,0.5],[12,1],[8,0.5],[5,1.5]], [0,-5,-2,-7], 6, 0.9),
-  makeTune('Golden Blessings', 98, 62, 'triangle', [[0,0.75],[4,0.25],[9,0.5],[7,0.5],[12,1],[9,0.5],[5,0.5],[4,1],[2,0.5],[7,0.5],[4,0.5],[0,1.5]], [0,5,9,-3], 4),
-  makeTune('Warm Wishing Wall', 82, 60, 'sine', [[0,1],[5,0.5],[4,0.5],[7,1],[2,0.5],[5,0.5],[9,1],[7,0.5],[4,0.5],[2,1],[0,0.5],[-5,1.5]], [0,-3,-5,-7], 4, 0.8),
-  makeTune('Guestbook Glow', 90, 65, 'triangle', [[0,0.5],[2,0.5],[4,0.5],[7,0.5],[5,1],[4,0.5],[2,0.5],[0,1],[-3,0.5],[0,0.5],[2,1],[5,1.5]], [0,5,-5,-3], 4),
-  makeTune('Grand Aik-Din Finale', 124, 60, 'square', [[0,0.5],[4,0.5],[7,0.5],[12,0.5],[16,1],[12,0.5],[19,1],[16,0.5],[12,0.5],[7,0.5],[4,0.5],[0,2]], [0,7,12,0], 3, 1)
+/* Every chapter uses the recognizable Happy Birthday melody, with its own
+   gentle browser-generated arrangement. No remote audio is required. */
+const BIRTHDAY_MELODY = MAIN_TUNE.melody.map(([offset, beats]) => [offset, beats]);
+const BIRTHDAY_ARRANGEMENTS = [
+  ['Golden Welcome', 88, 60, 'triangle', [0, -5, -3, -7], 6, 0.8],
+  ['Royal Ribbon', 92, 62, 'sine', [0, -3, 5, -5], 4, 0.7],
+  ['Midnight Wishes', 76, 57, 'sine', [0, -2, -5, -7], 6, 0.9],
+  ['Candle Waltz', 96, 60, 'triangle', [0, 5, -3, -5], 6, 0.7],
+  ['Crimson Spark', 100, 64, 'triangle', [0, -5, 3, -2], 4, 0.6],
+  ['Green Gold Day', 84, 59, 'sine', [0, 5, -2, -7], 6, 0.8],
+  ['Velvet Victory', 80, 55, 'sine', [0, -5, -2, -7], 6, 0.9],
+  ['Golden Hour', 90, 62, 'triangle', [0, 5, 7, -5], 4, 0.7],
+  ['Letter Light', 94, 60, 'sine', [0, 4, 5, -3], 6, 0.8],
+  ['Ten Bright Reasons', 86, 65, 'triangle', [0, 5, -3, -5], 6, 0.8],
+  ['Peaceful Protocol', 74, 57, 'sine', [0, -2, -5, -7], 6, 1],
+  ['Royal Spin', 98, 60, 'triangle', [0, 6, -3, 5], 4, 0.6],
+  ['Twenty Four Stars', 90, 62, 'sine', [0, 5, 7, 12], 6, 0.8],
+  ['Falling Confetti', 96, 67, 'triangle', [0, -5, -3, -7], 4, 0.7],
+  ['Wish Upon Gold', 82, 60, 'sine', [0, 5, -3, -5], 6, 0.9],
+  ['Emerald Echo', 88, 55, 'triangle', [0, -2, 3, -5], 6, 0.8],
+  ['Sweet Surprise', 92, 64, 'sine', [0, 5, -5, -3], 4, 0.7],
+  ['Cake And Candlelight', 80, 59, 'triangle', [0, -5, -3, -7], 6, 0.9],
+  ['Vault Of Wishes', 90, 60, 'sine', [0, 7, -3, 5], 6, 0.8],
+  ['Quiet Candle Court', 76, 57, 'sine', [0, -5, -2, -7], 6, 1],
+  ['Golden Blessings', 86, 62, 'triangle', [0, 5, 9, -3], 6, 0.8],
+  ['Warm Wishing Wall', 78, 60, 'sine', [0, -3, -5, -7], 6, 0.9],
+  ['Guestbook Glow', 84, 65, 'triangle', [0, 5, -5, -3], 6, 0.8],
+  ['Grand Aik-Din Finale', 100, 60, 'triangle', [0, 7, 12, 0], 6, 1]
 ];
+const CHAPTER_TUNES = BIRTHDAY_ARRANGEMENTS.map(([name, bpm, root, wave, bass, bassEvery, gap]) =>
+  makeTune(`Happy Birthday — ${name}`, bpm, root, wave,
+    BIRTHDAY_MELODY.map(([offset, beats]) => [offset, beats]), bass, bassEvery, gap)
+);
 
 function safeMusicUrl(rawUrl) {
   const url = String(rawUrl || '').trim();
@@ -294,6 +300,7 @@ class AikDinMusicEngine {
     this.audioUrls = { main: '', chapter: '' };
     this.errors = { main: '', chapter: '' };
     this.playTokens = { main: 0, chapter: 0 };
+    this.hasAutoStarted = false;
     this.onChange = null;
   }
 
@@ -357,14 +364,14 @@ class AikDinMusicEngine {
       chapterUserPaused: this.userPaused.chapter,
       mainUserPaused: this.userPaused.main,
       chapterNumber: this.chapterNumber,
-      chapterTune: chapterUrl ? String(chapterTrack.name || '').trim() || 'Chapter audio' : fallbackChapter.name,
-      mainTune: mainUrl ? String(mainTrack.name || '').trim() || 'Shared main audio' : MAIN_TUNE.name,
+      chapterTune: String(chapterTrack?.name || '').trim() || (chapterUrl ? 'Chapter audio' : fallbackChapter.name),
+      mainTune: String(mainTrack?.name || '').trim() || (mainUrl ? 'Shared main audio' : MAIN_TUNE.name),
       chapterUrl,
       mainUrl,
       chapterKind: chapterUrl ? 'audio' : 'synth',
       mainKind: mainUrl ? 'audio' : 'synth',
-      chapterCredit: chapterUrl ? String(chapterTrack.credit || '') : 'Original Web Audio fallback',
-      mainCredit: mainUrl ? String(mainTrack.credit || '') : 'Original Web Audio fallback',
+      chapterCredit: chapterUrl ? String(chapterTrack.credit || '') : '',
+      mainCredit: mainUrl ? String(mainTrack.credit || '') : '',
       chapterError: this.errors.chapter,
       mainError: this.errors.main,
       enabled: this.enabled
@@ -466,6 +473,9 @@ class AikDinMusicEngine {
 
   startTrack(track, resume = false) {
     if (!this.enabled) return false;
+    // Only one destination may be audible: Shared Main or the current chapter.
+    const otherTrack = track === 'main' ? 'chapter' : 'main';
+    if (this.playing[otherTrack]) this.haltTrack(otherTrack);
     this.haltTrack(track);
     const token = ++this.playTokens[track];
     this.errors[track] = '';
@@ -507,23 +517,23 @@ class AikDinMusicEngine {
     if (this.playing[track]) {
       this.userPaused[track] = true;
       this.haltTrack(track);
+      // Chapter pause returns to the default Main unless Main was manually paused.
+      if (track === 'chapter' && !this.userPaused.main) this.startTrack('main', true);
       this.emit();
       return false;
     }
     this.userPaused[track] = false;
+    // An explicit Main choice keeps the chapter paused during later navigation.
+    if (track === 'main') this.userPaused.chapter = true;
     return this.startTrack(track, true);
   }
 
   autoStart() {
-    if (!this.enabled) return false;
-    let started = false;
-    // Main is intentionally first and quieter; each chapter remains independent.
-    ['main', 'chapter'].forEach((track) => {
-      if (!this.userPaused[track] && !this.playing[track]) {
-        started = this.startTrack(track, false) || started;
-      }
-    });
-    return started;
+    if (!this.enabled || this.hasAutoStarted) return false;
+    this.hasAutoStarted = true;
+    // The first valid gesture starts Main only. Chapter music is always manual.
+    if (this.playing.main || this.playing.chapter || this.userPaused.main) return false;
+    return this.startTrack('main', false);
   }
 
   setChapter(number) {
@@ -538,8 +548,10 @@ class AikDinMusicEngine {
     this.haltTrack('chapter');
     this.clearAudio('chapter');
     this.errors.chapter = '';
-    if (wasPlaying) this.startTrack('chapter', false);
-    else this.emit();
+    if (wasPlaying) {
+      this.userPaused.chapter = false;
+      this.startTrack('chapter', false);
+    } else this.emit();
   }
 
   setEnabled(enabled) {
@@ -636,7 +648,7 @@ class WindowsScreensaverBalloons {
       if (!this.enabled || !this.poppable) return;
       // Do not intercept clicks on interactive UI elements
       const target = e.target && e.target.closest ? e.target : document.body;
-      if (target.closest('button, a, input, select, textarea, video, iframe, .clickable-photo, .mem-tile, .piano-key')) {
+      if (target.closest('button, a, input, select, textarea, video, iframe, .clickable-photo, .mem-tile')) {
         return;
       }
       const mx = e.clientX;
@@ -1017,7 +1029,7 @@ function initLightbox() {
 }
 
 /* ============================================================================
-   6. Centered photos + responsive right-side video rail (incl. TikTok)
+   6. Five-column photo grid + separate, video-only carousel below it
    ============================================================================ */
 function renderMediaGridHTML(mediaItems = []) {
   const photos = [];
@@ -1027,7 +1039,9 @@ function renderMediaGridHTML(mediaItems = []) {
     if (!detected.src) return;
     const entry = { item, detected };
     if (detected.kind === 'image') photos.push(entry);
-    else videos.push(entry);
+    // Short TikTok links cannot be embedded as a clean player; never add an
+    // "Open link" card to the public gallery. Admin explains the replacement.
+    else if (detected.kind !== 'external') videos.push(entry);
   });
   if (!photos.length && !videos.length) return '';
 
@@ -1042,25 +1056,84 @@ function renderMediaGridHTML(mediaItems = []) {
       </div>
     </article>`).join('');
 
-  const videoCards = videos.map(({ item, detected }) => {
+  const videoCards = videos.map(({ item, detected }, index) => {
     let player = '';
     if (detected.kind === 'iframe') {
-      player = `<iframe class="media-iframe" src="${esc(detected.src)}" title="${esc(item.title || 'Video player')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      const initialSrc = index === 0 ? ` src="${esc(detected.src)}"` : '';
+      player = `<iframe class="media-iframe" data-video-src="${esc(detected.src)}"${initialSrc} title="${esc(item.title || 'Video player')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     } else if (detected.kind === 'video') {
       player = `<video class="media-video-player" src="${esc(detected.src)}" controls playsinline preload="metadata"></video>`;
-    } else {
-      player = `<a class="tiktok-fallback" href="${esc(detected.src)}" target="_blank" rel="noopener noreferrer">${esc(siteCopy('tiktokOpenLabel', 'Open TikTok ↗'))}</a>`;
     }
-    const originalLink = detected.provider === 'tiktok' && detected.kind === 'iframe'
-      ? `<a class="tiktok-open-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(siteCopy('tiktokOpenLabel', 'Open TikTok ↗'))}</a>`
-      : '';
-    return `<article class="media-card video-card ${detected.provider === 'tiktok' ? 'tiktok-card' : ''}" data-media-provider="${esc(detected.provider || '')}"><div class="media-thumb-wrap">${player}</div>${originalLink}</article>`;
+    if (!player) return '';
+    return `<article class="media-card video-card ${detected.provider === 'tiktok' ? 'tiktok-card' : ''} ${index === 0 ? 'active' : ''}" data-video-slide data-media-provider="${esc(detected.provider || '')}" data-media-kind="${esc(detected.kind)}" aria-hidden="${index === 0 ? 'false' : 'true'}"><div class="media-thumb-wrap">${player}</div></article>`;
   }).join('');
 
   return `<div class="media-layout ${photos.length ? 'has-photos' : ''} ${videos.length ? 'has-videos' : ''}">
-    ${photos.length ? `<div class="photo-column"><div class="photo-grid">${photoCards}</div></div>` : ''}
-    ${videos.length ? `<aside class="video-column" aria-label="${esc(siteCopy('videoColumnLabel', 'Videos'))}"><div class="video-stack">${videoCards}</div></aside>` : ''}
+    <div class="gallery-flowers" aria-hidden="true">
+      <img class="gallery-flower gallery-flower-upper" src="assets/img/flowers-crimson.png" alt="" loading="lazy" />
+      <img class="gallery-flower gallery-flower-lower" src="assets/img/flowers-gold.png" alt="" loading="lazy" />
+    </div>
+    ${photos.length ? `<section class="photo-column" aria-label="${esc(siteCopy('photoGalleryHeading', 'Birthday photos'))}">
+      <div class="media-section-heading"><h3>${esc(siteCopy('photoGalleryHeading', 'Birthday photos'))}</h3></div>
+      <div class="photo-grid">${photoCards}</div>
+    </section>` : ''}
+    ${videos.length ? `<section class="video-column" aria-label="${esc(siteCopy('videoColumnLabel', 'Videos'))}">
+      <div class="media-section-heading"><h3>${esc(siteCopy('videoGalleryHeading', 'Birthday videos'))}</h3></div>
+      <div class="video-carousel" data-video-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="${esc(siteCopy('videoColumnLabel', 'Videos'))}">
+        <button type="button" class="video-nav video-prev" data-video-prev aria-label="${esc(siteCopy('videoPrevLabel', 'Previous video'))}">‹</button>
+        <div class="video-stage"><div class="video-track">${videoCards}</div></div>
+        <button type="button" class="video-nav video-next" data-video-next aria-label="${esc(siteCopy('videoNextLabel', 'Next video'))}">›</button>
+      </div>
+      <p class="sr-only" data-video-status aria-live="polite"></p>
+    </section>` : ''}
   </div>`;
+}
+
+function bindVideoCarousels() {
+  document.querySelectorAll('[data-video-carousel]').forEach((carousel) => {
+    if (carousel.dataset.bound === 'true') return;
+    const cards = Array.from(carousel.querySelectorAll('[data-video-slide]'));
+    const previous = carousel.querySelector('[data-video-prev]');
+    const next = carousel.querySelector('[data-video-next]');
+    const status = carousel.parentElement.querySelector('[data-video-status]');
+    if (!cards.length || !previous || !next) return;
+    let index = Math.max(0, cards.findIndex((card) => card.classList.contains('active')));
+
+    const activate = (requestedIndex) => {
+      index = (requestedIndex + cards.length) % cards.length;
+      cards.forEach((card, cardIndex) => {
+        const selected = cardIndex === index;
+        card.classList.toggle('active', selected);
+        card.setAttribute('aria-hidden', String(!selected));
+        card.querySelectorAll('video').forEach((video) => {
+          if (!selected) video.pause();
+        });
+        const frame = card.querySelector('iframe[data-video-src]');
+        if (frame) {
+          if (selected) {
+            const src = frame.dataset.videoSrc;
+            if (src && frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+          } else if (frame.hasAttribute('src')) {
+            // Removing a cross-origin frame is the reliable way to stop its audio.
+            frame.removeAttribute('src');
+          }
+        }
+      });
+      const multiple = cards.length > 1;
+      previous.disabled = !multiple;
+      next.disabled = !multiple;
+      if (status) status.textContent = `Video ${index + 1} of ${cards.length}`;
+    };
+
+    previous.addEventListener('click', () => activate(index - 1));
+    next.addEventListener('click', () => activate(index + 1));
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); activate(index - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); activate(index + 1); }
+    });
+    carousel.dataset.bound = 'true';
+    activate(index);
+  });
 }
 
 /* ============================================================================
@@ -1274,28 +1347,6 @@ function renderInteractiveFeatureHTML(page) {
           </div>
         </div>`;
 
-    case 'piano':
-    case 'game-piano':
-      return `
-        <div class="long-section-block">
-          <div class="game-arena">
-            <h2 class="block-heading">${moduleHtml(page, 'heading', 'pianoHeading', '🎹 Arcade Game #8: Aik-Din Royal Synthesizer')}</h2>
-            <p>${moduleHtml(page, 'instructions', 'pianoInstructions', 'Click the 5-color keys below or press keys 1–8 on your keyboard!')}</p>
-            <div class="piano-keys" id="royal-piano">
-              ${[
-                ['C', 523.25], ['D', 587.33], ['E', 659.25], ['F', 698.46],
-                ['G', 783.99], ['A', 880.0], ['B', 987.77], ['C+', 1046.5]
-              ]
-                .map(
-                  ([lbl, f], idx) =>
-                    `<button type="button" class="piano-key" data-freq="${f}"><span>${lbl}</span><small>[${idx + 1}]</small></button>`
-                )
-                .join('')}
-            </div>
-            <button id="piano-autoplay" type="button" class="btn-action red">${moduleHtml(page, 'primaryButton', 'pianoAutoplayButton', '🎶 Auto-Play Happy Birthday For {{name}}')}</button>
-          </div>
-        </div>`;
-
     case 'blessings':
     case 'list-page':
     case 'guestbook-page':
@@ -1480,33 +1531,31 @@ function initHeaderBehavior() {
   const header = document.querySelector('.site-header');
   if (!header || header.dataset.scrollBound) return;
   header.dataset.scrollBound = 'true';
-  let lastY = Math.max(0, window.scrollY || 0);
+  let directionY = Math.max(0, window.scrollY || 0);
   let ticking = false;
-  let lastPointerShow = 0;
   const show = () => header.classList.remove('header-hidden');
   const update = () => {
     ticking = false;
     const y = Math.max(0, window.scrollY || 0);
-    const delta = y - lastY;
     const modalOpen = Boolean(document.querySelector('.lightbox-modal.open'));
-    if (y < 80 || delta < 0 || modalOpen || Date.now() - lastPointerShow < 900) show();
-    else if (delta > 4 && y > 140) header.classList.add('header-hidden');
-    lastY = y;
+    if (y < 80 || modalOpen) {
+      show();
+      directionY = y;
+    } else if (y > directionY + 6) {
+      header.classList.add('header-hidden');
+      directionY = y;
+    } else if (y < directionY - 6) {
+      show();
+      directionY = y;
+    }
   };
   window.addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(update);
   }, { passive: true });
-  window.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'touch') return;
-    lastPointerShow = Date.now();
-    show();
-  }, { passive: true });
-  window.addEventListener('pointerdown', () => {
-    lastPointerShow = Date.now();
-    show();
-  }, { passive: true });
+  // Pointer movement alone no longer defeats the intentional hide-on-scroll.
+  window.addEventListener('pointerdown', show, { passive: true });
   header.addEventListener('focusin', show);
 }
 
@@ -1623,14 +1672,15 @@ function renderPage(pageNum) {
               </div>
               <p class="tiny" style="margin-top:12px;">${esc(page.subtitle)}</p>
             </div>
+            <img class="editorial-flower ${page.timeline && page.timeline.length ? 'editorial-flower-compact' : ''}" src="assets/img/flowers-${currentPageNum % 2 ? 'crimson' : 'gold'}.png" alt="" aria-hidden="true" loading="lazy" />
           </aside>
         </div>
       </section>
 
       <section class="page-section">
         <span class="section-kicker">${esc(ui.galleryLabel || 'Gallery')}</span>
-        <h2 class="block-heading">${esc(ui.galleryHeading || 'Cakes, snapshots & film')}</h2>
-        <p class="page-main-subtitle" style="margin-bottom:0;">${esc(ui.gallerySub || 'Every photograph opens full screen.')}</p>
+        <h2 class="block-heading">${esc(ui.galleryHeading || 'Birthday photos & videos')}</h2>
+        <p class="page-main-subtitle" style="margin-bottom:0;">${esc(ui.gallerySub || 'Photos open full screen. Use the outside arrows to browse videos without opening a new page.')}</p>
         ${renderMediaGridHTML(page.media || [])}
       </section>
 
@@ -1662,6 +1712,7 @@ function renderPage(pageNum) {
     </article>
   `;
 
+  bindVideoCarousels();
   stage.querySelectorAll('[data-goto]').forEach((btn) => {
     btn.addEventListener('click', () => {
       renderPage(Number(btn.dataset.goto));
@@ -1693,7 +1744,7 @@ function bindPageInteractiveWidgets(page) {
         m: String(Math.floor((diff / 60000) % 60)).padStart(2, '0'),
         s: String(Math.floor((diff / 1000) % 60)).padStart(2, '0')
       } : { d: '00', h: '00', m: '00', s: '00' };
-      ['hc', 'cd'].forEach((prefix) => {
+      ['hc', 'cd', 'hd'].forEach((prefix) => {
         Object.entries(values).forEach(([key, value]) => {
           const el = document.getElementById(`${prefix}-${key}`);
           if (el) el.textContent = value;
@@ -2214,22 +2265,6 @@ function bindPageInteractiveWidgets(page) {
     };
   }
 
-  // Game 8: Royal Piano
-  const piano = document.getElementById('royal-piano');
-  if (piano) {
-    const keys = piano.querySelectorAll('.piano-key');
-    keys.forEach((k) => {
-      k.addEventListener('click', () => {
-        sfx.note(Number(k.dataset.freq), 0.5, 0.11);
-      });
-    });
-    document.getElementById('piano-autoplay').onclick = () => {
-      sfx.melody.slice(0, 12).forEach(([f], idx) => {
-        setTimeout(() => sfx.note(f, 0.4, 0.1), idx * 360);
-      });
-    };
-  }
-
   // Page 22: Blessings Illuminate
   document.querySelectorAll('.blessing-tile').forEach((tile) => {
     tile.addEventListener('click', () => {
@@ -2354,16 +2389,18 @@ function bindGateKeyboard() {
    10. Load Configuration & Boot All 24 Pages
    ============================================================================ */
 async function loadConfig() {
-  const local = localStorage.getItem(STORAGE_KEY);
-  if (local) {
-    try {
-      return JSON.parse(local);
-    } catch {}
-  }
+  let local = null;
+  try { local = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch {}
+  const previewDraft = new URLSearchParams(window.location.search).get('preview') === 'draft';
+  // Normal visitors always receive the published GitHub config. Only the
+  // Admin's explicit Preview draft link may opt into the browser draft.
+  if (previewDraft && local) return local;
   try {
     const res = await fetch(`data/config.json?t=${Date.now()}`);
     if (res.ok) return await res.json();
   } catch {}
+  // Offline fallback still works, without letting a stale draft hide updates.
+  if (local) return local;
   return { meta: { siteName: 'Aik-Din', recipientName: 'A---A' }, pages: [] };
 }
 
@@ -2392,6 +2429,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   const subline = document.getElementById('header-subline');
   if (subline) subline.textContent = siteCopy('headerSubline', 'Celebrating {{name}}');
+  const headerCountdown = document.getElementById('header-countdown');
+  if (headerCountdown) {
+    headerCountdown.setAttribute('aria-label', siteCopy('heroCountdownLabel', 'Countdown to the birthday'));
+    [
+      ['hd-days-label', 'heroDaysLabel', 'days'],
+      ['hd-hours-label', 'heroHoursLabel', 'hrs'],
+      ['hd-minutes-label', 'heroMinutesLabel', 'min'],
+      ['hd-seconds-label', 'heroSecondsLabel', 'sec']
+    ].forEach(([id, key, fallback]) => {
+      const label = document.getElementById(id);
+      if (label) label.textContent = siteCopy(key, fallback);
+    });
+  }
   const curtainName = document.getElementById('curtain-site-name');
   if (curtainName) curtainName.textContent = CONFIG.meta?.logoWordmark || siteName;
   const gateEyebrow = document.getElementById('gate-eyebrow');
@@ -2475,10 +2525,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     mainMusicBtn.disabled = !state.enabled;
     mainMusicBtn.title = `${state.mainTune}${state.mainError ? ` — ${state.mainError}` : ''}`;
     mainMusicControl.hidden = !state.enabled;
-    mainMusicLabel.textContent = `${siteCopy('mainMusicLabel', 'Shared main · quiet')} · ${state.mainTune}`;
+    const mainStatus = state.mainError || (state.mainPlaying ? 'playing' : state.mainUserPaused ? 'paused' : state.chapterPlaying ? 'paused for chapter' : 'ready');
+    mainMusicLabel.textContent = `${siteCopy('mainMusicLabel', 'Shared main')} · ${mainStatus} · ${state.mainTune}`;
     mainMusicLabel.classList.toggle('music-error', Boolean(state.mainError));
     mainMusicLabel.title = [state.mainCredit, state.mainError].filter(Boolean).join(' — ');
-    const chapterStatus = state.chapterError || (state.chapterPlaying ? 'playing' : state.chapterUserPaused ? 'paused' : state.chapterKind === 'audio' ? 'ready' : 'synthesized fallback');
+    const chapterStatus = state.chapterError || (state.chapterPlaying ? 'playing' : state.chapterUserPaused ? 'paused' : state.chapterKind === 'audio' ? 'ready' : 'birthday synth ready');
     chapterMusicName.textContent = `Chapter ${String(state.chapterNumber).padStart(2, '0')} · ${state.chapterTune} · ${chapterStatus}`;
     chapterMusicName.classList.toggle('music-error', Boolean(state.chapterError));
     chapterMusicName.title = [state.chapterCredit, state.chapterError].filter(Boolean).join(' — ');
