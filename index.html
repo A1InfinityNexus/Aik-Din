@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aik-Din — A Celebration In Twenty-Four Chapters</title>
-  <meta name="description" content="Aik-Din: a fully animated celebration in twenty-four chapters, made for A---A." />
+  <meta id="site-meta-description" name="description" content="Aik-Din: a fully animated celebration in twenty-four chapters, made for A---A." />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,7 +23,7 @@
     <div class="curtain right"></div>
     <div class="curtain-center">
       <img data-logo src="assets/logo.svg" alt="Aik-Din crest" />
-      <h2>Aik-Din</h2>
+      <h2 id="curtain-site-name">Aik-Din</h2>
       <p id="intro-tagline">One birthday. Twenty-four chapters. No self control.</p>
       <button id="cinema-enter" class="curtain-enter" type="button">Open the curtains</button>
     </div>
@@ -35,13 +35,13 @@
   <div id="site-private-gate" class="lightbox-modal" role="dialog" aria-modal="true">
     <div class="gate-card">
       <img data-logo src="assets/logo.svg" alt="Aik-Din logo" />
-      <p class="gate-eyebrow">Aik-Din • Private Celebration</p>
+      <p id="gate-eyebrow" class="gate-eyebrow">Aik-Din • Private Celebration</p>
       <h2 class="gate-title">Oi. Password.</h2>
       <p id="gate-copy" class="gate-copy">Private party. Enter the passcode or go and think about what you have done.</p>
       <form id="site-gate-form">
         <input id="site-gate-input" type="password" class="gate-input" placeholder="Enter passcode" autocomplete="off" required />
         <p id="site-gate-error" class="gate-error"></p>
-        <button type="submit" class="btn-action">Let me in</button>
+        <button id="site-gate-submit" type="submit" class="btn-action">Let me in</button>
       </form>
     </div>
   </div>

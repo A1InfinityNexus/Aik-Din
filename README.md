@@ -1,28 +1,33 @@
 # Aik-Din — A Celebration In Twenty-Four Chapters
 
-A fully animated, long-form celebration site made for **A---A**, in **Red, Black and White** with **Green and Gold** as accents.
+A fully animated, long-form birthday celebration site for **A---A**, styled in **Red, Black and White** with **Green and Gold** as accents.
 
 - **Site:** https://a1infinitynexus.github.io/Aik-Din/
-- **Control Room (admin):** https://a1infinitynexus.github.io/Aik-Din/admin-panel-aikdin.html — PIN `1234`
-- (`admin.html` redirects there for older bookmarks.)
+- **Control Room:** https://a1infinitynexus.github.io/Aik-Din/admin-panel-aikdin.html — default PIN `1234`
+- `admin.html` redirects there for older bookmarks.
 
 ## Entry flow
-1. **Passcode** (default `2026`) — changeable in the Control Room.
-2. **The sealed letter** — the website lives inside it.
-3. **Twenty-four chapters**, each one long and different.
+1. The cinema curtains open.
+2. The private passcode gate (default `2026`, changeable in the Control Room).
+3. Twenty-four long, distinct birthday chapters.
 
 ## What every chapter has
-- Animated hero with badge, title, date line and subtitle
-- An **interactive module** (one of 18 types: cake ceremony, sealed decree, galleries, video rooms, guestbook, quiz, and nine arcade games)
-- A five-paragraph editorial story with a drop cap
-- A royal quote banner, an optional timeline, and optional "details" facts
-- A gallery of cakes / photographs / videos — every image opens full screen
-- End-of-chapter **Previous / Next** plus a 1–24 chapter dot strip (nothing in the header)
+- Animated hero with editable badge, title, date line and subtitle
+- An interactive module (cake ceremony, games, quiz, gifts, guestbook, finale and more)
+- Editable story, quote, reflection, timeline, facts and media gallery
+- End-of-chapter Previous / Next buttons and chapter dots (no page navigation in the header)
+
+## Media Studio
+Paste a **public URL** for an image or video, preview it in the Control Room, then add it to any chapter’s gallery. The site auto-detects images and direct MP4/WebM files; YouTube, Vimeo and public Google Drive links open as embedded players. Direct videos have playback controls. The media must be publicly accessible; a private link cannot play for visitors.
+
+Edits auto-save as a draft in the current browser and can be previewed immediately there. **Publish site** sends the config to GitHub; the public GitHub Pages site updates after its rebuild (usually around a minute). A local draft is not public until it is published.
+
+## Control Room
+The Admin edits all 24 chapters’ prose and interactive module copy, the complete shared site wording, module game data (quiz questions, wheel outcomes, word puzzles, gift-box messages, blessings and memory icons), logo/wordmark/recipient, browser title and description, footer, birthday date/countdown, passcode gate, balloons, animations and the five-color palette. It also supports advanced full-config JSON editing, import/export, preview and GitHub publishing.
+
+The PIN gate is client-side because this is a static GitHub Pages site; it is a convenience lock, not server-side authentication. Keep any GitHub token private and only enter it in your own browser.
 
 ## Animation layer
-Animated aurora background, scroll progress bar, scroll-reveal sections, floating SVG crest logo, transparent glass balloons that drift above content on every chapter and can be popped, fireworks canvas, candle flicker, card hover lifts.
-
-## Admin (Control Room)
-Edits **everything**: logo/wordmark/recipient, tab title, footer line, one birthday date (day/month/year) that drives every headline, letter text and countdown, passcode, balloon & animation settings, the five palette colours, admin PIN, and per chapter: type, accent, badge, title, subtitle, story heading, paragraphs, quote, timeline steps, facts, and any number of media items (paste any link — image, MP4/WebM, YouTube, Shorts, Vimeo — or upload a file). Changes save locally for instant preview, export to JSON, or push straight to GitHub with one click.
+Animated background, cursor response, scroll progress and reveals, transparent floating balloons, pop-triggered full-screen confetti, candle effects and interactive mini-games. Reduced-motion preferences are respected.
 
 Files: `index.html`, `admin-panel-aikdin.html`, `assets/{style,admin}.css`, `assets/{app,admin}.js`, `assets/logo.svg`, `data/config.json`.

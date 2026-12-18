@@ -32,7 +32,8 @@
     "birthdayDay": 25,
     "birthdayMonth": "December",
     "birthdayDate": "2026-12-25T00:00:00",
-    "footerText": "Aik-Din • Now stop reading and go eat cake, {{name}}"
+    "footerText": "Aik-Din • Now stop reading and go eat cake, {{name}}",
+    "siteDescription": "Aik-Din — a birthday celebration in 24 chapters, made for {{name}}."
   },
   "pages": [
     {
@@ -623,7 +624,19 @@
           "We are not going to say that out loud again. It sounded too much like advice."
         ]
       },
-      "quote2": null
+      "quote2": null,
+      "moduleData": {
+        "memoryIcons": [
+          "🎂",
+          "👑",
+          "🎁",
+          "🎈",
+          "🕯️",
+          "🎆",
+          "🍰",
+          "🥂"
+        ]
+      }
     },
     {
       "id": 10,
@@ -847,7 +860,41 @@
           "Also it is more responsive than most oracles."
         ]
       },
-      "quote2": null
+      "quote2": null,
+      "moduleData": {
+        "wheelSlices": [
+          {
+            "label": "GOLDEN YEAR",
+            "bg": "#D4AF37",
+            "fg": "#080808",
+            "msg": "✨ Royal Gold Blessing for {{name}}: Unstoppable Victory!"
+          },
+          {
+            "label": "CRIMSON JOY",
+            "bg": "#D90429",
+            "fg": "#FFFFFF",
+            "msg": "❤️ Crimson Blessing for {{name}}: Boundless Joy & Passion!"
+          },
+          {
+            "label": "EMERALD PEACE",
+            "bg": "#008751",
+            "fg": "#FFFFFF",
+            "msg": "💚 Emerald Blessing for {{name}}: Prosperity & Serenity!"
+          },
+          {
+            "label": "PURE LIGHT",
+            "bg": "#FFFFFF",
+            "fg": "#080808",
+            "msg": "🤍 Pure Light Blessing for {{name}}: Clarity & Brilliant Milestones!"
+          },
+          {
+            "label": "ROYAL CROWN",
+            "bg": "#080808",
+            "fg": "#D4AF37",
+            "msg": "👑 Obsidian Crown Blessing for {{name}}: Timeless Strength!"
+          }
+        ]
+      }
     },
     {
       "id": 14,
@@ -945,7 +992,56 @@
           "Or discovering you were not, which is also useful information."
         ]
       },
-      "quote2": null
+      "quote2": null,
+      "moduleData": {
+        "quizQuestions": [
+          {
+            "q": "What is the official title of this celebration website?",
+            "opts": [
+              "Aik-Din",
+              "Ordinary Day",
+              "Midnight Club"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "Who is the exclusive star celebrated across every chapter?",
+            "opts": [
+              "{{name}}",
+              "Nobody",
+              "Random Guest"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "Which 5 signature royal colors power Aik-Din?",
+            "opts": [
+              "Red, Black, White, Green & Gold",
+              "Pink & Blue",
+              "Grey & Brown"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "How many full-length celebration chapters are inside Aik-Din?",
+            "opts": [
+              "24 Grand Pages",
+              "3 Pages",
+              "10 Pages"
+            ],
+            "ans": 0
+          },
+          {
+            "q": "What do we wish for {{name}} today?",
+            "opts": [
+              "Health, Joy, Victory & Golden Memories!",
+              "Homework",
+              "Traffic Jams"
+            ],
+            "ans": 0
+          }
+        ]
+      }
     },
     {
       "id": 16,
@@ -1189,7 +1285,27 @@
           "Guessing wildly is a legitimate strategy. It is how we wrote this site."
         ]
       },
-      "quote2": null
+      "quote2": null,
+      "moduleData": {
+        "wordScramble": [
+          {
+            "w": "AIKDIN",
+            "h": "Hint: The official name of this 24-page celebration!"
+          },
+          {
+            "w": "BALLOONS",
+            "h": "Hint: Glossy 3D spheres floating on every page!"
+          },
+          {
+            "w": "BIRTHDAY",
+            "h": "Hint: Today's special occasion for {{name}}!"
+          },
+          {
+            "w": "GOLDEN",
+            "h": "Hint: The royal metallic color in our 5-color palette!"
+          }
+        ]
+      }
     },
     {
       "id": 20,
@@ -1335,7 +1451,35 @@
           "And theatre is what you actually remember."
         ]
       },
-      "quote2": null
+      "quote2": null,
+      "moduleData": {
+        "giftChests": [
+          {
+            "color": "red",
+            "label": "Crimson Chest",
+            "title": "Royal Passion",
+            "message": "Endless joy for {{name}}!"
+          },
+          {
+            "color": "green",
+            "label": "Emerald Chest",
+            "title": "Royal Peace",
+            "message": "Boundless prosperity for {{name}}!"
+          },
+          {
+            "color": "gold",
+            "label": "Golden Chest",
+            "title": "VIP Honor",
+            "message": "All 24 chapters shine for {{name}}!"
+          },
+          {
+            "color": "red",
+            "label": "Surprise Chest",
+            "title": "The Best Bit",
+            "message": "More cake, more laughter, and one excellent year for {{name}}!"
+          }
+        ]
+      }
     },
     {
       "id": 22,
@@ -1389,7 +1533,35 @@
           "Specific ones can. So we made them specific."
         ]
       },
-      "quote2": null
+      "quote2": null,
+      "moduleData": {
+        "blessings": [
+          "Radiant Health",
+          "Unstoppable Joy",
+          "Golden Prosperity",
+          "Deep Serenity",
+          "Bold Courage",
+          "True Laughter",
+          "Creative Spark",
+          "Timeless Grace",
+          "Loyal Companions",
+          "Peaceful Mornings",
+          "Victorious Goals",
+          "Sweet Memories",
+          "Endless Inspiration",
+          "Warm Kindness",
+          "Fearless Dreams",
+          "Bright Horizons",
+          "Inner Strength",
+          "Pure Gratitude",
+          "Festive Spirit",
+          "Abundant Energy",
+          "Clear Wisdom",
+          "Elevated Purpose",
+          "Unforgettable Celebrations",
+          "A Legendary Year For {{name}}"
+        ]
+      }
     },
     {
       "id": 23,
@@ -1513,6 +1685,27 @@
     }
   ],
   "ui": {
+    "introTagline": "One birthday. Twenty-four chapters. No self control.",
+    "introButton": "Open the curtains",
+    "headerSubline": "Celebrating {{name}}",
+    "musicLabel": "Music",
+    "musicPauseLabel": "Pause",
+    "saluteLabel": "Salute",
+    "gateEyebrow": "Aik-Din • Private Celebration",
+    "gateTitle": "Oi. Password.",
+    "gateCopy": "Private party. Enter the passcode or go and think about what you have done.",
+    "gateInputPlaceholder": "Enter passcode",
+    "gateButton": "Let me in",
+    "gateError": "Wrong. Try again, genius.",
+    "heroDateLine": "{{day}} of {{month}} — written for {{name}}.",
+    "heroCta": "Dive in ↓",
+    "heroNext": "Skip to next →",
+    "heroCountdownLabel": "Countdown to the birthday",
+    "heroDaysLabel": "days",
+    "heroHoursLabel": "hrs",
+    "heroMinutesLabel": "min",
+    "heroSecondsLabel": "sec",
+    "heroCountdownTail": "to the big day",
     "interactiveLabel": "Play with this",
     "storyLabel": "The story bit",
     "galleryLabel": "Look at this",
@@ -1527,15 +1720,77 @@
     "nextHeading": "Next up",
     "prevLabel": "← Previous",
     "nextLabel2": "Next →",
-    "heroCta": "Dive in ↓",
-    "heroNext": "Skip to next →",
-    "gateTitle": "Oi. Password.",
-    "gateCopy": "Private party. Enter the passcode or go and think about what you have done.",
-    "gateButton": "Let me in",
-    "gateError": "Wrong. Try again, genius.",
-    "introTagline": "One birthday. Twenty-four chapters. No self control.",
-    "introButton": "Open the curtains",
-    "saluteLabel": "Fireworks",
-    "musicLabel": "Music"
+    "chapterAboutHeading": "This chapter",
+    "chapterWord": "Chapter",
+    "mediaCountWord": "media",
+    "accentWord": "accent",
+    "countdownHeading": "The Countdown To Your Chaos",
+    "countdownIntro": "Time left until we are legally allowed to make this about you:",
+    "countdownToday": "Today is Aik-Din — Happy Birthday {{name}}!",
+    "envelopeHeading": "Tap The Seal. Do Not Think About It.",
+    "envelopeScrollTitle": "Official Aik-Din Royal Scroll",
+    "envelopeTapText": "Click here to break the seal & unveil {{name}}’s royal proclamation!",
+    "envelopeRevealedText": "✨ SEAL BROKEN! Hear ye! Today is officially proclaimed Aik-Din in celebration of {{name}}! ✨",
+    "cakeHeading": "Ceremonial 5-Color Cake For {{name}}",
+    "cakeInstructions": "Tap each flame — or shout at them with the mic — until the cake gives in.",
+    "cakeTierLabel": "AIK-DIN ROYAL CAKE",
+    "cakeBlowButton": "🌬️ Blow All Candles",
+    "cakeMicButton": "🎙️ Blow With Mic",
+    "cakeRelightButton": "🔥 Relight",
+    "cakeWishMessage": "✨ Happy Birthday {{name}}! May every wish of Aik-Din come true! ✨",
+    "balloonGameHeading": "Pop Everything. Regret Nothing.",
+    "balloonScoreLabel": "Score:",
+    "balloonTimeLabel": "Time Left:",
+    "balloonStartButton": "▶ Start 30s Balloon Challenge",
+    "memoryHeading": "Memory Match: Judge Yourself",
+    "memoryMovesLabel": "Moves:",
+    "memoryMatchedLabel": "Matched:",
+    "memoryResetButton": "🔄 Shuffle New Board",
+    "catcherHeading": "Arcade Game #3: Royal Cake & Gift Catcher",
+    "catcherInstructions": "Move your mouse or finger inside the arena to catch cakes (🎂 +15) & gifts (🎁 +20) for {{name}}!",
+    "catcherScoreLabel": "Score:",
+    "catcherTimeLabel": "Time:",
+    "catcherStartButton": "▶ Start Cake Catcher",
+    "wheelHeading": "Arcade Game #4: Spin The 5-Color Royal Wheel",
+    "wheelSpinButton": "🎡 Spin For {{name}}",
+    "quizHeading": "Arcade Game #5: The Aik-Din Celebration Quiz",
+    "quizProgress": "Question {{current}} of {{total}}",
+    "quizPerfectHeading": "🏆 Perfect Score: {{score}} / {{total}}!",
+    "quizPerfectCopy": "You are an official Aik-Din Champion for {{name}}!",
+    "quizRestartButton": "Play Again",
+    "candlesHeading": "Light Every Candle, {{name}}",
+    "candlesInstructions": "You cannot lose this one. You can only be slow about it.",
+    "candlesLitLabel": "Lit:",
+    "candlesResetButton": "Reset {{total}} Candles",
+    "candleButtonLabel": "🕯️ #{{number}}",
+    "candleLitButtonLabel": "🔥 LIT",
+    "vaultHeading": "Four Boxes. You Will Open All Four.",
+    "vaultClosedHint": "Tap to Unwrap Surprise",
+    "vaultOpenedHint": "✨ Unwrapped! ✨",
+    "scrambleHeading": "Arcade Game #7: Celebration Word Unscramble",
+    "scrambleInstructions": "Unscramble the birthday word below:",
+    "scramblePlaceholder": "Type answer...",
+    "scrambleCheckButton": "Check",
+    "scrambleNextButton": "Next Word",
+    "scrambleCorrect": "🎉 Correct! Royal Genius!",
+    "scrambleRetry": "Try again! Check the hint above.",
+    "pianoHeading": "Arcade Game #8: Aik-Din Royal Synthesizer",
+    "pianoInstructions": "Click the 5-color keys below or press keys 1–8 on your keyboard!",
+    "pianoAutoplayButton": "🎶 Auto-Play Happy Birthday For {{name}}",
+    "blessingsHeading": "✨ Click Any Of The {{pages}} Blessings To Illuminate",
+    "blessingIndexLabel": "WISH #{{number}}",
+    "guestbookHeading": "🥂 Aik-Din Tribute Wall For {{name}}",
+    "guestbookAuthorPlaceholder": "Your Title / Initials *",
+    "guestbookMessagePlaceholder": "Write your birthday wish for {{name}}...",
+    "guestbookButton": "Post Wish To Aik-Din Wall",
+    "finaleHeading": "Launch The Grand 5-Color Finale Sky Show!",
+    "finaleInstructions": "Celebrate {{name}} with a multi-wave burst of Red, White, Green & Gold fireworks!",
+    "finaleButton": "🎆 Launch Grand Aik-Din Sky Salute For {{name}}",
+    "mediaDefaultTitle": "Aik-Din Celebration",
+    "mediaDefaultCaption": "Exclusively for {{name}}",
+    "mediaZoomBadge": "🔍 Click to Enlarge",
+    "lightboxCaption": "Aik-Din • {{name}}",
+    "lightboxCloseLabel": "Close photo",
+    "footerHeading": "Aik-Din • A celebration in chapters"
   }
 }

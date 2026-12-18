@@ -40,7 +40,8 @@
           </div>
         </div>
         <button class="tab-btn active" data-tab="tab-chapters" type="button">Chapters 1–24</button>
-        <button class="tab-btn" data-tab="tab-brand" type="button">Logo &amp; Branding</button>
+        <button class="tab-btn" data-tab="tab-media" type="button">Media Studio</button>
+        <button class="tab-btn" data-tab="tab-brand" type="button">Text &amp; Branding</button>
         <button class="tab-btn" data-tab="tab-date" type="button">Date &amp; Gate</button>
         <button class="tab-btn" data-tab="tab-motion" type="button">Balloons &amp; Animations</button>
         <button class="tab-btn" data-tab="tab-colors" type="button">Palette &amp; Security</button>
@@ -56,11 +57,14 @@
       <header class="admin-topbar">
         <div>
           <strong>Aik-Din • Control Room</strong>
-          <span class="muted">Paste any link — the site detects image or video automatically.</span>
+          <span class="muted">Control every chapter, word, image, video and setting from here.</span>
+          <small id="draft-status" class="draft-status">Loading your draft…</small>
         </div>
         <div class="top-actions">
+          <a class="btn outline" id="btn-preview-site" href="index.html" target="_blank" rel="noopener">Preview draft</a>
           <button class="btn outline" id="btn-export" type="button">Export JSON</button>
-          <button class="btn green" id="btn-save" type="button">Save changes</button>
+          <button class="btn green" id="btn-save" type="button">Save draft</button>
+          <button class="btn" id="btn-publish-top" type="button">Publish site</button>
         </div>
       </header>
 
@@ -69,7 +73,7 @@
         <section id="tab-chapters" class="tab-pane active">
           <div class="panel">
             <h2>Chapter editor</h2>
-            <p class="muted">Choose a chapter, then edit every part of it: badge, title, subtitle, story, quote, timeline, details, media and even the interactive module type.</p>
+            <p class="muted">Choose a chapter to edit its badge, title, subtitle, every story paragraph, quote, reflection, timeline, facts, interactive copy, media and module type. Your edits are auto-saved as a private draft in this browser.</p>
             <div class="field">
               <label>Chapter</label>
               <select id="page-selector" class="select"></select>
@@ -78,34 +82,50 @@
           </div>
         </section>
 
+        <!-- Media Studio -->
+        <section id="tab-media" class="tab-pane">
+          <div class="panel">
+            <h2>Add public photos &amp; videos</h2>
+            <p class="muted">Paste a public image URL, direct MP4/WebM link, YouTube, Vimeo or a public Google Drive link. Preview or play it here, then add it to a chapter gallery.</p>
+            <div class="grid2">
+              <div class="field"><label>Put it in chapter</label><select id="ms-chapter" class="select"></select></div>
+              <div class="field"><label>Link type</label>
+                <select id="ms-kind" class="select">
+                  <option value="auto">Auto-detect</option>
+                  <option value="image">Image</option>
+                  <option value="video">Direct video (MP4/WebM)</option>
+                  <option value="embed">Video embed / player</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label>Public media URL</label><input id="ms-url" class="input" type="url" placeholder="https://…" autocomplete="url" /></div>
+            <div class="grid2">
+              <div class="field"><label>Title shown under media</label><input id="ms-title" class="input" type="text" placeholder="A birthday cake" /></div>
+              <div class="field"><label>Caption</label><input id="ms-caption" class="input" type="text" placeholder="A little note about this photo/video" /></div>
+            </div>
+            <div class="media-preview media-studio-preview" id="ms-preview"><p class="tiny">Paste a public link to preview it here.</p></div>
+            <div class="media-studio-actions">
+              <button class="btn green" id="ms-add" type="button">Add to chapter gallery</button>
+              <a class="btn outline" id="ms-open-link" href="#" target="_blank" rel="noopener" hidden>Open original link</a>
+            </div>
+            <p id="ms-status" class="status"></p>
+            <div class="publish-note"><strong>How it goes live:</strong> adding it previews and saves a draft in this browser. Use <em>Preview draft</em> to see it on the site. Press <em>Publish site</em> to make it public for everyone; GitHub Pages may take about a minute to rebuild.</div>
+          </div>
+          <div class="panel">
+            <h2>Media in this chapter</h2>
+            <p class="muted">Preview or remove existing media here. To change its link, type or caption, use the Chapters tab’s media editor. Every item appears in that chapter’s gallery after publishing.</p>
+            <div id="ms-library"></div>
+          </div>
+        </section>
+
         <!-- Branding -->
         <section id="tab-brand" class="tab-pane">
 
           <div class="panel">
-            <h2>Site copy &amp; playful lines</h2>
-            <p class="muted">Every joke, label and button on the site. Change a line and it updates immediately.</p>
-            <div class="grid2">
-              <div class="field"><label>Curtain tagline</label><input id="ui-introTagline" class="input" type="text" /></div>
-              <div class="field"><label>Curtain button</label><input id="ui-introButton" class="input" type="text" /></div>
-              <div class="field"><label>Passcode title</label><input id="ui-gateTitle" class="input" type="text" /></div>
-              <div class="field"><label>Passcode button</label><input id="ui-gateButton" class="input" type="text" /></div>
-            </div>
-            <div class="field"><label>Passcode message</label><input id="ui-gateCopy" class="input" type="text" /></div>
-            <div class="field"><label>Wrong passcode message</label><input id="ui-gateError" class="input" type="text" /></div>
-            <div class="grid2">
-              <div class="field"><label>Hero button</label><input id="ui-heroCta" class="input" type="text" /></div>
-              <div class="field"><label>Hero skip button</label><input id="ui-heroNext" class="input" type="text" /></div>
-              <div class="field"><label>Section label: interactive</label><input id="ui-interactiveLabel" class="input" type="text" /></div>
-              <div class="field"><label>Section label: story</label><input id="ui-storyLabel" class="input" type="text" /></div>
-              <div class="field"><label>Gallery heading</label><input id="ui-galleryHeading" class="input" type="text" /></div>
-              <div class="field"><label>Gallery subtitle</label><input id="ui-gallerySub" class="input" type="text" /></div>
-              <div class="field"><label>Rail heading: timeline</label><input id="ui-timelineHeading" class="input" type="text" /></div>
-              <div class="field"><label>Section label: reflection</label><input id="ui-reflectionLabel" class="input" type="text" /></div>
-              <div class="field"><label>Facts heading</label><input id="ui-factsHeading" class="input" type="text" /></div>
-              <div class="field"><label>Next section heading</label><input id="ui-nextHeading" class="input" type="text" /></div>
-              <div class="field"><label>Previous button</label><input id="ui-prevLabel" class="input" type="text" /></div>
-              <div class="field"><label>Next button</label><input id="ui-nextLabel2" class="input" type="text" /></div>
-            </div>
+            <h2>Every line of site text</h2>
+            <p class="muted">Edit the opening, header, buttons, section labels, game instructions and other fixed wording. Chapter-specific writing lives in Chapters 1–24. Personalization tokens: <code>{{name}}</code>, <code>{{day}}</code>, <code>{{daynum}}</code>, <code>{{month}}</code> and <code>{{pages}}</code>.</p>
+            <div class="field"><label>Find a text setting</label><input id="site-copy-search" class="input" type="search" placeholder="Search labels, buttons, games…" /></div>
+            <div id="site-copy-editor"></div>
           </div>
           <div class="panel">
             <h2>Logo &amp; branding</h2>
@@ -132,25 +152,30 @@
               <div class="field">
                 <label>Recipient name</label>
                 <input id="g-recipientName" class="input" type="text" />
-                <p class="hint">Change this once and every chapter, headline, letter, footer and game updates. That is why the site works for anyone's birthday.</p>
+                <p class="hint">Change this once and every chapter, headline, footer and game updates. That is why the site works for anyone's birthday.</p>
               </div>
               <div class="field">
                 <label>Browser tab title</label>
                 <input id="g-siteTitle" class="input" type="text" />
               </div>
+              <div class="field">
+                <label>Search/share description</label>
+                <input id="g-siteDescription" class="input" type="text" />
+              </div>
             </div>
             <div class="field">
               <label>Footer line</label>
               <input id="g-footerText" class="input" type="text" />
+              <p class="hint">This is the smaller footer line. The footer heading is editable under Every line of site text.</p>
             </div>
           </div>
         </section>
 
-        <!-- Date / gate / letter -->
+        <!-- Date / gate -->
         <section id="tab-date" class="tab-pane">
           <div class="panel">
             <h2>One date controls the whole site</h2>
-            <p class="muted">Change the day here once — every headline, badge, letter line and countdown follows it.</p>
+            <p class="muted">Change the day here once — every headline, badge and countdown follows it.</p>
             <div class="grid3">
               <div class="field">
                 <label>Birthday day</label>
@@ -182,7 +207,7 @@
                 <label>Require passcode</label>
                 <select id="g-gateEnabled" class="select">
                   <option value="yes">Yes — ask for the passcode first</option>
-                  <option value="no">No — open the letter directly</option>
+                  <option value="no">No — open the site directly</option>
                 </select>
               </div>
             </div>
@@ -255,6 +280,16 @@
           <div class="panel">
             <h2>Import config.json</h2>
             <input id="import-file" type="file" accept="application/json" />
+          </div>
+          <div class="panel">
+            <h2>Advanced: edit the complete site config</h2>
+            <p class="muted">This JSON contains all chapter text, media URLs, module settings, and global options. Refresh before editing to include the latest draft, then validate and apply.</p>
+            <div class="media-studio-actions" style="margin-bottom:10px;">
+              <button class="btn outline" id="json-refresh" type="button">Refresh from controls</button>
+              <button class="btn green" id="json-apply" type="button">Validate &amp; apply JSON</button>
+            </div>
+            <textarea id="advanced-json" class="textarea" spellcheck="false" style="min-height:380px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.78rem;"></textarea>
+            <p id="json-status" class="status"></p>
           </div>
         </section>
       </div>

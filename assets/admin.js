@@ -32,6 +32,137 @@ const TYPES = [
 
 const $ = (id) => document.getElementById(id);
 
+const COPY_GROUPS = [
+  { title: 'Opening, header &amp; private door', fields: [
+    ['introTagline', 'Curtain tagline', 'One birthday. Twenty-four chapters. No self control.'],
+    ['introButton', 'Curtain button', 'Open the curtains'],
+    ['headerSubline', 'Header subtitle', 'Celebrating {{name}}'],
+    ['musicLabel', 'Music button', 'Music'],
+    ['musicPauseLabel', 'Music button while playing', 'Pause'],
+    ['saluteLabel', 'Fireworks button', 'Salute'],
+    ['gateEyebrow', 'Passcode eyebrow', 'Aik-Din • Private Celebration'],
+    ['gateTitle', 'Passcode title', 'Oi. Password.'],
+    ['gateCopy', 'Passcode message', 'Private party. Enter the passcode or go and think about what you have done.', 'textarea'],
+    ['gateInputPlaceholder', 'Passcode field hint', 'Enter passcode'],
+    ['gateButton', 'Passcode button', 'Let me in'],
+    ['gateError', 'Wrong passcode message', 'Wrong. Try again, genius.']
+  ]},
+  { title: 'Chapter layout & navigation', fields: [
+    ['heroDateLine', 'Date line below chapter title', '{{day}} of {{month}} — written for {{name}}.'],
+    ['heroCta', 'Hero button', 'Dive in ↓'],
+    ['heroNext', 'Hero skip button', 'Skip to next →'],
+    ['heroCountdownLabel', 'Countdown accessibility label', 'Countdown to the birthday'],
+    ['heroDaysLabel', 'Countdown: days', 'days'],
+    ['heroHoursLabel', 'Countdown: hours', 'hrs'],
+    ['heroMinutesLabel', 'Countdown: minutes', 'min'],
+    ['heroSecondsLabel', 'Countdown: seconds', 'sec'],
+    ['heroCountdownTail', 'Countdown ending', 'to the big day'],
+    ['interactiveLabel', 'Interactive section label', 'Play with this'],
+    ['storyLabel', 'Story section label', 'The story bit'],
+    ['galleryLabel', 'Gallery section label', 'Look at this'],
+    ['galleryHeading', 'Gallery heading', 'Cakes, photos and film'],
+    ['gallerySub', 'Gallery subtitle', 'Click any photo and it goes full screen. Yes, all of them.', 'textarea'],
+    ['timelineLabel', 'Timeline label', 'In order'],
+    ['timelineHeading', 'Timeline heading', 'How this happened'],
+    ['reflectionLabel', 'Reflection label', 'Serious bit'],
+    ['factsLabel', 'Facts label', 'Small details'],
+    ['factsHeading', 'Facts heading', 'Three things worth knowing'],
+    ['nextLabel', 'Next section label', 'Keep going'],
+    ['nextHeading', 'Next section heading', 'Next up'],
+    ['prevLabel', 'Previous button', '← Previous'],
+    ['nextLabel2', 'Next button', 'Next →'],
+    ['chapterAboutHeading', 'Chapter rail heading', 'This chapter'],
+    ['chapterWord', 'Chapter word', 'Chapter'],
+    ['mediaCountWord', 'Media count word', 'media'],
+    ['accentWord', 'Accent label', 'accent']
+  ]},
+  { title: 'Countdown, cake & ceremony', fields: [
+    ['countdownHeading', 'Countdown module heading', 'The Countdown To Your Chaos'],
+    ['countdownIntro', 'Countdown description', 'Time left until we are legally allowed to make this about you:'],
+    ['countdownToday', 'Birthday-day message', 'Today is Aik-Din — Happy Birthday {{name}}!'],
+    ['envelopeHeading', 'Royal scroll heading', 'Tap The Seal. Do Not Think About It.'],
+    ['envelopeScrollTitle', 'Scroll title', 'Official Aik-Din Royal Scroll'],
+    ['envelopeTapText', 'Scroll instruction', 'Click here to break the seal & unveil {{name}}’s royal proclamation!'],
+    ['envelopeRevealedText', 'Scroll reveal message', '✨ SEAL BROKEN! Hear ye! Today is officially proclaimed Aik-Din in celebration of {{name}}! ✨', 'textarea'],
+    ['cakeHeading', 'Cake ceremony heading', 'Ceremonial 5-Color Cake For {{name}}'],
+    ['cakeInstructions', 'Cake instruction', 'Tap each flame — or shout at them with the mic — until the cake gives in.', 'textarea'],
+    ['cakeTierLabel', 'Cake tier text', 'AIK-DIN ROYAL CAKE'],
+    ['cakeBlowButton', 'Blow candles button', '🌬️ Blow All Candles'],
+    ['cakeMicButton', 'Microphone button', '🎙️ Blow With Mic'],
+    ['cakeRelightButton', 'Relight button', '🔥 Relight'],
+    ['cakeWishMessage', 'Candles-out wish', '✨ Happy Birthday {{name}}! May every wish of Aik-Din come true! ✨', 'textarea']
+  ]},
+  { title: 'Games & interactive modules', fields: [
+    ['balloonGameHeading', 'Balloon game heading', 'Pop Everything. Regret Nothing.'],
+    ['balloonScoreLabel', 'Balloon score label', 'Score:'],
+    ['balloonTimeLabel', 'Balloon timer label', 'Time Left:'],
+    ['balloonStartButton', 'Balloon game button', '▶ Start 30s Balloon Challenge'],
+    ['memoryHeading', 'Memory game heading', 'Memory Match: Judge Yourself'],
+    ['memoryMovesLabel', 'Memory moves label', 'Moves:'],
+    ['memoryMatchedLabel', 'Memory pairs label', 'Matched:'],
+    ['memoryResetButton', 'Memory reset button', '🔄 Shuffle New Board'],
+    ['catcherHeading', 'Cake catcher heading', 'Arcade Game #3: Royal Cake & Gift Catcher'],
+    ['catcherInstructions', 'Cake catcher instructions', 'Move your mouse or finger inside the arena to catch cakes (🎂 +15) & gifts (🎁 +20) for {{name}}!'],
+    ['catcherScoreLabel', 'Cake catcher score', 'Score:'],
+    ['catcherTimeLabel', 'Cake catcher timer', 'Time:'],
+    ['catcherStartButton', 'Cake catcher button', '▶ Start Cake Catcher'],
+    ['wheelHeading', 'Wheel heading', 'Arcade Game #4: Spin The 5-Color Royal Wheel'],
+    ['wheelSpinButton', 'Wheel button', '🎡 Spin For {{name}}'],
+    ['quizHeading', 'Quiz heading', 'Arcade Game #5: The Aik-Din Celebration Quiz'],
+    ['quizProgress', 'Quiz progress label', 'Question {{current}} of {{total}}'],
+    ['quizPerfectHeading', 'Quiz finish heading', '🏆 Perfect Score: {{score}} / {{total}}!'],
+    ['quizPerfectCopy', 'Quiz finish message', 'You are an official Aik-Din Champion for {{name}}!'],
+    ['quizRestartButton', 'Quiz replay button', 'Play Again'],
+    ['candlesHeading', 'Candle game heading', 'Light Every Candle, {{name}}'],
+    ['candlesInstructions', 'Candle game instructions', 'You cannot lose this one. You can only be slow about it.'],
+    ['candlesLitLabel', 'Candles lit label', 'Lit:'],
+    ['candlesResetButton', 'Candle reset button', 'Reset {{total}} Candles'],
+    ['candleButtonLabel', 'Unlit candle button', '🕯️ #{{number}}'],
+    ['candleLitButtonLabel', 'Lit candle button', '🔥 LIT'],
+    ['vaultHeading', 'Gift boxes heading', 'Four Boxes. You Will Open All Four.'],
+    ['vaultClosedHint', 'Closed box hint', 'Tap to Unwrap Surprise'],
+    ['vaultOpenedHint', 'Opened box hint', '✨ Unwrapped! ✨'],
+    ['scrambleHeading', 'Word game heading', 'Arcade Game #7: Celebration Word Unscramble'],
+    ['scrambleInstructions', 'Word game instructions', 'Unscramble the birthday word below:'],
+    ['scramblePlaceholder', 'Word answer hint', 'Type answer...'],
+    ['scrambleCheckButton', 'Word check button', 'Check'],
+    ['scrambleNextButton', 'Next word button', 'Next Word'],
+    ['scrambleCorrect', 'Correct answer message', '🎉 Correct! Royal Genius!'],
+    ['scrambleRetry', 'Incorrect answer message', 'Try again! Check the hint above.'],
+    ['pianoHeading', 'Piano heading', 'Arcade Game #8: Aik-Din Royal Synthesizer'],
+    ['pianoInstructions', 'Piano instructions', 'Click the 5-color keys below or press keys 1–8 on your keyboard!'],
+    ['pianoAutoplayButton', 'Piano autoplay button', '🎶 Auto-Play Happy Birthday For {{name}}'],
+    ['blessingsHeading', 'Blessings heading', '✨ Click Any Of The {{pages}} Blessings To Illuminate'],
+    ['blessingIndexLabel', 'Blessing number label', 'WISH #{{number}}'],
+    ['guestbookHeading', 'Guestbook heading', '🥂 Aik-Din Tribute Wall For {{name}}'],
+    ['guestbookAuthorPlaceholder', 'Guestbook name hint', 'Your Title / Initials *'],
+    ['guestbookMessagePlaceholder', 'Guestbook wish hint', 'Write your birthday wish for {{name}}...'],
+    ['guestbookButton', 'Guestbook post button', 'Post Wish To Aik-Din Wall'],
+    ['finaleHeading', 'Finale heading', 'Launch The Grand 5-Color Finale Sky Show!'],
+    ['finaleInstructions', 'Finale description', 'Celebrate {{name}} with a multi-wave burst of Red, White, Green & Gold fireworks!'],
+    ['finaleButton', 'Finale button', '🎆 Launch Grand Aik-Din Sky Salute For {{name}}']
+  ]},
+  { title: 'Media & footer', fields: [
+    ['mediaDefaultTitle', 'Media title when blank', 'Aik-Din Celebration'],
+    ['mediaDefaultCaption', 'Media caption when blank', 'Exclusively for {{name}}'],
+    ['mediaZoomBadge', 'Photo zoom hint', '🔍 Click to Enlarge'],
+    ['lightboxCaption', 'Lightbox caption when blank', 'Aik-Din • {{name}}'],
+    ['lightboxCloseLabel', 'Lightbox close button accessibility text', 'Close photo'],
+    ['footerHeading', 'Footer heading', 'Aik-Din • A celebration in chapters']
+  ]}
+];
+const COPY_FIELDS = COPY_GROUPS.flatMap((g) => g.fields);
+const COPY_DEFAULTS = Object.fromEntries(COPY_FIELDS.map(([key, label, value]) => [key, value]));
+const MODULE_COPY_FIELDS = [
+  ['heading', 'Module heading'],
+  ['instructions', 'Instructions / supporting line'],
+  ['primaryButton', 'Primary button'],
+  ['secondaryButton', 'Secondary button'],
+  ['successMessage', 'Success message'],
+  ['failureMessage', 'Incorrect / alternate result message'],
+  ['placeholder', 'Input placeholder / hint']
+];
+
 function toast(msg) {
   const el = $('toast');
   el.textContent = msg;
@@ -49,33 +180,112 @@ function b64(str) {
   return btoa(unescape(encodeURIComponent(str)));
 }
 
-function detect(url) {
-  const u = String(url || '').trim();
-  if (!u) return { kind: 'img', label: 'IMAGE', cls: 'img' };
-  if (/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i.test(u)) {
-    const id = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i)[1];
-    return { kind: 'iframe', label: 'YOUTUBE', cls: 'vid', src: `https://www.youtube.com/embed/${id}?rel=0` };
-  }
-  const vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+function safePublicUrl(raw) {
+  const u = String(raw || '').trim();
+  if (!u) return '';
+  if (/^data:(image|video)\//i.test(u)) return u;
+  if (/^(assets\/|\.\/|\.\.\/|\/)/i.test(u)) return u;
+  try {
+    const parsed = new URL(u, window.location.href);
+    return ['http:', 'https:'].includes(parsed.protocol) ? u : '';
+  } catch { return ''; }
+}
+
+function detect(url, hint = 'auto') {
+  const u = safePublicUrl(url);
+  if (!u) return { kind: 'invalid', label: 'ADD A PUBLIC LINK', cls: 'img', src: '' };
+  const lower = u.toLowerCase();
+  const yt = u.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?[^#]*?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-z0-9_-]{6,})/i);
+  if (yt) return { kind: 'iframe', label: 'YOUTUBE', cls: 'vid', src: `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0&controls=1` };
+  const vm = lower.match(/(?:player\.)?vimeo\.com\/(?:video\/)?(\d+)/i);
   if (vm) return { kind: 'iframe', label: 'VIMEO', cls: 'vid', src: `https://player.vimeo.com/video/${vm[1]}` };
-  if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u) || /^data:video\//i.test(u)) return { kind: 'video', label: 'VIDEO', cls: 'vid', src: u };
-  return { kind: 'img', label: 'IMAGE', cls: 'img', src: u };
+  const drive = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([A-Za-z0-9_-]+)/i);
+  if (drive) return { kind: 'iframe', label: 'GOOGLE DRIVE', cls: 'vid', src: `https://drive.google.com/file/d/${drive[1]}/preview` };
+  if (hint === 'embed') return { kind: 'iframe', label: 'EMBED PLAYER', cls: 'vid', src: u };
+  if (hint === 'video') return { kind: 'video', label: 'VIDEO', cls: 'vid', src: u };
+  if (hint === 'image') return { kind: 'image', label: 'IMAGE', cls: 'img', src: u };
+  let path = lower;
+  try { path = new URL(u, window.location.href).pathname.toLowerCase(); } catch {}
+  if (/\.(mp4|webm|ogg|mov|m4v|m3u8)$/.test(path)) return { kind: 'video', label: 'VIDEO', cls: 'vid', src: u };
+  return { kind: 'image', label: 'IMAGE', cls: 'img', src: u };
+}
+
+function mediaPreviewHtml(url, hint = 'auto', title = 'Media preview') {
+  const d = detect(url, hint);
+  if (!url) return '<p class="tiny">Paste a public link to preview it here.</p>';
+  if (!d.src) return '<p class="status bad">That link is not a valid public HTTP/HTTPS URL.</p>';
+  if (d.kind === 'iframe') {
+    return `<iframe src="${esc(d.src)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+  }
+  if (d.kind === 'video') return `<video src="${esc(d.src)}" controls playsinline preload="metadata"></video>`;
+  return `<img src="${esc(d.src)}" alt="${esc(title)}" onerror="this.style.opacity=.3;this.alt='Preview unavailable — check that the link is public';" />`;
 }
 
 /* ---------------- load ---------------- */
+function normalizeConfig(config) {
+  const cfg = config && typeof config === 'object' ? config : {};
+  cfg.meta = cfg.meta || {};
+  cfg.ui = cfg.ui || {};
+  cfg.pages = Array.isArray(cfg.pages) ? cfg.pages : [];
+  Object.entries(COPY_DEFAULTS).forEach(([key, value]) => {
+    if (cfg.ui[key] == null || cfg.ui[key] === '') cfg.ui[key] = value;
+  });
+  cfg.pages.forEach((page) => {
+    page.media = Array.isArray(page.media) ? page.media : [];
+    page.media.forEach((item) => { if (!item.kind) item.kind = 'auto'; });
+  });
+  return cfg;
+}
+
 async function loadConfig() {
   const local = localStorage.getItem(STORAGE_KEY);
   if (local) {
-    try { return JSON.parse(local); } catch (e) { /* ignore */ }
+    try { return normalizeConfig(JSON.parse(local)); } catch (e) { /* ignore */ }
   }
   try {
     const res = await fetch(`data/config.json?t=${Date.now()}`);
-    if (res.ok) return await res.json();
+    if (res.ok) return normalizeConfig(await res.json());
   } catch (e) { /* offline */ }
-  return { meta: {}, pages: [] };
+  return normalizeConfig({ meta: {}, pages: [] });
 }
 
 /* ---------------- global bindings ---------------- */
+function renderSiteCopyEditor() {
+  const host = $('site-copy-editor');
+  if (!host) return;
+  const ui = state.ui || (state.ui = {});
+  host.innerHTML = COPY_GROUPS.map((group, gi) => `
+    <details class="copy-group" ${gi === 0 ? 'open' : ''}>
+      <summary>${group.title}</summary>
+      <div class="copy-grid">
+        ${group.fields.map(([key, label, fallback, type]) => {
+          const value = ui[key] == null || ui[key] === '' ? fallback : ui[key];
+          const field = type === 'textarea'
+            ? `<textarea class="textarea" data-site-copy="${key}" rows="2">${esc(value)}</textarea>`
+            : `<input class="input" data-site-copy="${key}" type="text" value="${esc(value)}" />`;
+          return `<div class="field copy-field" data-copy-search="${esc(`${key} ${label}`.toLowerCase())}"><label>${label}</label>${field}</div>`;
+        }).join('')}
+      </div>
+    </details>`).join('');
+  const search = $('site-copy-search');
+  if (search && !search.dataset.bound) {
+    search.dataset.bound = 'true';
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      host.querySelectorAll('.copy-group').forEach((group) => {
+        let visible = 0;
+        group.querySelectorAll('.copy-field').forEach((field) => {
+          const show = !query || field.dataset.copySearch.includes(query);
+          field.hidden = !show;
+          if (show) visible++;
+        });
+        group.hidden = Boolean(query) && !visible;
+        if (query && visible) group.open = true;
+      });
+    });
+  }
+}
+
 function bindGlobals() {
   const m = state.meta || (state.meta = {});
   const pal = m.palette || (m.palette = {});
@@ -85,10 +295,14 @@ function bindGlobals() {
 
   $('g-siteName').value = m.siteName || 'Aik-Din';
   $('g-logoWordmark').value = m.logoWordmark || 'Aik-Din';
-  $('g-logoUrl').value = m.logoUrl || 'assets/logo.svg';
-  $('logo-preview').src = m.logoUrl || 'assets/logo.svg';
+  const storedLogo = m.logoUrl || 'assets/logo.svg';
+  const logoInput = $('g-logoUrl');
+  logoInput.dataset.embedded = /^data:image\//i.test(storedLogo) ? 'true' : '';
+  logoInput.value = logoInput.dataset.embedded ? 'Uploaded image embedded in this draft' : storedLogo;
+  $('logo-preview').src = storedLogo;
   $('g-recipientName').value = m.recipientName || 'A---A';
   $('g-siteTitle').value = m.siteTitle || '';
+  $('g-siteDescription').value = m.siteDescription || '';
   $('g-footerText').value = m.footerText || '';
 
   $('g-birthdayDay').value = m.birthdayDay || 25;
@@ -113,31 +327,11 @@ function bindGlobals() {
 
   $('g-adminPin').value = m.adminPin || '1234';
 
-  const ui = state.ui || (state.ui = {});
-  const uiFields = {
-    'ui-introTagline': ui.introTagline,
-    'ui-introButton': ui.introButton,
-    'ui-gateTitle': ui.gateTitle,
-    'ui-gateCopy': ui.gateCopy,
-    'ui-gateButton': ui.gateButton,
-    'ui-gateError': ui.gateError,
-    'ui-heroCta': ui.heroCta,
-    'ui-heroNext': ui.heroNext,
-    'ui-interactiveLabel': ui.interactiveLabel,
-    'ui-storyLabel': ui.storyLabel,
-    'ui-galleryHeading': ui.galleryHeading,
-    'ui-gallerySub': ui.gallerySub,
-    'ui-timelineHeading': ui.timelineHeading,
-    'ui-reflectionLabel': ui.reflectionLabel,
-    'ui-factsHeading': ui.factsHeading,
-    'ui-nextHeading': ui.nextHeading,
-    'ui-prevLabel': ui.prevLabel,
-    'ui-nextLabel2': ui.nextLabel2
-  };
-  Object.entries(uiFields).forEach(([id, val]) => {
-    const el = $(id);
-    if (el) el.value = val || '';
+  state.ui = state.ui || {};
+  Object.entries(COPY_DEFAULTS).forEach(([key, value]) => {
+    if (state.ui[key] == null || state.ui[key] === '') state.ui[key] = value;
   });
+  renderSiteCopyEditor();
 
   const gh = JSON.parse(localStorage.getItem(GH_KEY) || '{}');
   $('gh-owner').value = gh.owner || 'A1InfinityNexus';
@@ -147,15 +341,20 @@ function bindGlobals() {
 
   buildSelector();
   renderPageEditor();
+  buildMediaChapterSelector();
+  renderMediaStudioLibrary();
+  refreshAdvancedJson();
 }
 
 function collectGlobals() {
   const m = state.meta || (state.meta = {});
   m.siteName = $('g-siteName').value.trim() || 'Aik-Din';
   m.logoWordmark = $('g-logoWordmark').value.trim() || m.siteName;
-  m.logoUrl = $('g-logoUrl').value.trim() || 'assets/logo.svg';
+  const logoInput = $('g-logoUrl');
+  if (logoInput.dataset.embedded !== 'true') m.logoUrl = logoInput.value.trim() || 'assets/logo.svg';
   m.recipientName = $('g-recipientName').value.trim() || 'A---A';
   m.siteTitle = $('g-siteTitle').value.trim();
+  m.siteDescription = $('g-siteDescription').value.trim();
   m.footerText = $('g-footerText').value.trim();
 
   const day = Math.max(1, Math.min(31, Number($('g-birthdayDay').value) || 25));
@@ -188,23 +387,25 @@ function collectGlobals() {
   m.adminPin = $('g-adminPin').value.trim() || '1234';
 
   const ui = state.ui || (state.ui = {});
-  [
-    'introTagline', 'introButton', 'gateTitle', 'gateCopy', 'gateButton', 'gateError',
-    'heroCta', 'heroNext', 'interactiveLabel', 'storyLabel', 'galleryHeading', 'gallerySub',
-    'timelineHeading', 'reflectionLabel', 'factsHeading', 'nextHeading', 'prevLabel', 'nextLabel2'
-  ].forEach((key) => {
-    const el = $('ui-' + key);
-    if (el) ui[key] = el.value;
+  COPY_FIELDS.forEach(([key, label, fallback]) => {
+    const field = document.querySelector(`[data-site-copy="${key}"]`);
+    if (field) ui[key] = field.value;
   });
 }
 
 /* ---------------- chapter editor ---------------- */
 function buildSelector() {
-  const sel = $('page-selector');
-  sel.innerHTML = state.pages
+  const options = state.pages
     .map((p, i) => `<option value="${i}">${String(i + 1).padStart(2, '0')} — ${esc(p.title || 'Untitled')}</option>`)
     .join('');
-  sel.value = String(pageIndex);
+  const sel = $('page-selector');
+  if (sel) { sel.innerHTML = options; sel.value = String(pageIndex); }
+  const mediaSel = $('ms-chapter');
+  if (mediaSel) { mediaSel.innerHTML = options; mediaSel.value = String(pageIndex); }
+}
+
+function buildMediaChapterSelector() {
+  buildSelector();
 }
 
 function renderPageEditor() {
@@ -257,8 +458,37 @@ function renderPageEditor() {
       <textarea id="pe-facts" class="textarea" style="min-height:90px;">${esc((page.funFacts || []).join('\n'))}</textarea>
     </div>
 
-    <div class="field">
-      <label>Media — paste any image, MP4/WebM, YouTube, Shorts or Vimeo link</label>
+    <div class="panel module-copy-panel" style="background:rgba(0,135,81,0.07);">
+      <h2 style="font-size:1.15rem;">Interactive module wording</h2>
+      <p class="tiny">Optional chapter-specific overrides for this game or interactive panel. Leave a field blank to use the wording in Text &amp; Branding.</p>
+      <div class="grid2">
+        ${MODULE_COPY_FIELDS.map(([key, label]) => `
+          <div class="field"><label>${label}</label>
+          ${['instructions', 'successMessage', 'failureMessage'].includes(key)
+            ? `<textarea class="textarea" rows="2" data-module-copy="${key}">${esc((page.moduleCopy || {})[key] || '')}</textarea>`
+            : `<input class="input" type="text" data-module-copy="${key}" value="${esc((page.moduleCopy || {})[key] || '')}" />`}
+          </div>`).join('')}
+      </div>
+    </div>
+    <div class="field module-data-field">
+      <label>Interactive game content JSON</label>
+      <textarea id="pe-moduleData" class="textarea" spellcheck="false" style="min-height:160px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.78rem;">${esc(JSON.stringify(page.moduleData || {}, null, 2))}</textarea>
+      <p class="hint">Optional structured content for this chapter’s wheel outcomes, quiz questions, word puzzles, gift boxes or blessing list. JSON is checked before it is applied. Leave empty to use built-in content. Use <code>{{name}}</code> for the recipient’s name.</p>
+      <details class="module-data-help"><summary>Show the supported formats</summary>
+        <pre>{
+  "quizQuestions": [{ "q": "Question?", "opts": ["Choice A", "Choice B"], "ans": 0 }],
+  "wordScramble": [{ "w": "BIRTHDAY", "h": "Your hint" }],
+  "memoryIcons": ["🎂", "👑", "🎁", "🎈"],
+  "wheelSlices": [{ "label": "GOLDEN YEAR", "bg": "#D4AF37", "fg": "#080808", "msg": "A wish for {{name}}" }],
+  "blessings": ["Good health", "More cake"],
+  "giftChests": [{ "color": "gold", "label": "Golden box", "title": "A surprise", "message": "For {{name}}" }]
+}</pre>
+      </details>
+      <p id="pe-moduleData-status" class="status"></p>
+    </div>
+
+    <div class="field" id="pe-media-section">
+      <label>Media — add any public image/video, MP4/WebM, YouTube, Vimeo or Google Drive link</label>
       <div id="pe-media"></div>
       <button class="btn green" id="pe-add-media" type="button">+ Add media item</button>
     </div>
@@ -289,57 +519,69 @@ function renderTimeline() {
   wrap.querySelectorAll('[data-tl-del]').forEach((el) => el.addEventListener('click', (e) => {
     state.pages[pageIndex].timeline.splice(Number(e.target.dataset.tlDel), 1);
     renderTimeline();
+    scheduleAutoSave();
   }));
 }
 
 function renderMedia() {
   const page = state.pages[pageIndex];
   const wrap = $('pe-media');
+  if (!wrap) return;
   wrap.innerHTML = page.media
     .map((m, i) => {
-      const d = detect(m.url);
-      let preview = '<p class="tiny">Paste a link to see a live preview.</p>';
-      if (m.url) {
-        if (d.kind === 'iframe') preview = `<iframe src="${esc(d.src)}" allowfullscreen></iframe>`;
-        else if (d.kind === 'video') preview = `<video src="${esc(d.src)}" controls preload="metadata"></video>`;
-        else preview = `<img src="${esc(d.src)}" alt="preview" onerror="this.style.opacity=.3" />`;
-      }
+      const d = detect(m.url, m.kind || 'auto');
       return `
       <div class="media-item">
         <div class="media-head">
-          <span class="badge ${d.cls}">${d.label}</span>
+          <span class="badge ${d.cls}">${esc(d.label)}</span>
           <button class="del-btn" data-media-del="${i}" type="button">Remove</button>
         </div>
-        <div class="field"><label>Link</label><input class="input" data-media-url="${i}" value="${esc(m.url)}" placeholder="https://…" /></div>
+        <div class="grid2">
+          <div class="field"><label>Public link</label><input class="input" data-media-url="${i}" value="${esc(m.url)}" placeholder="https://…" /></div>
+          <div class="field"><label>Link type</label><select class="select" data-media-kind="${i}">
+            <option value="auto" ${(m.kind || 'auto') === 'auto' ? 'selected' : ''}>Auto-detect</option>
+            <option value="image" ${m.kind === 'image' ? 'selected' : ''}>Image</option>
+            <option value="video" ${m.kind === 'video' ? 'selected' : ''}>Direct video</option>
+            <option value="embed" ${m.kind === 'embed' ? 'selected' : ''}>Embed player</option>
+          </select></div>
+        </div>
         <div class="grid2">
           <div class="field"><label>Title</label><input class="input" data-media-title="${i}" value="${esc(m.title)}" /></div>
           <div class="field"><label>Caption</label><input class="input" data-media-caption="${i}" value="${esc(m.caption)}" /></div>
         </div>
-        <div class="field"><label>Or upload a file</label><input type="file" data-media-file="${i}" accept="image/*,video/*" /></div>
-        <div class="media-preview">${preview}</div>
+        <div class="media-preview">${mediaPreviewHtml(m.url, m.kind || 'auto', m.title || 'Media preview')}</div>
+        <p class="tiny">Direct videos use an inline player with controls. YouTube, Vimeo and public Drive links use an embedded player. A public link is required for visitors to see it.</p>
       </div>`;
     })
     .join('');
 
   wrap.querySelectorAll('[data-media-url]').forEach((el) => el.addEventListener('input', (e) => {
     const i = Number(e.target.dataset.mediaUrl);
-    state.pages[pageIndex].media[i].url = e.target.value.trim();
-    const d = detect(e.target.value);
-    const item = e.target.closest('.media-item');
-    const badge = item.querySelector('.badge');
+    const item = state.pages[pageIndex].media[i];
+    item.url = e.target.value.trim();
+    const card = e.target.closest('.media-item');
+    const d = detect(item.url, item.kind || 'auto');
+    const badge = card.querySelector('.badge');
     badge.textContent = d.label;
     badge.className = `badge ${d.cls}`;
-    const slot = item.querySelector('.media-preview');
-    if (!e.target.value.trim()) slot.innerHTML = '<p class="tiny">Paste a link to see a live preview.</p>';
-    else if (d.kind === 'iframe') slot.innerHTML = `<iframe src="${esc(d.src)}" allowfullscreen></iframe>`;
-    else if (d.kind === 'video') slot.innerHTML = `<video src="${esc(d.src)}" controls preload="metadata"></video>`;
-    else slot.innerHTML = `<img src="${esc(d.src)}" alt="preview" onerror="this.style.opacity=.3" />`;
+    card.querySelector('.media-preview').innerHTML = mediaPreviewHtml(item.url, item.kind || 'auto', item.title || 'Media preview');
+    if (Number($('ms-chapter').value) === pageIndex) renderMediaStudioLibrary();
+  }));
+  wrap.querySelectorAll('[data-media-kind]').forEach((el) => el.addEventListener('change', (e) => {
+    const i = Number(e.target.dataset.mediaKind);
+    state.pages[pageIndex].media[i].kind = e.target.value;
+    renderMedia();
+    if (Number($('ms-chapter').value) === pageIndex) renderMediaStudioLibrary();
   }));
   wrap.querySelectorAll('[data-media-title]').forEach((el) => el.addEventListener('input', (e) => {
-    state.pages[pageIndex].media[Number(e.target.dataset.mediaTitle)].title = e.target.value;
+    const i = Number(e.target.dataset.mediaTitle);
+    state.pages[pageIndex].media[i].title = e.target.value;
+    if (Number($('ms-chapter').value) === pageIndex) renderMediaStudioLibrary();
   }));
   wrap.querySelectorAll('[data-media-caption]').forEach((el) => el.addEventListener('input', (e) => {
-    state.pages[pageIndex].media[Number(e.target.dataset.mediaCaption)].caption = e.target.value;
+    const i = Number(e.target.dataset.mediaCaption);
+    state.pages[pageIndex].media[i].caption = e.target.value;
+    if (Number($('ms-chapter').value) === pageIndex) renderMediaStudioLibrary();
   }));
   wrap.querySelectorAll('[data-media-file]').forEach((el) => el.addEventListener('change', (e) => {
     const file = e.target.files && e.target.files[0];
@@ -348,19 +590,43 @@ function renderMedia() {
     const reader = new FileReader();
     reader.onload = () => {
       state.pages[pageIndex].media[i].url = String(reader.result);
+      state.pages[pageIndex].media[i].kind = file.type.startsWith('video/') ? 'video' : 'image';
       renderMedia();
-      toast('File attached');
+      toast('File attached to local draft');
     };
     reader.readAsDataURL(file);
   }));
   wrap.querySelectorAll('[data-media-del]').forEach((el) => el.addEventListener('click', (e) => {
     state.pages[pageIndex].media.splice(Number(e.target.dataset.mediaDel), 1);
     renderMedia();
+    renderMediaStudioLibrary();
+    scheduleAutoSave();
   }));
 }
-
 function bindPageEditor() {
   const page = () => state.pages[pageIndex];
+  document.querySelectorAll('[data-module-copy]').forEach((el) => el.addEventListener('input', (e) => {
+    const pg = page();
+    pg.moduleCopy = pg.moduleCopy || {};
+    const key = e.target.dataset.moduleCopy;
+    if (e.target.value.trim()) pg.moduleCopy[key] = e.target.value;
+    else delete pg.moduleCopy[key];
+    if (!Object.keys(pg.moduleCopy).length) delete pg.moduleCopy;
+  }));
+  $('pe-moduleData').addEventListener('input', (e) => {
+    const status = $('pe-moduleData-status');
+    try {
+      const value = e.target.value.trim() ? JSON.parse(e.target.value) : {};
+      if (!value || Array.isArray(value) || typeof value !== 'object') throw new Error('Use a JSON object with named keys.');
+      if (Object.keys(value).length) page().moduleData = value;
+      else delete page().moduleData;
+      status.className = 'status ok';
+      status.textContent = 'Valid JSON — game content is in this chapter draft.';
+    } catch (err) {
+      status.className = 'status bad';
+      status.textContent = `Not applied yet: ${err.message}`;
+    }
+  });
   $('pe-type').addEventListener('change', (e) => { page().type = e.target.value; });
   $('pe-accent').addEventListener('change', (e) => { page().accent = e.target.value; });
   $('pe-badge').addEventListener('input', (e) => { page().badge = e.target.value; });
@@ -389,19 +655,206 @@ function bindPageEditor() {
     page().timeline = page().timeline || [];
     page().timeline.push(['New step', 'What happens']);
     renderTimeline();
+    scheduleAutoSave();
   });
   $('pe-add-media').addEventListener('click', () => {
-    page().media.push({ title: `Chapter ${pageIndex + 1} media`, caption: 'For A---A', url: '' });
+    page().media.push({ title: `Chapter ${pageIndex + 1} media`, caption: '', url: '', kind: 'auto' });
     renderMedia();
+    renderMediaStudioLibrary();
     toast('Media slot added');
+    scheduleAutoSave();
   });
 }
 
+/* ---------------- Media Studio ---------------- */
+function renderMediaStudioPreview() {
+  const url = $('ms-url').value.trim();
+  const kind = $('ms-kind').value || 'auto';
+  const title = $('ms-title').value.trim() || 'Media preview';
+  const d = detect(url, kind);
+  $('ms-preview').innerHTML = mediaPreviewHtml(url, kind, title);
+  const previewImage = $('ms-preview').querySelector('img');
+  const previewVideo = $('ms-preview').querySelector('video');
+  const mediaLoadError = () => {
+    const status = $('ms-status');
+    status.className = 'status bad';
+    status.textContent = 'Could not load this media. Check that the URL is public and direct (and that the host allows playback).';
+    $('ms-add').disabled = true;
+  };
+  if (previewImage) previewImage.addEventListener('error', mediaLoadError, { once: true });
+  if (previewVideo) previewVideo.addEventListener('error', mediaLoadError, { once: true });
+  const open = $('ms-open-link');
+  const safe = safePublicUrl(url);
+  if (safe && /^https?:\/\//i.test(safe)) {
+    open.href = safe;
+    open.hidden = false;
+  } else {
+    open.hidden = true;
+    open.removeAttribute('href');
+  }
+  $('ms-add').disabled = !safe;
+  const status = $('ms-status');
+  if (!url) {
+    status.className = 'status';
+    status.textContent = '';
+  } else if (!safe) {
+    status.className = 'status bad';
+    status.textContent = 'Use a public http:// or https:// link (or a site-relative assets/ path).';
+  } else if (d.kind === 'iframe') {
+    status.className = 'status ok';
+    status.textContent = `${d.label} player detected — preview and play it above.`;
+  } else if (d.kind === 'video') {
+    status.className = 'status ok';
+    status.textContent = 'Video detected — use the controls above to play it.';
+  } else {
+    status.className = 'status ok';
+    status.textContent = 'Image detected — it will open in the site’s full-screen photo viewer.';
+  }
+}
+
+function renderMediaStudioLibrary() {
+  const host = $('ms-library');
+  if (!host || !state || !state.pages.length) return;
+  const idx = Math.max(0, Math.min(state.pages.length - 1, Number($('ms-chapter')?.value ?? pageIndex)));
+  const page = state.pages[idx];
+  if (!page) { host.innerHTML = '<p class="muted">No chapter selected.</p>'; return; }
+  const items = page.media || [];
+  if (!items.length) {
+    host.innerHTML = '<p class="muted">No media in this chapter yet. Add a public link above.</p>';
+    return;
+  }
+  host.innerHTML = items.map((m, i) => {
+    const d = detect(m.url, m.kind || 'auto');
+    return `<article class="studio-media-item">
+      <div class="media-head"><span class="badge ${d.cls}">${esc(d.label)}</span><div class="media-studio-actions" style="margin:0;"><button class="btn outline" data-ms-edit="${i}" type="button">Edit details</button><button class="del-btn" data-ms-remove="${i}" type="button">Remove</button></div></div>
+      <strong>${esc(m.title || 'Untitled media')}</strong>
+      <p class="tiny">${esc(m.caption || m.url || 'No caption or link yet')}</p>
+      ${m.url ? `<details class="studio-preview"><summary>Preview / play</summary><div class="media-preview">${mediaPreviewHtml(m.url, m.kind || 'auto', m.title || 'Media preview')}</div></details>` : ''}
+    </article>`;
+  }).join('');
+  host.querySelectorAll('[data-ms-edit]').forEach((btn) => btn.addEventListener('click', (e) => {
+    const i = Number(e.currentTarget.dataset.msEdit);
+    pageIndex = idx;
+    $('page-selector').value = String(pageIndex);
+    $('ms-chapter').value = String(pageIndex);
+    renderPageEditor();
+    activateTab('tab-chapters');
+    const mediaSection = $('pe-media-section');
+    mediaSection?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => mediaSection?.querySelector(`[data-media-url="${i}"]`)?.focus(), 250);
+  }));
+  host.querySelectorAll('[data-ms-remove]').forEach((btn) => btn.addEventListener('click', (e) => {
+    const i = Number(e.currentTarget.dataset.msRemove);
+    page.media.splice(i, 1);
+    renderMediaStudioLibrary();
+    if (idx === pageIndex) renderPageEditor();
+    scheduleAutoSave();
+    toast('Removed from chapter draft');
+  }));
+}
+
+function bindMediaStudio() {
+  const chapterSelect = $('ms-chapter');
+  chapterSelect.addEventListener('change', (e) => {
+    pageIndex = Number(e.target.value);
+    $('page-selector').value = String(pageIndex);
+    renderPageEditor();
+    renderMediaStudioLibrary();
+  });
+  let previewTimer = null;
+  const updatePreview = () => {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(renderMediaStudioPreview, 240);
+  };
+  ['ms-url', 'ms-title', 'ms-caption'].forEach((id) => $(id).addEventListener('input', updatePreview));
+  $('ms-kind').addEventListener('change', renderMediaStudioPreview);
+  $('ms-add').addEventListener('click', () => {
+    const url = safePublicUrl($('ms-url').value);
+    if (!url) {
+      $('ms-status').className = 'status bad';
+      $('ms-status').textContent = 'Add a valid public link first.';
+      return;
+    }
+    const page = state.pages[pageIndex];
+    page.media = page.media || [];
+    page.media.push({
+      url,
+      kind: $('ms-kind').value || 'auto',
+      title: $('ms-title').value.trim() || `Chapter ${pageIndex + 1} media`,
+      caption: $('ms-caption').value.trim()
+    });
+    renderPageEditor();
+    renderMediaStudioLibrary();
+    scheduleAutoSave();
+    $('ms-url').value = '';
+    $('ms-title').value = '';
+    $('ms-caption').value = '';
+    renderMediaStudioPreview();
+    $('ms-status').className = 'status ok';
+    $('ms-status').textContent = `Added to Chapter ${pageIndex + 1}. Draft saved in this browser — preview or publish when ready.`;
+    toast(`Added to Chapter ${pageIndex + 1}`);
+  });
+  renderMediaStudioPreview();
+}
+
 /* ---------------- save / backup ---------------- */
+let draftTimer = null;
+function setDraftStatus(message, tone = '') {
+  const el = $('draft-status');
+  if (!el) return;
+  el.textContent = message;
+  el.className = `draft-status ${tone}`;
+}
+
+function refreshAdvancedJson() {
+  const editor = $('advanced-json');
+  if (!editor || !state || document.activeElement === editor) return;
+  editor.value = JSON.stringify(state, null, 2);
+}
+
+function scheduleAutoSave() {
+  if (!state) return;
+  setDraftStatus('Saving draft…', 'working');
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => {
+    try {
+      collectGlobals();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      refreshAdvancedJson();
+      setDraftStatus(`Draft saved in this browser at ${new Date().toLocaleTimeString()}. Publish to update the public site.`, 'saved');
+    } catch (err) {
+      setDraftStatus(`Could not save draft: ${err.message}`, 'error');
+    }
+  }, 450);
+}
+
+function applyAdvancedJson() {
+  const out = $('json-status');
+  try {
+    const parsed = JSON.parse($('advanced-json').value);
+    if (!parsed.meta || !Array.isArray(parsed.pages)) throw new Error('Config must contain meta and a pages array.');
+    if (parsed.pages.length !== 24) throw new Error('Aik-Din must keep all 24 chapters.');
+    state = normalizeConfig(parsed);
+    pageIndex = Math.min(pageIndex, Math.max(0, state.pages.length - 1));
+    bindGlobals();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    $('advanced-json').value = JSON.stringify(state, null, 2);
+    out.className = 'status ok';
+    out.textContent = 'Valid JSON applied and saved as a local draft. Preview it or publish when ready.';
+    setDraftStatus('Advanced JSON applied and saved locally. Publish to update the public site.', 'saved');
+    toast('Config applied');
+  } catch (err) {
+    out.className = 'status bad';
+    out.textContent = `Not applied: ${err.message}`;
+  }
+}
+
 function saveLocal() {
   collectGlobals();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  toast('Saved locally — preview the site');
+  refreshAdvancedJson();
+  setDraftStatus(`Draft saved in this browser at ${new Date().toLocaleTimeString()}. Publish to update the public site.`, 'saved');
+  toast('Draft saved — preview or publish');
 }
 
 function exportJson() {
@@ -416,6 +869,7 @@ function exportJson() {
 
 async function pushToGitHub() {
   collectGlobals();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   const owner = $('gh-owner').value.trim();
   const repo = $('gh-repo').value.trim();
   const branch = $('gh-branch').value.trim() || 'main';
@@ -424,7 +878,9 @@ async function pushToGitHub() {
 
   if (!owner || !repo || !token) {
     out.className = 'status bad';
-    out.textContent = 'Owner, repository and token are required.';
+    out.textContent = 'Add the GitHub owner, repository and a token with permission to update this repository.';
+    setDraftStatus('Draft saved locally. Add GitHub publishing details to make it public.', 'working');
+    activateTab('tab-publish');
     return;
   }
   localStorage.setItem(GH_KEY, JSON.stringify({ owner, repo, branch, token }));
@@ -435,6 +891,7 @@ async function pushToGitHub() {
   try {
     out.className = 'status working';
     out.textContent = 'Reading current file…';
+    setDraftStatus('Publishing your draft to GitHub…', 'working');
     let sha = null;
     const get = await fetch(`${url}?ref=${encodeURIComponent(branch)}`, { headers });
     if (get.ok) sha = (await get.json()).sha;
@@ -456,13 +913,21 @@ async function pushToGitHub() {
       throw new Error(err.message || `push failed (${put.status})`);
     }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    refreshAdvancedJson();
     const live = `https://${owner.toLowerCase()}.github.io/${repo}/`;
     out.className = 'status ok';
-    out.innerHTML = `Pushed. Live in about a minute: <a href="${live}" target="_blank" rel="noopener" style="color:#D4AF37">${live}</a>`;
+    out.innerHTML = `Config published to GitHub. Pages will update after its rebuild: <a href="${live}" target="_blank" rel="noopener" style="color:#D4AF37">${live}</a>`;
+    setDraftStatus('Published to GitHub. Public Pages site is rebuilding now.', 'saved');
   } catch (err) {
     out.className = 'status bad';
     out.textContent = `Failed: ${err.message}`;
+    setDraftStatus(`Publish failed: ${err.message}`, 'error');
   }
+}
+
+function activateTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.tab-pane').forEach((pane) => pane.classList.toggle('active', pane.id === tabId));
 }
 
 /* ---------------- boot ---------------- */
@@ -484,6 +949,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   bindGlobals();
+  setDraftStatus('Draft ready. Changes auto-save in this browser; publish to update the public site.', 'saved');
 
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -491,13 +957,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
       btn.classList.add('active');
       $(btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'tab-media') renderMediaStudioLibrary();
     });
   });
 
   $('page-selector').addEventListener('change', (e) => {
     pageIndex = Number(e.target.value);
+    $('ms-chapter').value = String(pageIndex);
     renderPageEditor();
+    renderMediaStudioLibrary();
   });
+  bindMediaStudio();
 
   $('logo-upload').addEventListener('change', (e) => {
     const file = e.target.files && e.target.files[0];
@@ -505,17 +975,35 @@ document.addEventListener('DOMContentLoaded', async () => {
     const reader = new FileReader();
     reader.onload = () => {
       state.meta.logoUrl = String(reader.result);
-      $('g-logoUrl').value = 'embedded (uploaded image)';
+      $('g-logoUrl').dataset.embedded = 'true';
+      $('g-logoUrl').value = 'Uploaded image embedded in this draft';
       $('logo-preview').src = String(reader.result);
-      toast('Logo attached — remember to save');
+      scheduleAutoSave();
+      toast('Logo attached to draft');
     };
     reader.readAsDataURL(file);
   });
 
-  $('g-logoUrl').addEventListener('input', (e) => { $('logo-preview').src = e.target.value; });
+  $('g-logoUrl').addEventListener('input', (e) => {
+    e.target.dataset.embedded = '';
+    $('logo-preview').src = e.target.value;
+  });
   $('btn-save').addEventListener('click', saveLocal);
   $('btn-export').addEventListener('click', exportJson);
   $('btn-push').addEventListener('click', pushToGitHub);
+  $('btn-publish-top').addEventListener('click', pushToGitHub);
+  $('json-refresh').addEventListener('click', () => { collectGlobals(); refreshAdvancedJson(); $('json-status').textContent = 'Current form values copied into the JSON editor.'; $('json-status').className = 'status ok'; });
+  $('json-apply').addEventListener('click', applyAdvancedJson);
+  document.addEventListener('input', (e) => {
+    if (!e.target.closest('.admin-content')) return;
+    if (e.target.id === 'advanced-json' || e.target.type === 'file' || e.target.type === 'password') return;
+    scheduleAutoSave();
+  });
+  document.addEventListener('change', (e) => {
+    if (!e.target.closest('.admin-content')) return;
+    if (e.target.id === 'advanced-json' || e.target.type === 'file' || e.target.type === 'password') return;
+    scheduleAutoSave();
+  });
   $('btn-reset').addEventListener('click', () => {
     if (!confirm('Discard the local draft and reload the published config?')) return;
     localStorage.removeItem(STORAGE_KEY);
@@ -528,11 +1016,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     reader.onload = () => {
       try {
         const parsed = JSON.parse(String(reader.result));
-        if (!parsed.meta || !Array.isArray(parsed.pages)) throw new Error('bad file');
-        state = parsed;
+        if (!parsed.meta || !Array.isArray(parsed.pages) || parsed.pages.length !== 24) throw new Error('bad file');
+        state = normalizeConfig(parsed);
         pageIndex = 0;
         bindGlobals();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        setDraftStatus('Imported config saved as a local draft. Publish to update the public site.', 'saved');
         toast('Imported');
       } catch (err) {
         alert('That file is not a valid config.json');
