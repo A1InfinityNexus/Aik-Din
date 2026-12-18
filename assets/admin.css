@@ -239,15 +239,11 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--c-green)
 .badge.vid { background: var(--c-red); color: #FFFFFF; }
 .media-preview { margin-top: 10px; }
 .media-preview img, .media-preview video { width: 100%; max-height: 320px; object-fit: contain; background: #080808; border-radius: 10px; border: 1px solid var(--line); }
-.media-preview iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; background: #080808; }
-.media-preview iframe.tiktok-preview { display: block; width: min(100%, 320px); aspect-ratio: 9 / 16; margin-inline: auto; }
 .del-btn { border: 1px solid rgba(217, 4, 41, 0.7); color: var(--c-red); background: transparent; border-radius: 999px; padding: 5px 12px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
 
 .btn:disabled { opacity:.45; cursor:not-allowed; transform:none; box-shadow:none; }
 .media-studio-preview { min-height:54px; display:grid; place-items:center; border:1px dashed var(--line); border-radius:12px; padding:10px; background:rgba(8, 8, 8,.24); }
 .media-studio-preview img, .media-studio-preview video { width:min(100%,760px); max-height:420px; object-fit:contain; border-radius:10px; border:1px solid var(--line); }
-.media-studio-preview iframe { width:min(100%,760px); aspect-ratio:16/9; border:0; border-radius:10px; background:#080808; }
-.media-studio-preview iframe.tiktok-preview { width:min(100%,320px); aspect-ratio:9/16; }
 .media-studio-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px; }
 .publish-note { margin-top:18px; padding:14px 16px; border:1px solid rgba(212,175,55,.35); border-radius:12px; color:rgba(255,255,255,.74); font-size:.8rem; background:rgba(212,175,55,.06); }
 .publish-note strong { color:var(--c-gold); }
