@@ -259,6 +259,16 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--c-green)
 .copy-group textarea.textarea { min-height:72px; }
 .module-copy-panel { margin:16px 0; }
 
+/* full-area floral editor */
+.floral-editor-panel { margin:18px 0; border-color:rgba(217,4,41,.32); background:rgba(217,4,41,.045); }
+.floral-edit-row { border:1px solid var(--line); border-radius:14px; padding:16px; margin:12px 0; background:rgba(8,8,8,.28); }
+.floral-edit-row .media-head strong { color:var(--c-gold); font-family:var(--font-serif); font-size:1.08rem; }
+.floral-edit-row .media-head label { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+.floral-admin-preview { height:240px; margin:12px 0; overflow:hidden; border:1px solid rgba(212,175,55,.32); border-radius:12px; background:#080808; transition:opacity .2s ease; }
+.floral-admin-preview img { display:block; width:100%; height:100%; object-fit:cover; }
+.floral-edit-row .btn { margin:2px 0 8px; }
+@media (max-width:640px) { .floral-admin-preview { height:180px; } }
+
 /* per-destination music manager */
 .music-track-list { display:grid; gap:14px; }
 .music-track-card { border:1px solid var(--line); border-radius:16px; padding:18px; background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012)); }

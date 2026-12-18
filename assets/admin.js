@@ -36,6 +36,20 @@ const TYPES = [
   ['finale', 'Fireworks finale']
 ];
 
+const FLORAL_IMAGES = Object.freeze([
+  'assets/img/florals/01-crimson.png',
+  'assets/img/florals/02-gold.png',
+  'assets/img/florals/03-botanical.png',
+  'assets/img/florals/04-roses.png',
+  'assets/img/florals/05-carnations.png',
+  'assets/img/florals/06-wisteria.png'
+]);
+const FLORAL_AREAS = Object.freeze([
+  ['hero', 'Hero right blank area', 0.94],
+  ['editorial', 'Story side rail — full height', 0.90],
+  ['gallery', 'Gallery right gaps', 0.78]
+]);
+
 const $ = (id) => document.getElementById(id);
 
 const COPY_GROUPS = [
@@ -301,6 +315,27 @@ function readMediaFile(file) {
 }
 
 /* ---------------- load ---------------- */
+function normalizeFlorals(page, pageIndex) {
+  const raw = page && page.florals && typeof page.florals === 'object' ? page.florals : {};
+  const normalized = {};
+  FLORAL_AREAS.forEach(([key, label, defaultOpacity], areaIndex) => {
+    const value = raw[key] && typeof raw[key] === 'object' ? raw[key] : {};
+    const fallback = FLORAL_IMAGES[(Math.max(0, Number(pageIndex) || 0) + areaIndex * 2) % FLORAL_IMAGES.length];
+    const candidate = String(value.image || '').trim();
+    const safe = /^data:(?!image\/)/i.test(candidate) ? '' : safePublicUrl(candidate);
+    const parsedOpacity = Number(value.opacity);
+    normalized[key] = {
+      enabled: value.enabled !== false,
+      image: safe || fallback,
+      opacity: value.opacity == null || value.opacity === '' || !Number.isFinite(parsedOpacity)
+        ? defaultOpacity
+        : Math.min(1, Math.max(0.05, parsedOpacity))
+    };
+  });
+  if (page) page.florals = normalized;
+  return normalized;
+}
+
 function normalizeConfig(config) {
   const cfg = config && typeof config === 'object' ? config : {};
   cfg.meta = cfg.meta || {};
@@ -317,7 +352,8 @@ function normalizeConfig(config) {
     if (cfg.ui[key] == null || cfg.ui[key] === '') cfg.ui[key] = value;
   });
   ['pianoHeading', 'pianoInstructions', 'pianoAutoplayButton', 'tiktokOpenLabel'].forEach((key) => delete cfg.ui[key]);
-  cfg.pages.forEach((page) => {
+  cfg.pages.forEach((page, index) => {
+    normalizeFlorals(page, index);
     // Legacy drafts cannot resurrect the rejected piano/Play-with-this screen.
     if (page.type === 'game-piano' || page.type === 'piano') page.type = 'gallery-page';
     page.media = Array.isArray(page.media) ? page.media : [];
@@ -535,6 +571,7 @@ function renderPageEditor() {
   if (!page) { $('page-editor').innerHTML = '<p class="muted">No chapters in config.</p>'; return; }
   page.media = page.media || [];
   page.paragraphs = page.paragraphs || [];
+  normalizeFlorals(page, pageIndex);
 
   $('page-editor').innerHTML = `
     <div class="grid2">
@@ -608,6 +645,12 @@ function renderPageEditor() {
       <p id="pe-moduleData-status" class="status"></p>
     </div>
 
+    <div class="panel floral-editor-panel">
+      <h2 style="font-size:1.15rem;">Full-area floral decorations</h2>
+      <p class="tiny">Fill the blank hero, full-height story rail and gallery gaps with different large transparent floral PNGs. Change the image, visibility or opacity per chapter, upload a replacement, or apply one design to all 24 chapters. The site background stays visible between stems and leaves.</p>
+      <div id="pe-florals"></div>
+    </div>
+
     <div class="field" id="pe-media-section">
       <label>Media — unlimited URL or upload items; images and direct MP4/WebM videos</label>
       <div id="pe-media"></div>
@@ -615,7 +658,93 @@ function renderPageEditor() {
     </div>
   `;
 
-  renderTimeline(); renderMedia(); bindPageEditor();
+  renderFlorals(); renderTimeline(); renderMedia(); bindPageEditor();
+}
+
+function renderFlorals() {
+  const page = state.pages[pageIndex];
+  const wrap = $('pe-florals');
+  if (!page || !wrap) return;
+  normalizeFlorals(page, pageIndex);
+  wrap.innerHTML = FLORAL_AREAS.map(([key, label], areaIndex) => {
+    const floral = page.florals[key];
+    const embedded = /^data:image\//i.test(floral.image);
+    return `<section class="floral-edit-row" data-floral-row="${key}" data-floral-index="${areaIndex}">
+      <div class="media-head">
+        <strong>${esc(label)}</strong>
+        <label class="tiny"><input type="checkbox" data-floral-enabled ${floral.enabled ? 'checked' : ''} /> Show</label>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Image URL or site-relative path</label>
+          <input class="input" type="text" data-floral-image value="${esc(embedded ? '' : floral.image)}" placeholder="${embedded ? 'Uploaded image embedded — paste a URL or choose a new file' : 'https://… or assets/img/florals/…'}" />
+        </div>
+        <div class="field"><label>Opacity (0.05–1)</label>
+          <input class="input" type="number" min="0.05" max="1" step="0.05" data-floral-opacity value="${Number(floral.opacity).toFixed(2)}" />
+        </div>
+      </div>
+      <div class="field"><label>Upload a replacement floral image</label>
+        <input class="input file-input" type="file" accept="image/*" data-floral-file />
+      </div>
+      <div class="floral-admin-preview" style="opacity:${Number(floral.opacity).toFixed(2)};${floral.enabled ? '' : 'display:none;'}"><img src="${esc(floral.image)}" alt="${esc(label)} preview" loading="lazy" /></div>
+      <button class="btn outline" type="button" data-floral-apply>Apply this design to all 24 chapters</button>
+      <p class="tiny">Uploads are embedded in the draft/config; browser-storage and GitHub file-size limits apply.</p>
+    </section>`;
+  }).join('');
+
+  wrap.querySelectorAll('[data-floral-row]').forEach((row) => {
+    const key = row.dataset.floralRow;
+    const areaIndex = Number(row.dataset.floralIndex);
+    const label = FLORAL_AREAS[areaIndex][1];
+    const fallback = FLORAL_IMAGES[(pageIndex + areaIndex * 2) % FLORAL_IMAGES.length];
+    const field = () => state.pages[pageIndex].florals[key];
+    const previewBox = row.querySelector('.floral-admin-preview');
+    const previewImage = previewBox.querySelector('img');
+    const imageInput = row.querySelector('[data-floral-image]');
+    const opacityInput = row.querySelector('[data-floral-opacity]');
+
+    imageInput.addEventListener('input', (event) => {
+      field().image = event.target.value.trim();
+      previewImage.src = field().image || fallback;
+    });
+    opacityInput.addEventListener('input', (event) => {
+      const value = Number(event.target.value);
+      if (!Number.isFinite(value)) return;
+      field().opacity = Math.min(1, Math.max(0.05, value));
+      previewBox.style.opacity = String(field().opacity);
+    });
+    opacityInput.addEventListener('change', () => { opacityInput.value = Number(field().opacity).toFixed(2); });
+    row.querySelector('[data-floral-enabled]').addEventListener('change', (event) => {
+      field().enabled = event.target.checked;
+      previewBox.style.display = field().enabled ? '' : 'none';
+    });
+    row.querySelector('[data-floral-file]').addEventListener('change', async (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (mediaFileKind(file) !== 'image') { toast('Choose an image file for floral decor'); return; }
+      const ownerIndex = pageIndex;
+      try {
+        const image = await readMediaFile(file);
+        const owner = state.pages[ownerIndex];
+        normalizeFlorals(owner, ownerIndex);
+        owner.florals[key].image = image;
+        if (pageIndex === ownerIndex) renderFlorals();
+        scheduleAutoSave();
+        toast('Floral image updated');
+      } catch (error) {
+        toast(error.message || 'Could not read that image');
+      }
+    });
+    row.querySelector('[data-floral-apply]').addEventListener('click', () => {
+      const snapshot = { ...field(), image: field().image || fallback };
+      if (!confirm(`Apply ${label} to all 24 chapters?`)) return;
+      state.pages.forEach((item, index) => {
+        normalizeFlorals(item, index);
+        item.florals[key] = { ...snapshot };
+      });
+      scheduleAutoSave();
+      toast(`Applied ${label} to all 24 chapters`);
+    });
+  });
 }
 
 function renderTimeline() {

@@ -156,6 +156,43 @@ function moduleHtml(page, field, globalKey, fallback = '') {
   return escapeHtml(moduleCopy(page, field, globalKey, fallback));
 }
 
+const FLORAL_IMAGES = Object.freeze([
+  'assets/img/florals/01-crimson.png',
+  'assets/img/florals/02-gold.png',
+  'assets/img/florals/03-botanical.png',
+  'assets/img/florals/04-roses.png',
+  'assets/img/florals/05-carnations.png',
+  'assets/img/florals/06-wisteria.png'
+]);
+const FLORAL_AREA_KEYS = Object.freeze(['hero', 'editorial', 'gallery']);
+const FLORAL_DEFAULT_OPACITY = Object.freeze({ hero: 0.94, editorial: 0.90, gallery: 0.78 });
+
+function floralFor(page, area, pageIndex) {
+  const areaIndex = Math.max(0, FLORAL_AREA_KEYS.indexOf(area));
+  const fallbackImage = FLORAL_IMAGES[(Math.max(0, Number(pageIndex) || 0) + areaIndex * 2) % FLORAL_IMAGES.length];
+  const raw = page && page.florals && page.florals[area] && typeof page.florals[area] === 'object'
+    ? page.florals[area]
+    : {};
+  const candidate = String(raw.image || '').trim();
+  const image = /^data:(?!image\/)/i.test(candidate) ? '' : safeMediaUrl(candidate);
+  const parsedOpacity = Number(raw.opacity);
+  const defaultOpacity = FLORAL_DEFAULT_OPACITY[area] ?? 0.70;
+  const opacity = raw.opacity == null || raw.opacity === '' || !Number.isFinite(parsedOpacity)
+    ? defaultOpacity
+    : Math.min(1, Math.max(0.05, parsedOpacity));
+  return {
+    enabled: raw.enabled !== false,
+    image: image || fallbackImage,
+    opacity
+  };
+}
+
+function floralPanelHtml(page, area, pageIndex, className) {
+  const floral = floralFor(page, area, pageIndex);
+  if (!floral.enabled || !floral.image) return '';
+  return `<div class="floral-panel ${esc(className)}" data-floral-area="${esc(area)}" style="opacity:${floral.opacity.toFixed(2)};" aria-hidden="true"><img src="${esc(floral.image)}" alt="" loading="lazy" decoding="async" /></div>`;
+}
+
 /* ============================================================================
    2. Admin-assigned public/uploaded HTML audio + original Web Audio fallback
    Empty rows use the synthesized instrumentals; balloon/arcade effects stay separate.
@@ -1027,7 +1064,7 @@ function initLightbox() {
 /* ============================================================================
    6. Five-column photo grid + five-at-a-time, direct-video-only carousel
    ============================================================================ */
-function renderMediaGridHTML(mediaItems = []) {
+function renderMediaGridHTML(mediaItems = [], page = null, pageIndex = 0) {
   const photos = [];
   const videos = [];
   mediaItems.forEach((item) => {
@@ -1064,10 +1101,7 @@ function renderMediaGridHTML(mediaItems = []) {
   }).join('');
 
   return `<div class="media-layout ${photos.length ? 'has-photos' : ''} ${videos.length ? 'has-videos' : ''}">
-    <div class="gallery-flowers" aria-hidden="true">
-      <img class="gallery-flower gallery-flower-upper" src="assets/img/flowers-crimson.png" alt="" loading="lazy" />
-      <img class="gallery-flower gallery-flower-lower" src="assets/img/flowers-gold.png" alt="" loading="lazy" />
-    </div>
+    ${floralPanelHtml(page, 'gallery', pageIndex, 'gallery-floral-panel')}
     ${photos.length ? `<section class="photo-column" aria-label="${esc(siteCopy('photoGalleryHeading', 'Birthday photos'))}">
       <div class="media-section-heading"><h3>${esc(siteCopy('photoGalleryHeading', 'Birthday photos'))}</h3></div>
       <div class="photo-grid">${photoCards}</div>
@@ -1625,6 +1659,7 @@ function renderPage(pageNum) {
     <article class="chapter">
 
       <header class="page-hero">
+        ${floralPanelHtml(page, 'hero', currentPageNum - 1, 'hero-floral-panel')}
         <span class="eyebrow-pill">${esc(page.badge || `Chapter ${currentPageNum} of ${total}`)}</span>
         <h1 class="page-main-title">
           ${esc(page.title)}
@@ -1674,6 +1709,7 @@ function renderPage(pageNum) {
           </div>
 
           <aside class="editorial-rail">
+            ${floralPanelHtml(page, 'editorial', currentPageNum - 1, 'editorial-floral-panel')}
             ${(page.timeline && page.timeline.length) ? `<div class="rail-card">
               <h3>${esc(ui.timelineHeading || 'Timeline')}</h3>
               <div class="chapter-timeline">
@@ -1689,7 +1725,6 @@ function renderPage(pageNum) {
               </div>
               <p class="tiny" style="margin-top:12px;">${esc(page.subtitle)}</p>
             </div>
-            <img class="editorial-flower ${page.timeline && page.timeline.length ? 'editorial-flower-compact' : ''}" src="assets/img/flowers-${currentPageNum % 2 ? 'crimson' : 'gold'}.png" alt="" aria-hidden="true" loading="lazy" />
           </aside>
         </div>
       </section>
@@ -1698,7 +1733,7 @@ function renderPage(pageNum) {
         <span class="section-kicker">${esc(ui.galleryLabel || 'Gallery')}</span>
         <h2 class="block-heading">${esc(ui.galleryHeading || 'Birthday photos & videos')}</h2>
         <p class="page-main-subtitle" style="margin-bottom:0;">${esc(ui.gallerySub || 'Photos open full screen. Use the outside arrows to browse videos without opening a new page.')}</p>
-        ${renderMediaGridHTML(page.media || [])}
+        ${renderMediaGridHTML(page.media || [], page, currentPageNum - 1)}
       </section>
 
       <section class="page-section">

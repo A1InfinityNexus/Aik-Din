@@ -34,7 +34,7 @@
     "birthdayDate": "2026-12-25T00:00:00",
     "footerText": "Aik-Din • Now stop reading and go eat cake, {{name}}",
     "siteDescription": "Aik-Din — a birthday celebration in 24 chapters, made for {{name}}.",
-    "contentRevision": 3
+    "contentRevision": 4
   },
   "music": {
     "main": {
@@ -289,6 +289,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "Why This Thing Exists",
         "p": [
@@ -399,6 +416,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "A Short Note On Ceremony",
         "p": [
@@ -504,6 +538,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Being Genuinely Good",
         "p": [
@@ -609,6 +660,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "The Physics Of A Wish",
         "p": [
@@ -791,6 +859,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "A Defence Of Excess",
         "p": [
@@ -896,6 +981,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "The Case For Short Cuts",
         "p": [
@@ -1006,6 +1108,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Pointless Joy",
         "p": [
@@ -1136,6 +1255,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "Why Volume One Is Brighter",
         "p": [
@@ -1246,6 +1382,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "A Small Life Lesson, Buried",
         "p": [
@@ -1369,6 +1522,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "The Arithmetic Of Affection",
         "p": [
@@ -1474,6 +1644,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "Reflexes And Consequences",
         "p": [
@@ -1584,6 +1771,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "The Value Of A Breather",
         "p": [
@@ -1694,6 +1898,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Asking The Universe",
         "p": [
@@ -1828,6 +2049,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "Late Evening Is The Best Evening",
         "p": [
@@ -1933,6 +2171,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Being Tested",
         "p": [
@@ -2112,6 +2367,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "Why Late Photos Are Better",
         "p": [
@@ -2240,6 +2512,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Completing Things",
         "p": [
@@ -2348,6 +2637,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "The Softest Part Of The Day",
         "p": [
@@ -2453,6 +2759,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Being Stuck",
         "p": [
@@ -2621,6 +2944,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "A Closing Argument",
         "p": [
@@ -2731,6 +3071,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Opening Things Slowly",
         "p": [
@@ -2869,6 +3226,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "Why Specific Is Better",
         "p": [
@@ -3002,6 +3376,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Leaving A Mark",
         "p": [
@@ -3129,6 +3520,23 @@
           "poster": "assets/videos/birthday-08.jpg"
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "One Last Thing",
         "p": [
