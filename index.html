@@ -31,29 +31,51 @@
   <canvas id="balloons-canvas"></canvas>
   <canvas id="fireworks-canvas"></canvas>
 
-  <!-- Step 1: passcode -->
-  <div id="site-private-gate" class="lightbox-modal" role="dialog" aria-modal="true">
+  <!-- Step 1: passcode + birthday RGB-style keyboard -->
+  <div id="site-private-gate" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="gate-card">
-      <img data-logo src="assets/logo.svg" alt="Aik-Din logo" />
-      <p id="gate-eyebrow" class="gate-eyebrow">Aik-Din • Private Celebration</p>
-      <h2 class="gate-title">Oi. Password.</h2>
-      <p id="gate-copy" class="gate-copy">Private party. Enter the passcode or go and think about what you have done.</p>
-      <form id="site-gate-form">
-        <input id="site-gate-input" type="password" class="gate-input" placeholder="Enter passcode" autocomplete="off" required />
-        <p id="site-gate-error" class="gate-error"></p>
-        <button id="site-gate-submit" type="submit" class="btn-action">Let me in</button>
-      </form>
+      <div class="gate-brand">
+        <img data-logo src="assets/logo.svg" alt="Aik-Din logo" />
+        <p id="gate-eyebrow" class="gate-eyebrow">Aik-Din • Private Celebration</p>
+        <h2 id="gate-title" class="gate-title">Oi. Password.</h2>
+        <p id="gate-copy" class="gate-copy">Private party. Enter the passcode or go and think about what you have done.</p>
+      </div>
+      <div class="gate-access-layout">
+        <section class="gate-keyboard-panel" aria-labelledby="gate-keyboard-title">
+          <div class="gate-keyboard-heading">
+            <div>
+              <span class="gate-keyboard-kicker">HAPPY BIRTHDAY · ACCESS</span>
+              <h3 id="gate-keyboard-title">Birthday RGB Keyboard</h3>
+            </div>
+            <span class="gate-rgb-indicator" aria-hidden="true"></span>
+          </div>
+          <div id="gate-keyboard" class="gate-keyboard"></div>
+          <p id="gate-keyboard-hint" class="gate-keyboard-hint">A–Z + numpad · use the keys or type physically</p>
+        </section>
+        <section class="gate-login-panel" aria-label="Password entry">
+          <form id="site-gate-form">
+            <label class="sr-only" for="site-gate-input">Website password</label>
+            <input id="site-gate-input" type="password" class="gate-input" placeholder="Enter passcode" autocomplete="off" spellcheck="false" aria-describedby="site-gate-error" required />
+            <p id="site-gate-error" class="gate-error" role="alert"></p>
+            <button id="site-gate-submit" type="submit" class="btn-action">Let me in</button>
+          </form>
+          <p class="gate-login-note">After entry, quiet Main music and the current page’s birthday music can play together.</p>
+        </section>
+      </div>
     </div>
   </div>
 
-  <!-- Full-screen image viewer -->
-  <div id="image-lightbox" class="lightbox-modal" role="dialog" aria-modal="true">
+  <!-- Centered photo viewer: intentionally no filename or caption. -->
+  <div id="image-lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button id="lightbox-close-btn" type="button" class="lightbox-close" aria-label="Close">✕</button>
-    <img id="lightbox-img" class="lightbox-img" src="" alt="Full view" />
-    <p id="lightbox-caption" class="lightbox-caption"></p>
+    <div class="lightbox-shell">
+      <button id="lightbox-prev-btn" type="button" class="lightbox-nav lightbox-prev" aria-label="Previous photo">‹</button>
+      <img id="lightbox-img" class="lightbox-img" alt="" />
+      <button id="lightbox-next-btn" type="button" class="lightbox-nav lightbox-next" aria-label="Next photo">›</button>
+    </div>
   </div>
 
-  <!-- Header: logo + a few controls. No page numbers. No admin link. -->
+  <!-- Header: only logo, Music and Salute. No page numbers or Admin link. -->
   <header class="site-header">
     <div class="header-inner">
       <a href="#page-1" id="brand-home-link" class="brand-logo">
@@ -64,11 +86,21 @@
         </span>
       </a>
       <div class="header-actions">
-        <button id="btn-music-toggle" type="button" class="ghost-btn">Music</button>
+        <button id="btn-music-toggle" type="button" class="ghost-btn" aria-pressed="false">Music</button>
         <button id="btn-fireworks-burst" type="button" class="ghost-btn solid">Salute</button>
       </div>
     </div>
   </header>
+
+  <!-- Separate shared-main control; the header still contains only logo/Music/Salute. -->
+  <aside class="main-music-control" aria-label="Shared main music control">
+    <div class="main-music-copy">
+      <strong id="main-music-label">Shared main · quiet</strong>
+      <small id="chapter-music-name">Chapter tune ready</small>
+      <small id="music-credit" class="music-credit" hidden></small>
+    </div>
+    <button id="btn-main-music-toggle" type="button" class="ghost-btn" aria-pressed="false">Play main</button>
+  </aside>
 
   <main id="page-stage"></main>
 

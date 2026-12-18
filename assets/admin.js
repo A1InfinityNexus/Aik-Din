@@ -39,12 +39,17 @@ const COPY_GROUPS = [
     ['headerSubline', 'Header subtitle', 'Celebrating {{name}}'],
     ['musicLabel', 'Music button', 'Music'],
     ['musicPauseLabel', 'Music button while playing', 'Pause'],
+    ['mainMusicLabel', 'Shared main control label', 'Shared main · quiet'],
+    ['mainMusicPlayLabel', 'Shared main play button', 'Play main'],
+    ['mainMusicPauseLabel', 'Shared main pause button', 'Pause main'],
     ['saluteLabel', 'Fireworks button', 'Salute'],
     ['gateEyebrow', 'Passcode eyebrow', 'Aik-Din • Private Celebration'],
     ['gateTitle', 'Passcode title', 'Oi. Password.'],
     ['gateCopy', 'Passcode message', 'Private party. Enter the passcode or go and think about what you have done.', 'textarea'],
     ['gateInputPlaceholder', 'Passcode field hint', 'Enter passcode'],
     ['gateButton', 'Passcode button', 'Let me in'],
+    ['gateKeyboardTitle', 'Login keyboard heading', 'Birthday RGB Keyboard'],
+    ['gateKeyboardHint', 'Login keyboard hint', 'A–Z + numpad · use the keys or type physically'],
     ['gateError', 'Wrong passcode message', 'Wrong. Try again, genius.']
   ]},
   { title: 'Chapter layout & navigation', fields: [
@@ -97,10 +102,11 @@ const COPY_GROUPS = [
     ['balloonScoreLabel', 'Balloon score label', 'Score:'],
     ['balloonTimeLabel', 'Balloon timer label', 'Time Left:'],
     ['balloonStartButton', 'Balloon game button', '▶ Start 30s Balloon Challenge'],
-    ['memoryHeading', 'Memory game heading', 'Memory Match: Judge Yourself'],
+    ['memoryHeading', 'Memory game heading', 'Memory Match: {{name}}’s Letters'],
+    ['memoryInstructions', 'Memory game instructions', 'Tap one card to reveal its letter, then tap another to find the match.', 'textarea'],
     ['memoryMovesLabel', 'Memory moves label', 'Moves:'],
     ['memoryMatchedLabel', 'Memory pairs label', 'Matched:'],
-    ['memoryResetButton', 'Memory reset button', '🔄 Shuffle New Board'],
+    ['memoryResetButton', 'Memory reset button', '🔄 Shuffle Letter Cards'],
     ['catcherHeading', 'Cake catcher heading', 'Arcade Game #3: Royal Cake & Gift Catcher'],
     ['catcherInstructions', 'Cake catcher instructions', 'Move your mouse or finger inside the arena to catch cakes (🎂 +15) & gifts (🎁 +20) for {{name}}!'],
     ['catcherScoreLabel', 'Cake catcher score', 'Score:'],
@@ -146,8 +152,11 @@ const COPY_GROUPS = [
     ['mediaDefaultTitle', 'Media title when blank', 'Aik-Din Celebration'],
     ['mediaDefaultCaption', 'Media caption when blank', 'Exclusively for {{name}}'],
     ['mediaZoomBadge', 'Photo zoom hint', '🔍 Click to Enlarge'],
-    ['lightboxCaption', 'Lightbox caption when blank', 'Aik-Din • {{name}}'],
+    ['videoColumnLabel', 'Video column accessibility label', 'Videos'],
+    ['tiktokOpenLabel', 'Short TikTok link button', 'Open TikTok ↗'],
     ['lightboxCloseLabel', 'Lightbox close button accessibility text', 'Close photo'],
+    ['lightboxPrevLabel', 'Lightbox previous button accessibility text', 'Previous photo'],
+    ['lightboxNextLabel', 'Lightbox next button accessibility text', 'Next photo'],
     ['footerHeading', 'Footer heading', 'Aik-Din • A celebration in chapters']
   ]}
 ];
@@ -191,6 +200,48 @@ function safePublicUrl(raw) {
   } catch { return ''; }
 }
 
+function safeMusicUrl(raw) {
+  const url = String(raw || '').trim();
+  if (!url) return '';
+  if (/^data:audio\//i.test(url)) return url;
+  if (/^(assets\/|\.\/|\.\.\/|\/)/i.test(url)) return url;
+  try {
+    const parsed = new URL(url, window.location.href);
+    return ['http:', 'https:'].includes(parsed.protocol) ? url : '';
+  } catch { return ''; }
+}
+
+function musicFileKind(file) {
+  const name = String(file && file.name || '');
+  const type = String(file && file.type || '');
+  if (type.startsWith('audio/') || /\.(mp3|wav|ogg|oga|m4a|aac|flac|opus|weba)$/i.test(name)) return 'audio';
+  return '';
+}
+
+function normalizedAudioDataUrl(value, file) {
+  const url = String(value || '');
+  if (/^data:audio\//i.test(url)) return url;
+  const type = String(file && file.type || '').split(';')[0].toLowerCase();
+  const extension = String(file && file.name || '').split('.').pop().toLowerCase();
+  const mimeByExtension = {
+    mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg',
+    m4a: 'audio/mp4', aac: 'audio/aac', flac: 'audio/flac', opus: 'audio/ogg', weba: 'audio/webm'
+  };
+  const mime = type.startsWith('audio/') ? type : (mimeByExtension[extension] || 'audio/mpeg');
+  const comma = url.indexOf(',');
+  if (!/^data:/i.test(url) || comma < 0) throw new Error('The browser did not return a readable audio data URL.');
+  const encoding = /;base64/i.test(url.slice(5, comma)) ? ';base64' : '';
+  return `data:${mime}${encoding},${url.slice(comma + 1)}`;
+}
+
+function normalizeMusicTrack(value) {
+  const track = typeof value === 'string' ? { url: value } : (value && typeof value === 'object' ? { ...value } : {});
+  track.name = String(track.name || '');
+  track.url = String(track.url || '');
+  track.source = /^data:audio\//i.test(track.url) ? 'upload' : (track.url ? 'url' : 'synth');
+  return track;
+}
+
 function detect(url, hint = 'auto') {
   const u = safePublicUrl(url);
   if (!u) return { kind: 'invalid', label: 'ADD A PUBLIC LINK', cls: 'img', src: '' };
@@ -201,6 +252,11 @@ function detect(url, hint = 'auto') {
   if (vm) return { kind: 'iframe', label: 'VIMEO', cls: 'vid', src: `https://player.vimeo.com/video/${vm[1]}` };
   const drive = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([A-Za-z0-9_-]+)/i);
   if (drive) return { kind: 'iframe', label: 'GOOGLE DRIVE', cls: 'vid', src: `https://drive.google.com/file/d/${drive[1]}/preview` };
+  const tiktok = u.match(/tiktok\.com\/(?:@[^/]+\/video\/|embed(?:\/v2)?\/)([0-9]+)/i);
+  if (tiktok) return { kind: 'iframe', label: 'TIKTOK', cls: 'vid', src: `https://www.tiktok.com/embed/v2/${tiktok[1]}` };
+  if (/^https?:\/\/(?:vm|vt)\.tiktok\.com\//i.test(u)) return { kind: 'external', label: 'TIKTOK LINK', cls: 'vid', src: u };
+  if (/^data:video\//i.test(u)) return { kind: 'video', label: 'UPLOADED VIDEO', cls: 'vid', src: u };
+  if (/^data:image\//i.test(u)) return { kind: 'image', label: 'UPLOADED IMAGE', cls: 'img', src: u };
   if (hint === 'embed') return { kind: 'iframe', label: 'EMBED PLAYER', cls: 'vid', src: u };
   if (hint === 'video') return { kind: 'video', label: 'VIDEO', cls: 'vid', src: u };
   if (hint === 'image') return { kind: 'image', label: 'IMAGE', cls: 'img', src: u };
@@ -215,10 +271,28 @@ function mediaPreviewHtml(url, hint = 'auto', title = 'Media preview') {
   if (!url) return '<p class="tiny">Paste a public link to preview it here.</p>';
   if (!d.src) return '<p class="status bad">That link is not a valid public HTTP/HTTPS URL.</p>';
   if (d.kind === 'iframe') {
-    return `<iframe src="${esc(d.src)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+    return `<iframe class="media-iframe${d.label === 'TIKTOK' ? ' tiktok-preview' : ''}" src="${esc(d.src)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   }
+  if (d.kind === 'external') return `<a class="btn outline" href="${esc(d.src)}" target="_blank" rel="noopener noreferrer">Open TikTok in a new tab</a>`;
   if (d.kind === 'video') return `<video src="${esc(d.src)}" controls playsinline preload="metadata"></video>`;
   return `<img src="${esc(d.src)}" alt="${esc(title)}" onerror="this.style.opacity=.3;this.alt='Preview unavailable — check that the link is public';" />`;
+}
+
+function mediaFileKind(file) {
+  const name = String(file && file.name || '');
+  const type = String(file && file.type || '');
+  if (type.startsWith('video/') || /\.(mp4|webm|ogg|mov|m4v)$/i.test(name)) return 'video';
+  if (type.startsWith('image/') || /\.(avif|bmp|gif|jpe?g|png|svg|webp)$/i.test(name)) return 'image';
+  return '';
+}
+
+function readMediaFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error || new Error('Could not read this file.'));
+    reader.readAsDataURL(file);
+  });
 }
 
 /* ---------------- load ---------------- */
@@ -227,6 +301,13 @@ function normalizeConfig(config) {
   cfg.meta = cfg.meta || {};
   cfg.ui = cfg.ui || {};
   cfg.pages = Array.isArray(cfg.pages) ? cfg.pages : [];
+  const rawMusic = cfg.music && typeof cfg.music === 'object' ? cfg.music : {};
+  const rawChapters = Array.isArray(rawMusic.chapters) ? rawMusic.chapters : [];
+  cfg.music = {
+    ...rawMusic,
+    main: normalizeMusicTrack(rawMusic.main),
+    chapters: cfg.pages.map((page, index) => normalizeMusicTrack(rawChapters[index] ?? page.music))
+  };
   Object.entries(COPY_DEFAULTS).forEach(([key, value]) => {
     if (cfg.ui[key] == null || cfg.ui[key] === '') cfg.ui[key] = value;
   });
@@ -247,6 +328,18 @@ async function loadConfig() {
     if (res.ok) return normalizeConfig(await res.json());
   } catch (e) { /* offline */ }
   return normalizeConfig({ meta: {}, pages: [] });
+}
+
+const ADMIN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function adminDateParts(value) {
+  const match = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+  return { year, month, day, monthName: ADMIN_MONTHS[month - 1], iso: `${match[1]}-${match[2]}-${match[3]}` };
 }
 
 /* ---------------- global bindings ---------------- */
@@ -305,9 +398,10 @@ function bindGlobals() {
   $('g-siteDescription').value = m.siteDescription || '';
   $('g-footerText').value = m.footerText || '';
 
-  $('g-birthdayDay').value = m.birthdayDay || 25;
-  $('g-birthdayMonth').value = m.birthdayMonth || 'December';
-  $('g-year').value = m.birthdayDate ? Number(String(m.birthdayDate).slice(0, 4)) : new Date().getFullYear();
+  const fallbackMonth = Math.max(0, ADMIN_MONTHS.indexOf(m.birthdayMonth || 'December')) + 1;
+  const fallbackDate = `${new Date().getFullYear()}-${String(fallbackMonth).padStart(2, '0')}-${String(Number(m.birthdayDay) || 25).padStart(2, '0')}`;
+  const selectedDate = adminDateParts(m.birthdayDate) || adminDateParts(fallbackDate);
+  $('g-birthdayDate').value = selectedDate ? selectedDate.iso : '';
 
   $('g-gatePin').value = gate.accessPin || '2026';
   $('g-gateEnabled').value = gate.enabled ? 'yes' : 'no';
@@ -318,6 +412,7 @@ function bindGlobals() {
   $('g-balloonsSpeed').value = bal.speed || 0.9;
   $('g-animEnabled').checked = anim.enabled !== false;
   $('g-animIntensity').value = anim.intensity || 'rich';
+  $('g-musicEnabled').checked = m.musicEnabled !== false;
 
   $('c-red').value = pal.red || '#D90429';
   $('c-black').value = pal.black || '#080808';
@@ -332,6 +427,8 @@ function bindGlobals() {
     if (state.ui[key] == null || state.ui[key] === '') state.ui[key] = value;
   });
   renderSiteCopyEditor();
+  renderMusicManager();
+  bindMusicManager();
 
   const gh = JSON.parse(localStorage.getItem(GH_KEY) || '{}');
   $('gh-owner').value = gh.owner || 'A1InfinityNexus';
@@ -357,15 +454,12 @@ function collectGlobals() {
   m.siteDescription = $('g-siteDescription').value.trim();
   m.footerText = $('g-footerText').value.trim();
 
-  const day = Math.max(1, Math.min(31, Number($('g-birthdayDay').value) || 25));
-  const month = $('g-birthdayMonth').value || 'December';
-  const year = Number($('g-year').value) || new Date().getFullYear();
-  const mIdx = new Date(`${month} 1, ${year}`).getMonth();
-  const pad = (n) => String(n).padStart(2, '0');
-
-  m.birthdayDay = day;
-  m.birthdayMonth = month;
-  m.birthdayDate = `${year}-${pad(mIdx + 1)}-${pad(day)}T00:00:00`;
+  const fallbackMonth = Math.max(0, ADMIN_MONTHS.indexOf(m.birthdayMonth || 'December')) + 1;
+  const fallbackDate = `${new Date().getFullYear()}-${String(fallbackMonth).padStart(2, '0')}-${String(Number(m.birthdayDay) || 25).padStart(2, '0')}`;
+  const chosenDate = adminDateParts($('g-birthdayDate').value) || adminDateParts(m.birthdayDate) || adminDateParts(fallbackDate) || adminDateParts('2026-12-25');
+  m.birthdayDay = chosenDate.day;
+  m.birthdayMonth = chosenDate.monthName;
+  m.birthdayDate = `${chosenDate.iso}T00:00:00`;
 
   m.privateSiteGate = { enabled: $('g-gateEnabled').value === 'yes', accessPin: $('g-gatePin').value.trim() || '2026' };
 
@@ -376,6 +470,7 @@ function collectGlobals() {
     speed: Math.max(0.4, Math.min(3, Number($('g-balloonsSpeed').value) || 0.9))
   };
   m.animations = { enabled: $('g-animEnabled').checked, intensity: $('g-animIntensity').value };
+  m.musicEnabled = $('g-musicEnabled').checked;
 
   m.palette = {
     red: $('c-red').value,
@@ -391,6 +486,7 @@ function collectGlobals() {
     const field = document.querySelector(`[data-site-copy="${key}"]`);
     if (field) ui[key] = field.value;
   });
+  collectMusicTracks();
 }
 
 /* ---------------- chapter editor ---------------- */
@@ -471,14 +567,13 @@ function renderPageEditor() {
       </div>
     </div>
     <div class="field module-data-field">
-      <label>Interactive game content JSON</label>
+      <label>Interactive game content JSON (memory letters come automatically from Admin recipient name)</label>
       <textarea id="pe-moduleData" class="textarea" spellcheck="false" style="min-height:160px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.78rem;">${esc(JSON.stringify(page.moduleData || {}, null, 2))}</textarea>
       <p class="hint">Optional structured content for this chapter’s wheel outcomes, quiz questions, word puzzles, gift boxes or blessing list. JSON is checked before it is applied. Leave empty to use built-in content. Use <code>{{name}}</code> for the recipient’s name.</p>
       <details class="module-data-help"><summary>Show the supported formats</summary>
         <pre>{
   "quizQuestions": [{ "q": "Question?", "opts": ["Choice A", "Choice B"], "ans": 0 }],
   "wordScramble": [{ "w": "BIRTHDAY", "h": "Your hint" }],
-  "memoryIcons": ["🎂", "👑", "🎁", "🎈"],
   "wheelSlices": [{ "label": "GOLDEN YEAR", "bg": "#D4AF37", "fg": "#080808", "msg": "A wish for {{name}}" }],
   "blessings": ["Good health", "More cake"],
   "giftChests": [{ "color": "gold", "label": "Golden box", "title": "A surprise", "message": "For {{name}}" }]
@@ -488,7 +583,7 @@ function renderPageEditor() {
     </div>
 
     <div class="field" id="pe-media-section">
-      <label>Media — add any public image/video, MP4/WebM, YouTube, Vimeo or Google Drive link</label>
+      <label>Media — unlimited URL or upload items; images, MP4/WebM, YouTube, Vimeo, TikTok and Google Drive</label>
       <div id="pe-media"></div>
       <button class="btn green" id="pe-add-media" type="button">+ Add media item</button>
     </div>
@@ -537,7 +632,7 @@ function renderMedia() {
           <button class="del-btn" data-media-del="${i}" type="button">Remove</button>
         </div>
         <div class="grid2">
-          <div class="field"><label>Public link</label><input class="input" data-media-url="${i}" value="${esc(m.url)}" placeholder="https://…" /></div>
+          <div class="field"><label>Public link</label><input class="input" data-media-url="${i}" value="${esc(/^data:(image|video)\//i.test(m.url || '') ? 'Uploaded file embedded — paste a URL or choose a new file to replace it' : m.url)}" placeholder="https://…" /></div>
           <div class="field"><label>Link type</label><select class="select" data-media-kind="${i}">
             <option value="auto" ${(m.kind || 'auto') === 'auto' ? 'selected' : ''}>Auto-detect</option>
             <option value="image" ${m.kind === 'image' ? 'selected' : ''}>Image</option>
@@ -545,12 +640,16 @@ function renderMedia() {
             <option value="embed" ${m.kind === 'embed' ? 'selected' : ''}>Embed player</option>
           </select></div>
         </div>
+        <div class="field">
+          <label>Replace with an uploaded image / video</label>
+          <input class="input file-input" type="file" data-media-file="${i}" accept="image/*,video/*,.mp4,.webm,.ogg,.mov,.m4v" />
+        </div>
         <div class="grid2">
-          <div class="field"><label>Title</label><input class="input" data-media-title="${i}" value="${esc(m.title)}" /></div>
-          <div class="field"><label>Caption</label><input class="input" data-media-caption="${i}" value="${esc(m.caption)}" /></div>
+          <div class="field"><label>Title / accessible name</label><input class="input" data-media-title="${i}" value="${esc(m.title)}" /></div>
+          <div class="field"><label>Internal caption (not shown in the viewer)</label><input class="input" data-media-caption="${i}" value="${esc(m.caption)}" /></div>
         </div>
         <div class="media-preview">${mediaPreviewHtml(m.url, m.kind || 'auto', m.title || 'Media preview')}</div>
-        <p class="tiny">Direct videos use an inline player with controls. YouTube, Vimeo and public Drive links use an embedded player. A public link is required for visitors to see it.</p>
+        <p class="tiny">Direct uploads/videos use an inline player. YouTube, Vimeo, TikTok and public Drive links use embedded players. Short TikTok links open in a new tab. Public URLs must be accessible to visitors.</p>
       </div>`;
     })
     .join('');
@@ -583,18 +682,24 @@ function renderMedia() {
     state.pages[pageIndex].media[i].caption = e.target.value;
     if (Number($('ms-chapter').value) === pageIndex) renderMediaStudioLibrary();
   }));
-  wrap.querySelectorAll('[data-media-file]').forEach((el) => el.addEventListener('change', (e) => {
+  wrap.querySelectorAll('[data-media-file]').forEach((el) => el.addEventListener('change', async (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
-    const i = Number(e.target.dataset.mediaFile);
-    const reader = new FileReader();
-    reader.onload = () => {
-      state.pages[pageIndex].media[i].url = String(reader.result);
-      state.pages[pageIndex].media[i].kind = file.type.startsWith('video/') ? 'video' : 'image';
-      renderMedia();
+    const kind = mediaFileKind(file);
+    if (!kind) { toast('Choose an image or video file'); return; }
+    const ownerIndex = pageIndex;
+    const item = state.pages[ownerIndex].media[Number(e.target.dataset.mediaFile)];
+    try {
+      item.url = await readMediaFile(file);
+      item.kind = kind;
+      if (!item.title) item.title = file.name;
+      if (pageIndex === ownerIndex) renderMedia();
+      if (Number($('ms-chapter').value) === ownerIndex) renderMediaStudioLibrary();
+      scheduleAutoSave();
       toast('File attached to local draft');
-    };
-    reader.readAsDataURL(file);
+    } catch (err) {
+      toast(`Upload failed: ${err.message}`);
+    }
   }));
   wrap.querySelectorAll('[data-media-del]').forEach((el) => el.addEventListener('click', (e) => {
     state.pages[pageIndex].media.splice(Number(e.target.dataset.mediaDel), 1);
@@ -630,7 +735,7 @@ function bindPageEditor() {
   $('pe-type').addEventListener('change', (e) => { page().type = e.target.value; });
   $('pe-accent').addEventListener('change', (e) => { page().accent = e.target.value; });
   $('pe-badge').addEventListener('input', (e) => { page().badge = e.target.value; });
-  $('pe-title').addEventListener('input', (e) => { page().title = e.target.value; buildSelector(); });
+  $('pe-title').addEventListener('input', (e) => { page().title = e.target.value; buildSelector(); refreshMusicManagerTitles(); });
   $('pe-subtitle').addEventListener('input', (e) => { page().subtitle = e.target.value; });
   $('pe-storyTitle').addEventListener('input', (e) => { page().storyTitle = e.target.value; });
   $('pe-paragraphs').addEventListener('input', (e) => {
@@ -706,9 +811,12 @@ function renderMediaStudioPreview() {
   } else if (d.kind === 'video') {
     status.className = 'status ok';
     status.textContent = 'Video detected — use the controls above to play it.';
+  } else if (d.kind === 'external') {
+    status.className = 'status ok';
+    status.textContent = 'TikTok short link detected — visitors will open it in a new tab. Use the full /video/ URL for an embedded player.';
   } else {
     status.className = 'status ok';
-    status.textContent = 'Image detected — it will open in the site’s full-screen photo viewer.';
+    status.textContent = 'Image detected — it will open in the site’s centered photo viewer.';
   }
 }
 
@@ -728,7 +836,7 @@ function renderMediaStudioLibrary() {
     return `<article class="studio-media-item">
       <div class="media-head"><span class="badge ${d.cls}">${esc(d.label)}</span><div class="media-studio-actions" style="margin:0;"><button class="btn outline" data-ms-edit="${i}" type="button">Edit details</button><button class="del-btn" data-ms-remove="${i}" type="button">Remove</button></div></div>
       <strong>${esc(m.title || 'Untitled media')}</strong>
-      <p class="tiny">${esc(m.caption || m.url || 'No caption or link yet')}</p>
+      <p class="tiny">${esc(m.caption || (/^data:(image|video)\//i.test(m.url || '') ? 'Uploaded file embedded in this draft' : m.url) || 'No caption or link yet')}</p>
       ${m.url ? `<details class="studio-preview"><summary>Preview / play</summary><div class="media-preview">${mediaPreviewHtml(m.url, m.kind || 'auto', m.title || 'Media preview')}</div></details>` : ''}
     </article>`;
   }).join('');
@@ -740,7 +848,7 @@ function renderMediaStudioLibrary() {
     renderPageEditor();
     activateTab('tab-chapters');
     const mediaSection = $('pe-media-section');
-    mediaSection?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    mediaSection?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     setTimeout(() => mediaSection?.querySelector(`[data-media-url="${i}"]`)?.focus(), 250);
   }));
   host.querySelectorAll('[data-ms-remove]').forEach((btn) => btn.addEventListener('click', (e) => {
@@ -794,7 +902,284 @@ function bindMediaStudio() {
     $('ms-status').textContent = `Added to Chapter ${pageIndex + 1}. Draft saved in this browser — preview or publish when ready.`;
     toast(`Added to Chapter ${pageIndex + 1}`);
   });
+
+  const fileInput = $('ms-files');
+  const fileButton = $('ms-add-files');
+  fileInput.addEventListener('change', () => {
+    const count = fileInput.files ? fileInput.files.length : 0;
+    fileButton.disabled = count === 0;
+    $('ms-status').className = 'status';
+    $('ms-status').textContent = count ? `${count} file${count === 1 ? '' : 's'} ready to add — no item-count limit.` : '';
+  });
+  fileButton.addEventListener('click', async () => {
+    const files = Array.from(fileInput.files || []);
+    if (!files.length) return;
+    const ownerIndex = Number(chapterSelect.value);
+    const page = state.pages[ownerIndex];
+    page.media = page.media || [];
+    let added = 0;
+    fileButton.disabled = true;
+    fileInput.disabled = true;
+    try {
+      for (const file of files) {
+        const kind = mediaFileKind(file);
+        if (!kind) throw new Error(`${file.name}: choose an image or video file.`);
+        $('ms-status').className = 'status working';
+        $('ms-status').textContent = `Reading file ${added + 1} of ${files.length}: ${file.name}`;
+        const url = await readMediaFile(file);
+        page.media.push({ url, kind, title: file.name, caption: '' });
+        added++;
+      }
+      if (pageIndex === ownerIndex) renderPageEditor();
+      renderMediaStudioLibrary();
+      scheduleAutoSave();
+      $('ms-status').className = 'status ok';
+      $('ms-status').textContent = `Added ${added} upload${added === 1 ? '' : 's'} to Chapter ${ownerIndex + 1}. No item-count cap was applied.`;
+      toast(`Added ${added} file${added === 1 ? '' : 's'} to Chapter ${ownerIndex + 1}`);
+      fileInput.value = '';
+    } catch (err) {
+      if (added) {
+        if (pageIndex === ownerIndex) renderPageEditor();
+        renderMediaStudioLibrary();
+        scheduleAutoSave();
+      }
+      $('ms-status').className = 'status bad';
+      $('ms-status').textContent = `${err.message}${added ? ` ${added} earlier file${added === 1 ? ' was' : 's were'} kept in the draft.` : ''}`;
+    } finally {
+      fileInput.disabled = false;
+      fileButton.disabled = !fileInput.files || fileInput.files.length === 0;
+    }
+  });
   renderMediaStudioPreview();
+}
+
+/* ---------------- Music manager ---------------- */
+function currentMusicTrack(card) {
+  if (!card || !state || !state.music) return null;
+  if (card.dataset.musicScope === 'main') return state.music.main;
+  return state.music.chapters[Number(card.dataset.musicIndex)] || null;
+}
+
+function clearMusicMetadata(track) {
+  ['credit', 'license', 'licenseUrl', 'sourcePage', 'fileName'].forEach((key) => delete track[key]);
+}
+
+function musicSourceHtml(track) {
+  if (!track.url) return 'No audio file assigned · the original synthesized fallback will play.';
+  if (/^data:audio\//i.test(track.url)) {
+    return `Uploaded audio · ${esc(track.fileName || 'embedded file')} · saved inside this draft/config.`;
+  }
+  const credit = [track.credit, track.license].filter(Boolean).map(esc).join(' · ');
+  const source = /^https?:\/\//i.test(track.sourcePage || '')
+    ? ` <a href="${esc(track.sourcePage)}" target="_blank" rel="noopener noreferrer">Source &amp; license</a>`
+    : '';
+  return `${credit || 'Public audio URL'}${source}`;
+}
+
+function musicPreviewHtml(track) {
+  if (!track.url) return '<p class="tiny">No file assigned. The synthesized fallback is ready.</p>';
+  const url = safeMusicUrl(track.url);
+  if (!url) return '<p class="status bad">Enter a valid public HTTP/HTTPS audio URL, a site-relative audio path, or upload a file.</p>';
+  const label = track.name || 'Assigned music';
+  return `<audio data-music-preview-audio class="music-audio-preview" controls preload="none" src="${esc(url)}" aria-label="Preview ${esc(label)}">Your browser does not support audio playback.</audio>`;
+}
+
+function musicCardHtml(scope, index, page) {
+  const track = scope === 'main' ? state.music.main : state.music.chapters[index];
+  const key = scope === 'main' ? 'main' : String(index + 1);
+  const embedded = /^data:audio\//i.test(track.url || '');
+  const hasAudio = Boolean(safeMusicUrl(track.url));
+  const eyebrow = scope === 'main' ? 'SHARED MAIN' : `PAGE ${String(index + 1).padStart(2, '0')}`;
+  const title = scope === 'main' ? 'Independent background music' : (page.title || `Chapter ${index + 1}`);
+  const badge = embedded ? 'UPLOADED AUDIO' : (hasAudio ? 'PUBLIC AUDIO URL' : (track.url ? 'CHECK URL' : 'SYNTH FALLBACK'));
+  return `<article class="music-track-card" data-music-track data-music-scope="${scope}" data-music-index="${index}">
+    <div class="music-track-head">
+      <div><span class="music-page-number">${eyebrow}</span><h3>${esc(title)}</h3></div>
+      <span class="badge music-state${hasAudio ? ' assigned' : ''}" data-music-badge>${badge}</span>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="music-name-${key}">Music name</label>
+        <input id="music-name-${key}" class="input" type="text" data-music-name value="${esc(track.name)}" placeholder="e.g. Birthday acoustic guitar" />
+      </div>
+      <div class="field">
+        <label for="music-url-${key}">Public music URL</label>
+        <input id="music-url-${key}" class="input" type="text" inputmode="url" data-music-url data-embedded="${embedded ? 'true' : 'false'}" value="${esc(embedded ? '' : track.url)}" placeholder="${embedded ? 'Uploaded file embedded — paste a URL to replace it' : 'https://example.com/birthday-music.mp3'}" autocomplete="url" />
+      </div>
+    </div>
+    <div class="music-upload-row">
+      <div class="field">
+        <label for="music-file-${key}">Or upload replacement music</label>
+        <input id="music-file-${key}" class="input file-input" type="file" data-music-file accept="audio/*,.mp3,.wav,.ogg,.oga,.m4a,.aac,.flac,.opus,.weba" />
+      </div>
+      <button class="btn outline music-clear" type="button" data-music-clear ${!track.url && !track.name ? 'disabled' : ''}>Clear &amp; use fallback</button>
+    </div>
+    <div class="music-preview" data-music-preview>${musicPreviewHtml(track)}</div>
+    <p class="tiny music-source" data-music-source>${musicSourceHtml(track)}</p>
+    <p class="status" data-music-card-status role="status" aria-live="polite"></p>
+  </article>`;
+}
+
+function refreshMusicManagerTitles() {
+  if (!state) return;
+  document.querySelectorAll('[data-music-track][data-music-scope="chapter"]').forEach((card) => {
+    const index = Number(card.dataset.musicIndex);
+    const page = state.pages[index];
+    const heading = card.querySelector('h3');
+    if (page && heading) heading.textContent = page.title || `Chapter ${index + 1}`;
+  });
+}
+
+function renderMusicManager() {
+  const host = $('music-track-list');
+  if (!host || !state) return;
+  const rawMusic = state.music && typeof state.music === 'object' ? state.music : {};
+  const rawChapters = Array.isArray(rawMusic.chapters) ? rawMusic.chapters : [];
+  state.music = {
+    ...rawMusic,
+    main: normalizeMusicTrack(rawMusic.main),
+    chapters: state.pages.map((page, index) => normalizeMusicTrack(rawChapters[index] ?? page.music))
+  };
+  host.innerHTML = [
+    musicCardHtml('main', -1, null),
+    ...state.pages.map((page, index) => musicCardHtml('chapter', index, page))
+  ].join('');
+}
+
+function setMusicMessage(card, message, tone = '', validation = false) {
+  const status = card.querySelector('[data-music-card-status]');
+  if (!status) return;
+  status.className = `status ${tone}`.trim();
+  status.textContent = message;
+  status.dataset.validation = validation ? 'true' : 'false';
+}
+
+function refreshMusicCard(card, syncInputs = false) {
+  const track = currentMusicTrack(card);
+  if (!track) return;
+  const embedded = /^data:audio\//i.test(track.url || '');
+  const nameInput = card.querySelector('[data-music-name]');
+  const urlInput = card.querySelector('[data-music-url]');
+  if (syncInputs) {
+    nameInput.value = track.name;
+    urlInput.value = embedded ? '' : track.url;
+    urlInput.placeholder = embedded ? 'Uploaded file embedded — paste a URL to replace it' : 'https://example.com/birthday-music.mp3';
+  }
+  urlInput.dataset.embedded = embedded ? 'true' : 'false';
+  const badge = card.querySelector('[data-music-badge]');
+  const hasAudio = Boolean(safeMusicUrl(track.url));
+  badge.textContent = embedded ? 'UPLOADED AUDIO' : (hasAudio ? 'PUBLIC AUDIO URL' : (track.url ? 'CHECK URL' : 'SYNTH FALLBACK'));
+  badge.classList.toggle('assigned', hasAudio);
+  card.querySelector('[data-music-preview]').innerHTML = musicPreviewHtml(track);
+  card.querySelector('[data-music-source]').innerHTML = musicSourceHtml(track);
+  card.querySelector('[data-music-clear]').disabled = !track.url && !track.name;
+  if (track.url && !safeMusicUrl(track.url)) {
+    setMusicMessage(card, 'This URL is not valid for audio. Use public HTTP/HTTPS, a relative audio path, or an upload.', 'bad', true);
+  } else if (card.querySelector('[data-music-card-status]').dataset.validation === 'true') {
+    setMusicMessage(card, '');
+  }
+}
+
+function collectMusicTracks() {
+  if (!state || !state.music) return;
+  document.querySelectorAll('[data-music-track]').forEach((card) => {
+    const track = currentMusicTrack(card);
+    if (!track) return;
+    track.name = card.querySelector('[data-music-name]').value.trim();
+    const urlInput = card.querySelector('[data-music-url]');
+    if (urlInput.dataset.embedded !== 'true') {
+      const nextUrl = urlInput.value.trim();
+      if (nextUrl !== track.url) clearMusicMetadata(track);
+      track.url = nextUrl;
+      track.source = nextUrl ? 'url' : 'synth';
+    }
+  });
+}
+
+function bindMusicManager() {
+  const host = $('music-track-list');
+  if (!host || host.dataset.bound) return;
+  host.dataset.bound = 'true';
+
+  host.addEventListener('input', (event) => {
+    const card = event.target.closest('[data-music-track]');
+    if (!card) return;
+    const track = currentMusicTrack(card);
+    if (!track) return;
+    if (event.target.matches('[data-music-name]')) {
+      track.name = event.target.value;
+      card.querySelector('[data-music-clear]').disabled = !track.url && !track.name;
+      scheduleAutoSave();
+    } else if (event.target.matches('[data-music-url]')) {
+      setMusicMessage(card, '');
+      clearMusicMetadata(track);
+      track.url = event.target.value.trim();
+      track.source = track.url ? 'url' : 'synth';
+      event.target.dataset.embedded = 'false';
+      refreshMusicCard(card);
+      scheduleAutoSave();
+    }
+  });
+
+  host.addEventListener('change', async (event) => {
+    if (!event.target.matches('[data-music-file]')) return;
+    const card = event.target.closest('[data-music-track]');
+    const input = event.target;
+    const file = input.files && input.files[0];
+    if (!card || !file) return;
+    if (!musicFileKind(file)) {
+      setMusicMessage(card, 'Choose an audio file such as MP3, OGG, WAV, M4A, AAC, FLAC or Opus.', 'bad', true);
+      input.value = '';
+      return;
+    }
+    const token = String(Number(card.dataset.uploadToken || 0) + 1);
+    card.dataset.uploadToken = token;
+    input.disabled = true;
+    setMusicMessage(card, `Reading ${file.name}…`, 'working');
+    try {
+      const dataUrl = await readMediaFile(file);
+      const url = normalizedAudioDataUrl(dataUrl, file);
+      if (!card.isConnected || card.dataset.uploadToken !== token) return;
+      const track = currentMusicTrack(card);
+      if (!track) throw new Error('This music row is no longer available.');
+      clearMusicMetadata(track);
+      track.url = url;
+      track.source = 'upload';
+      track.fileName = file.name;
+      track.name = file.name.replace(/\.[^.]+$/, '');
+      refreshMusicCard(card, true);
+      setMusicMessage(card, `${file.name} is assigned to this row. Preview it here, then preview the public page or publish the config.`, 'ok');
+      scheduleAutoSave();
+      toast('Music uploaded to local draft');
+    } catch (error) {
+      setMusicMessage(card, `Upload failed: ${error.message}`, 'bad', true);
+    } finally {
+      input.disabled = false;
+      input.value = '';
+    }
+  });
+
+  host.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-music-clear]');
+    if (!button) return;
+    const card = button.closest('[data-music-track]');
+    const track = currentMusicTrack(card);
+    if (!track) return;
+    clearMusicMetadata(track);
+    track.name = '';
+    track.url = '';
+    track.source = 'synth';
+    card.dataset.uploadToken = String(Number(card.dataset.uploadToken || 0) + 1);
+    refreshMusicCard(card, true);
+    setMusicMessage(card, 'Assigned audio cleared. This row now uses its original synthesized fallback.', 'ok');
+    scheduleAutoSave();
+  });
+
+  host.addEventListener('error', (event) => {
+    if (!event.target.matches('audio[data-music-preview-audio]')) return;
+    const card = event.target.closest('[data-music-track]');
+    if (card) setMusicMessage(card, 'The preview could not load. Check that the file is valid, public and allows direct hotlinking.', 'bad', true);
+  }, true);
 }
 
 /* ---------------- save / backup ---------------- */
@@ -851,10 +1236,15 @@ function applyAdvancedJson() {
 
 function saveLocal() {
   collectGlobals();
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  refreshAdvancedJson();
-  setDraftStatus(`Draft saved in this browser at ${new Date().toLocaleTimeString()}. Publish to update the public site.`, 'saved');
-  toast('Draft saved — preview or publish');
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    refreshAdvancedJson();
+    setDraftStatus(`Draft saved in this browser at ${new Date().toLocaleTimeString()}. Publish to update the public site.`, 'saved');
+    toast('Draft saved — preview or publish');
+  } catch (err) {
+    setDraftStatus(`Could not save draft: ${err.message}. Try public URLs instead of large embedded uploads.`, 'error');
+    toast('Browser storage is full — draft not saved');
+  }
 }
 
 function exportJson() {
@@ -869,12 +1259,19 @@ function exportJson() {
 
 async function pushToGitHub() {
   collectGlobals();
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   const owner = $('gh-owner').value.trim();
   const repo = $('gh-repo').value.trim();
   const branch = $('gh-branch').value.trim() || 'main';
   const token = $('gh-token').value.trim();
   const out = $('gh-status');
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (err) {
+    out.className = 'status bad';
+    out.textContent = `Draft could not be saved in this browser: ${err.message}`;
+    setDraftStatus('Publishing stopped because the local draft could not be saved.', 'error');
+    return;
+  }
 
   if (!owner || !repo || !token) {
     out.className = 'status bad';
@@ -928,6 +1325,7 @@ async function pushToGitHub() {
 function activateTab(tabId) {
   document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
   document.querySelectorAll('.tab-pane').forEach((pane) => pane.classList.toggle('active', pane.id === tabId));
+  if (tabId === 'tab-music') refreshMusicManagerTitles();
 }
 
 /* ---------------- boot ---------------- */
@@ -953,10 +1351,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-      document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
-      btn.classList.add('active');
-      $(btn.dataset.tab).classList.add('active');
+      activateTab(btn.dataset.tab);
       if (btn.dataset.tab === 'tab-media') renderMediaStudioLibrary();
     });
   });

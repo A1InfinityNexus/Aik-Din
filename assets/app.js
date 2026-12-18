@@ -20,6 +20,7 @@ let CONFIG = null;
 let currentPageNum = 1;
 let activeGameInterval = null;
 let activeCountdownInterval = null;
+let activeMemoryCleanup = null;
 
 /* ============================================================================
    1. Smart Auto-Media Link Detector (Image vs YouTube vs Vimeo vs Direct Video)
@@ -42,20 +43,29 @@ function detectMediaType(rawUrl, hint = 'auto') {
 
   const ytMatch = url.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?[^#]*?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-z0-9_-]{6,})/i);
   if (ytMatch) {
-    return { kind: 'iframe', src: `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?rel=0&controls=1` };
+    return { kind: 'iframe', src: `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?rel=0&controls=1`, provider: 'youtube' };
   }
   const vimeoMatch = lower.match(/(?:player\.)?vimeo\.com\/(?:video\/)?(\d+)/i);
-  if (vimeoMatch) return { kind: 'iframe', src: `https://player.vimeo.com/video/${vimeoMatch[1]}` };
+  if (vimeoMatch) return { kind: 'iframe', src: `https://player.vimeo.com/video/${vimeoMatch[1]}`, provider: 'vimeo' };
   const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([A-Za-z0-9_-]+)/i);
-  if (driveMatch) return { kind: 'iframe', src: `https://drive.google.com/file/d/${driveMatch[1]}/preview` };
+  if (driveMatch) return { kind: 'iframe', src: `https://drive.google.com/file/d/${driveMatch[1]}/preview`, provider: 'drive' };
+  const tiktokMatch = url.match(/tiktok\.com\/(?:@[^/]+\/video\/|embed(?:\/v2)?\/)([0-9]+)/i);
+  if (tiktokMatch) {
+    return { kind: 'iframe', src: `https://www.tiktok.com/embed/v2/${tiktokMatch[1]}`, provider: 'tiktok' };
+  }
+  if (/^https?:\/\/(?:vm|vt)\.tiktok\.com\//i.test(url)) {
+    return { kind: 'external', src: url, provider: 'tiktok' };
+  }
 
-  if (hint === 'embed') return { kind: 'iframe', src: url };
-  if (hint === 'video') return { kind: 'video', src: url };
-  if (hint === 'image') return { kind: 'image', src: url };
+  if (/^data:video\//i.test(url)) return { kind: 'video', src: url, provider: 'upload' };
+  if (/^data:image\//i.test(url)) return { kind: 'image', src: url, provider: 'upload' };
+  if (hint === 'embed') return { kind: 'iframe', src: url, provider: 'embed' };
+  if (hint === 'video') return { kind: 'video', src: url, provider: 'video' };
+  if (hint === 'image') return { kind: 'image', src: url, provider: 'image' };
   let path = lower;
   try { path = new URL(url, window.location.href).pathname.toLowerCase(); } catch {}
-  if (/\.(mp4|webm|ogg|mov|m4v|m3u8)$/.test(path)) return { kind: 'video', src: url };
-  return { kind: 'image', src: url };
+  if (/\.(mp4|webm|ogg|mov|m4v|m3u8)$/.test(path)) return { kind: 'video', src: url, provider: 'video' };
+  return { kind: 'image', src: url, provider: 'image' };
 }
 
 /* ============================================================================
@@ -84,12 +94,16 @@ function applyTokens(text) {
 }
 
 
-/* Celebration date, driven only by Admin's single day/month/year setting */
+/* The single Admin date is parsed as local time, avoiding UTC day shifts. */
 function celebrationTimestamp() {
   const meta = CONFIG.meta || {};
-  if (meta.birthdayDate) {
-    const t = new Date(meta.birthdayDate).getTime();
-    if (!isNaN(t)) return t;
+  const match = String(meta.birthdayDate || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2}))?)?/);
+  if (match) {
+    const [, y, m, d, hh = '0', mm = '0', ss = '0'] = match;
+    const date = new Date(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm), Number(ss));
+    if (date.getFullYear() === Number(y) && date.getMonth() === Number(m) - 1 && date.getDate() === Number(d)) {
+      return date.getTime();
+    }
   }
   const now = new Date();
   const day = Number(meta.birthdayDay) || 25;
@@ -110,6 +124,26 @@ function escapeHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
+/* Rizwan becomes R-I-Z-W-A-N. Repeated letters remain valid matching pairs. */
+function memoryLetters(recipient) {
+  const normalized = String(recipient || '').normalize('NFKD').toUpperCase();
+  const letters = Array.from(normalized).filter((char) => /[\p{L}\p{N}]/u.test(char));
+  return letters.length ? letters : Array.from('AIKDIN');
+}
+
+function shuffled(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function preferredScrollBehavior() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
+
 function siteCopy(key, fallback = '') {
   const value = CONFIG && CONFIG.ui && CONFIG.ui[key];
   return applyTokens(typeof value === 'string' && value.length ? value : fallback);
@@ -127,19 +161,15 @@ function moduleHtml(page, field, globalKey, fallback = '') {
 }
 
 /* ============================================================================
-   2. Web Audio Synthesizer ("Happy Birthday" + Balloon Pop + Arcade SFX)
+   2. Admin-assigned public/uploaded HTML audio + original Web Audio fallback
+   Empty rows use the synthesized instrumentals; balloon/arcade effects stay separate.
    ============================================================================ */
 class AikDinSoundEngine {
   constructor() {
     this.ctx = null;
-    this.playing = false;
-    this.timer = null;
-    this.idx = 0;
     this.melody = [
       [523.25, 0.32], [523.25, 0.2], [587.33, 0.5], [523.25, 0.5], [698.46, 0.5], [659.25, 0.95],
-      [523.25, 0.32], [523.25, 0.2], [587.33, 0.5], [523.25, 0.5], [783.99, 0.5], [698.46, 0.95],
-      [523.25, 0.32], [523.25, 0.2], [1046.5, 0.5], [880.0, 0.5], [698.46, 0.5], [659.25, 0.5], [587.33, 0.9],
-      [932.33, 0.32], [932.33, 0.2], [880.0, 0.5], [698.46, 0.5], [783.99, 0.5], [698.46, 1.15]
+      [523.25, 0.32], [523.25, 0.2], [587.33, 0.5], [523.25, 0.5], [783.99, 0.5], [698.46, 0.95]
     ];
   }
 
@@ -148,39 +178,43 @@ class AikDinSoundEngine {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) this.ctx = new AC();
     }
-    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    if (this.ctx && this.ctx.state === 'suspended') {
+      const resumed = this.ctx.resume();
+      if (resumed && resumed.catch) resumed.catch(() => {});
+    }
+    return this.ctx;
   }
 
   note(freq, dur = 0.45, vol = 0.09) {
-    this.init();
-    if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
+    const ctx = this.init();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(freq, now);
     gain.gain.setValueAtTime(0.001, now);
     gain.gain.linearRampToValueAtTime(vol, now + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
     osc.connect(gain);
-    gain.connect(this.ctx.destination);
+    gain.connect(ctx.destination);
     osc.start(now);
     osc.stop(now + dur + 0.05);
   }
 
   popSound() {
-    this.init();
-    if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
+    const ctx = this.init();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
     osc.type = 'sine';
     osc.frequency.setValueAtTime(360, now);
     osc.frequency.exponentialRampToValueAtTime(80, now + 0.11);
     gain.gain.setValueAtTime(0.16, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
     osc.connect(gain);
-    gain.connect(this.ctx.destination);
+    gain.connect(ctx.destination);
     osc.start(now);
     osc.stop(now + 0.13);
   }
@@ -190,28 +224,335 @@ class AikDinSoundEngine {
       setTimeout(() => this.note(f, 0.6, 0.09), i * 80);
     });
   }
-
-  toggleMusic() {
-    if (this.playing) {
-      this.playing = false;
-      if (this.timer) clearTimeout(this.timer);
-      return false;
-    }
-    this.playing = true;
-    this.loop();
-    return true;
-  }
-
-  loop() {
-    if (!this.playing) return;
-    const [f, d] = this.melody[this.idx];
-    this.note(f, d * 1.2, 0.08);
-    this.idx = (this.idx + 1) % this.melody.length;
-    this.timer = setTimeout(() => this.loop(), this.idx === 0 ? 1300 : d * 1000);
-  }
 }
 
 const sfx = new AikDinSoundEngine();
+const midiToFreq = (note) => 440 * (2 ** ((note - 69) / 12));
+const makeTune = (name, bpm, root, wave, melody, bass = [0, -5, -3, -7], bassEvery = 4, gap = 0.5) =>
+  ({ name, bpm, root, wave, melody, bass, bassEvery, gap });
+
+/* One quiet, shared instrumental that continues across all 24 chapters. */
+const MAIN_TUNE = makeTune('Aik-Din Shared Wish', 82, 60, 'sine', [
+  [0, 0.5], [0, 0.25], [2, 0.75], [0, 0.75], [5, 0.75], [4, 1.5],
+  [0, 0.5], [0, 0.25], [2, 0.75], [0, 0.75], [7, 0.75], [5, 1.5],
+  [0, 0.5], [0, 0.25], [12, 0.75], [9, 0.75], [5, 0.75], [4, 0.75], [2, 1.5],
+  [10, 0.5], [10, 0.25], [9, 0.75], [5, 0.75], [7, 0.75], [5, 1.5]
+], [0, -5, -3, -7], 6, 1);
+
+/* Twenty-four different original melodies, tempi, registers and timbres. */
+const CHAPTER_TUNES = [
+  makeTune('Golden Welcome', 96, 60, 'triangle', [[0,1],[4,0.5],[7,0.5],[12,1],[7,0.5],[4,0.5],[2,1],[5,0.5],[9,0.5],[5,1],[2,0.5],[0,1.5]], [0,5,3,-2]),
+  makeTune('Royal Ribbon', 104, 62, 'sine', [[0,0.5],[2,0.5],[4,1],[7,0.5],[4,0.5],[2,1],[-3,0.5],[0,0.5],[2,1],[5,0.5],[4,0.5],[2,1.5]], [0,-3,5,-5], 3),
+  makeTune('Midnight Wishes', 78, 57, 'sine', [[0,1],[3,0.5],[7,0.5],[10,1.5],[7,0.5],[3,0.5],[5,1],[8,0.5],[12,0.5],[8,1],[5,0.5],[3,1.5]], [0,-2,-5,-7], 4, 0.8),
+  makeTune('Candle Waltz', 112, 60, 'triangle', [[0,1],[4,1],[7,1],[4,1],[2,1],[5,1],[9,1],[5,1],[0,1],[4,1],[7,1],[12,2]], [0,5,-3,-5], 3, 0.4),
+  makeTune('Crimson Spark', 122, 64, 'square', [[12,0.5],[7,0.5],[4,0.5],[7,0.5],[9,1],[5,0.5],[2,0.5],[5,1],[7,0.5],[4,0.5],[2,0.5],[0,1.5]], [0,-5,3,-2], 4),
+  makeTune('Green Gold Day', 90, 59, 'triangle', [[0,0.75],[7,0.25],[4,0.5],[9,0.5],[5,1],[12,0.5],[7,0.5],[4,1],[2,0.5],[5,0.5],[4,0.5],[0,1.5]], [0,5,-2,-7], 4),
+  makeTune('Velvet Victory', 84, 55, 'sine', [[0,1],[3,0.5],[5,0.5],[7,1],[10,0.5],[7,0.5],[5,1],[3,0.5],[2,0.5],[5,1],[3,0.5],[0,1.5]], [0,-5,-2,-7], 4, 0.7),
+  makeTune('Golden Hour', 100, 62, 'triangle', [[0,0.5],[2,0.5],[5,0.5],[7,0.5],[9,1],[7,0.5],[5,0.5],[2,1],[4,0.5],[7,0.5],[11,0.5],[7,1.5]], [0,5,7,-5], 4),
+  makeTune('Letter Light', 108, 60, 'square', [[0,0.5],[4,0.5],[2,0.5],[5,0.5],[4,0.5],[7,0.5],[5,0.5],[9,0.5],[7,0.5],[12,0.5],[9,0.5],[7,1]], [0,4,5,-3], 3),
+  makeTune('Ten Bright Reasons', 94, 65, 'sine', [[0,0.75],[5,0.25],[9,0.5],[12,0.5],[9,0.5],[5,0.5],[4,1],[7,0.5],[11,0.5],[7,0.5],[4,0.5],[2,1.5]], [0,5,-3,-5], 5),
+  makeTune('Peaceful Protocol', 76, 57, 'sine', [[0,1],[3,0.5],[7,0.5],[8,1],[7,0.5],[3,0.5],[0,1],[-2,0.5],[0,0.5],[3,1],[5,0.5],[7,1.5]], [0,-2,-5,-7], 4, 0.9),
+  makeTune('Royal Spin', 118, 60, 'triangle', [[0,0.5],[4,0.5],[7,0.5],[11,0.5],[7,0.5],[4,0.5],[2,0.5],[6,0.5],[9,0.5],[6,0.5],[2,0.5],[0,1]], [0,6,-3,5], 3),
+  makeTune('Twenty Four Stars', 102, 62, 'sine', [[0,0.5],[2,0.5],[4,0.5],[5,0.5],[7,0.5],[9,0.5],[11,0.5],[12,1],[11,0.5],[9,0.5],[7,0.5],[4,1.5]], [0,5,7,12], 6),
+  makeTune('Falling Confetti', 116, 67, 'triangle', [[12,0.5],[11,0.5],[7,0.5],[9,0.5],[5,0.5],[4,0.5],[2,0.5],[0,1],[2,0.5],[4,0.5],[7,0.5],[0,1.5]], [0,-5,-3,-7], 4),
+  makeTune('Wish Upon Gold', 88, 60, 'sine', [[0,1],[7,0.5],[12,0.5],[7,1],[5,0.5],[9,0.5],[12,1],[9,0.5],[4,0.5],[7,1],[11,0.5],[7,1.5]], [0,5,-3,-5], 4, 0.8),
+  makeTune('Emerald Echo', 92, 55, 'triangle', [[0,0.75],[3,0.25],[5,0.5],[8,0.5],[7,1],[3,0.5],[10,0.5],[7,0.5],[5,1],[3,0.5],[2,0.5],[0,1.5]], [0,-2,3,-5], 4),
+  makeTune('Sweet Surprise', 110, 64, 'square', [[0,0.5],[4,0.5],[5,0.5],[7,0.5],[9,1],[7,0.5],[5,0.5],[4,1],[2,0.5],[4,0.5],[0,0.5],[-3,1.5]], [0,5,-5,-3], 3),
+  makeTune('Cake And Candlelight', 86, 59, 'sine', [[0,1],[5,0.5],[7,0.5],[12,1],[10,0.5],[7,0.5],[5,1],[3,0.5],[2,0.5],[3,1],[5,0.5],[0,1.5]], [0,-5,-3,-7], 4, 0.7),
+  makeTune('Vault Of Wishes', 106, 60, 'triangle', [[0,0.5],[2,0.5],[7,0.5],[4,0.5],[9,0.5],[5,0.5],[12,1],[7,0.5],[4,0.5],[2,0.5],[5,0.5],[0,1.5]], [0,7,-3,5], 4),
+  makeTune('Quiet Candle Court', 80, 57, 'sine', [[0,1],[3,0.5],[7,0.5],[12,1.5],[10,0.5],[7,0.5],[3,1],[5,0.5],[8,0.5],[12,1],[8,0.5],[5,1.5]], [0,-5,-2,-7], 6, 0.9),
+  makeTune('Golden Blessings', 98, 62, 'triangle', [[0,0.75],[4,0.25],[9,0.5],[7,0.5],[12,1],[9,0.5],[5,0.5],[4,1],[2,0.5],[7,0.5],[4,0.5],[0,1.5]], [0,5,9,-3], 4),
+  makeTune('Warm Wishing Wall', 82, 60, 'sine', [[0,1],[5,0.5],[4,0.5],[7,1],[2,0.5],[5,0.5],[9,1],[7,0.5],[4,0.5],[2,1],[0,0.5],[-5,1.5]], [0,-3,-5,-7], 4, 0.8),
+  makeTune('Guestbook Glow', 90, 65, 'triangle', [[0,0.5],[2,0.5],[4,0.5],[7,0.5],[5,1],[4,0.5],[2,0.5],[0,1],[-3,0.5],[0,0.5],[2,1],[5,1.5]], [0,5,-5,-3], 4),
+  makeTune('Grand Aik-Din Finale', 124, 60, 'square', [[0,0.5],[4,0.5],[7,0.5],[12,0.5],[16,1],[12,0.5],[19,1],[16,0.5],[12,0.5],[7,0.5],[4,0.5],[0,2]], [0,7,12,0], 3, 1)
+];
+
+function safeMusicUrl(rawUrl) {
+  const url = String(rawUrl || '').trim();
+  if (!url) return '';
+  if (/^data:audio\//i.test(url)) return url;
+  if (/^(assets\/|\.\/|\.\.\/|\/)/i.test(url)) return url;
+  try {
+    const parsed = new URL(url, window.location.href);
+    return ['http:', 'https:'].includes(parsed.protocol) ? url : '';
+  } catch { return ''; }
+}
+
+class AikDinMusicEngine {
+  constructor() {
+    this.enabled = true;
+    this.chapterNumber = 1;
+    this.library = {};
+    this.playing = { main: false, chapter: false };
+    this.userPaused = { main: false, chapter: false };
+    this.timers = { main: null, chapter: null };
+    this.indices = { main: 0, chapter: 0 };
+    this.active = { main: new Set(), chapter: new Set() };
+    this.mainGain = null;
+    this.chapterGain = null;
+    this.audio = { main: null, chapter: null };
+    this.audioUrls = { main: '', chapter: '' };
+    this.errors = { main: '', chapter: '' };
+    this.playTokens = { main: 0, chapter: 0 };
+    this.onChange = null;
+  }
+
+  configure(library) {
+    const previous = ['main', 'chapter'].map((track) => ({
+      track,
+      url: this.audioUrls[track],
+      playing: this.playing[track]
+    }));
+    this.library = library && typeof library === 'object' ? library : {};
+    previous.forEach(({ track, url: previousUrl, playing }) => {
+      const nextUrl = safeMusicUrl(this.getTrack(track)?.url);
+      // audioUrls also catches an in-place config edit made by a draft preview.
+      if (previousUrl !== nextUrl) {
+        this.haltTrack(track);
+        this.clearAudio(track);
+        this.errors[track] = '';
+        if (playing && this.enabled) this.startTrack(track, false);
+      }
+    });
+    this.emit();
+  }
+
+  getTrack(track) {
+    if (track === 'main') {
+      const main = this.library.main;
+      return main && typeof main === 'object' ? main : null;
+    }
+    const chapters = Array.isArray(this.library.chapters) ? this.library.chapters : [];
+    const chapter = chapters[this.chapterNumber - 1];
+    return chapter && typeof chapter === 'object' ? chapter : null;
+  }
+
+  init() {
+    const ctx = sfx.init();
+    if (!ctx) return null;
+    if (!this.mainGain) {
+      this.mainGain = ctx.createGain();
+      this.chapterGain = ctx.createGain();
+      this.mainGain.gain.value = 0.20;
+      this.chapterGain.gain.value = 0.55;
+      this.mainGain.connect(ctx.destination);
+      this.chapterGain.connect(ctx.destination);
+    }
+    return ctx;
+  }
+
+  emit() {
+    if (typeof this.onChange === 'function') this.onChange(this.getState());
+  }
+
+  getState() {
+    const fallbackChapter = CHAPTER_TUNES[this.chapterNumber - 1] || CHAPTER_TUNES[0];
+    const chapterTrack = this.getTrack('chapter');
+    const mainTrack = this.getTrack('main');
+    const chapterUrl = safeMusicUrl(chapterTrack?.url);
+    const mainUrl = safeMusicUrl(mainTrack?.url);
+    return {
+      chapterPlaying: this.playing.chapter,
+      mainPlaying: this.playing.main,
+      chapterUserPaused: this.userPaused.chapter,
+      mainUserPaused: this.userPaused.main,
+      chapterNumber: this.chapterNumber,
+      chapterTune: chapterUrl ? String(chapterTrack.name || '').trim() || 'Chapter audio' : fallbackChapter.name,
+      mainTune: mainUrl ? String(mainTrack.name || '').trim() || 'Shared main audio' : MAIN_TUNE.name,
+      chapterUrl,
+      mainUrl,
+      chapterKind: chapterUrl ? 'audio' : 'synth',
+      mainKind: mainUrl ? 'audio' : 'synth',
+      chapterCredit: chapterUrl ? String(chapterTrack.credit || '') : 'Original Web Audio fallback',
+      mainCredit: mainUrl ? String(mainTrack.credit || '') : 'Original Web Audio fallback',
+      chapterError: this.errors.chapter,
+      mainError: this.errors.main,
+      enabled: this.enabled
+    };
+  }
+
+  clearAudio(track) {
+    const audio = this.audio[track];
+    if (audio) {
+      try { audio.pause(); } catch {}
+      try { audio.removeAttribute('src'); } catch {}
+    }
+    this.audio[track] = null;
+    this.audioUrls[track] = '';
+  }
+
+  audioFor(track, url) {
+    if (this.audio[track] && this.audioUrls[track] === url) return this.audio[track];
+    this.clearAudio(track);
+    const audio = document.createElement('audio');
+    audio.preload = 'auto';
+    audio.loop = true;
+    audio.volume = track === 'main' ? 0.32 : 0.72;
+    audio.src = url;
+    audio.addEventListener('error', () => {
+      if (this.audio[track] !== audio) return;
+      this.playing[track] = false;
+      this.errors[track] = 'This audio URL could not be loaded. Check the direct link and its public permissions.';
+      this.emit();
+    });
+    audio.addEventListener('ended', () => {
+      if (this.audio[track] !== audio) return;
+      this.playing[track] = false;
+      this.emit();
+    });
+    this.audio[track] = audio;
+    this.audioUrls[track] = url;
+    return audio;
+  }
+
+  failPlayback(track, token, error) {
+    if (token !== this.playTokens[track]) return;
+    this.playing[track] = false;
+    const reason = error && error.name === 'NotAllowedError'
+      ? 'The browser blocked playback. Press the music button again.'
+      : 'Playback failed. Check that this is a direct, public audio file URL.';
+    this.errors[track] = reason;
+    this.emit();
+  }
+
+  tone(track, freq, duration, volume, wave) {
+    const ctx = this.ctx || sfx.ctx;
+    const destination = track === 'main' ? this.mainGain : this.chapterGain;
+    if (!ctx || !destination) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = wave;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.018);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.06, duration));
+    osc.connect(gain);
+    gain.connect(destination);
+    this.active[track].add(osc);
+    osc.onended = () => this.active[track].delete(osc);
+    osc.start(now);
+    osc.stop(now + duration + 0.03);
+  }
+
+  scheduleTrack(track) {
+    if (!this.playing[track] || !this.enabled || safeMusicUrl(this.getTrack(track)?.url)) return;
+    const tune = track === 'main' ? MAIN_TUNE : (CHAPTER_TUNES[this.chapterNumber - 1] || CHAPTER_TUNES[0]);
+    const index = this.indices[track];
+    const [offset, beats] = tune.melody[index];
+    const beatSeconds = 60 / tune.bpm;
+    const stepSeconds = beats * beatSeconds;
+    this.tone(track, midiToFreq(tune.root + offset), Math.max(0.09, stepSeconds * 0.82), track === 'main' ? 0.12 : 0.15, tune.wave);
+    if (index % tune.bassEvery === 0) {
+      const bassIndex = Math.floor(index / tune.bassEvery) % tune.bass.length;
+      this.tone(track, midiToFreq(tune.root + tune.bass[bassIndex] - 12), Math.min(1.8, stepSeconds * tune.bassEvery * 0.8), 0.065, 'sine');
+    }
+    this.indices[track] = (index + 1) % tune.melody.length;
+    const loopGap = this.indices[track] === 0 ? tune.gap * beatSeconds : 0;
+    this.timers[track] = setTimeout(() => this.scheduleTrack(track), Math.max(70, (stepSeconds + loopGap) * 1000));
+  }
+
+  haltTrack(track) {
+    this.playTokens[track] += 1;
+    this.playing[track] = false;
+    clearTimeout(this.timers[track]);
+    this.timers[track] = null;
+    this.active[track].forEach((osc) => { try { osc.stop(); } catch {} });
+    this.active[track].clear();
+    if (this.audio[track]) {
+      try { this.audio[track].pause(); } catch {}
+    }
+  }
+
+  startTrack(track, resume = false) {
+    if (!this.enabled) return false;
+    this.haltTrack(track);
+    const token = ++this.playTokens[track];
+    this.errors[track] = '';
+    const url = safeMusicUrl(this.getTrack(track)?.url);
+    this.playing[track] = true;
+
+    if (url) {
+      const audio = this.audioFor(track, url);
+      if (!resume) {
+        try { audio.currentTime = 0; } catch {}
+      }
+      this.emit();
+      try {
+        const playback = audio.play();
+        if (playback && typeof playback.then === 'function') {
+          playback.then(() => {
+            if (token === this.playTokens[track]) this.emit();
+          }).catch((error) => this.failPlayback(track, token, error));
+        }
+      } catch (error) {
+        this.failPlayback(track, token, error);
+      }
+      return true;
+    }
+
+    if (!this.init()) {
+      this.playing[track] = false;
+      this.errors[track] = 'Audio is not supported by this browser.';
+      this.emit();
+      return false;
+    }
+    if (!resume) this.indices[track] = 0;
+    this.scheduleTrack(track);
+    this.emit();
+    return true;
+  }
+
+  toggleTrack(track) {
+    if (this.playing[track]) {
+      this.userPaused[track] = true;
+      this.haltTrack(track);
+      this.emit();
+      return false;
+    }
+    this.userPaused[track] = false;
+    return this.startTrack(track, true);
+  }
+
+  autoStart() {
+    if (!this.enabled) return false;
+    let started = false;
+    // Main is intentionally first and quieter; each chapter remains independent.
+    ['main', 'chapter'].forEach((track) => {
+      if (!this.userPaused[track] && !this.playing[track]) {
+        started = this.startTrack(track, false) || started;
+      }
+    });
+    return started;
+  }
+
+  setChapter(number) {
+    const next = Math.min(24, Math.max(1, Number(number) || 1));
+    if (next === this.chapterNumber) {
+      this.emit();
+      return;
+    }
+    const wasPlaying = this.playing.chapter;
+    this.chapterNumber = next;
+    this.indices.chapter = 0;
+    this.haltTrack('chapter');
+    this.clearAudio('chapter');
+    this.errors.chapter = '';
+    if (wasPlaying) this.startTrack('chapter', false);
+    else this.emit();
+  }
+
+  setEnabled(enabled) {
+    this.enabled = Boolean(enabled);
+    if (!this.enabled) {
+      this.haltTrack('main');
+      this.haltTrack('chapter');
+    }
+    this.emit();
+  }
+}
+
+const musicEngine = new AikDinMusicEngine();
 
 /* ============================================================================
    3. Windows Screensaver Style 3D Glossy Balloons Engine (All 24 Pages!)
@@ -226,18 +567,26 @@ class WindowsScreensaverBalloons {
     this.poppable = true;
     this.speedMult = 1.0;
 
-    // 5-Color Glossy 3D Shading Definitions
+    // Only the approved five colours; transparency creates the softer shades.
     this.styles = [
-      { name: 'red',   a1: '#FF2D4B', a1d: '#D90429', a2: '#FF7A8C', a2d: '#8E0018', hi: '#FFFFFF' },
-      { name: 'gold',  a1: '#FFE07A', a1d: '#D4AF37', a2: '#FFF6CC', a2d: '#8A6A12', hi: '#FFFFFF' },
-      { name: 'green', a1: '#25D48C', a1d: '#008751', a2: '#A8F5CF', a2d: '#004E2E', hi: '#FFFFFF' },
-      { name: 'white', a1: '#FFFFFF', a1d: '#E7E7E7', a2: '#FFFFFF', a2d: '#B9B9B9', hi: '#FFFFFF' },
-      { name: 'rose',  a1: '#FFB3C6', a1d: '#D90429', a2: '#FFE3EA', a2d: '#8E0018', hi: '#FFFFFF' }
+      { name: 'red',   a1: '#D90429', a1d: '#D90429', a2: '#D90429', a2d: '#080808', hi: '#FFFFFF' },
+      { name: 'gold',  a1: '#D4AF37', a1d: '#D4AF37', a2: '#D4AF37', a2d: '#080808', hi: '#FFFFFF' },
+      { name: 'green', a1: '#008751', a1d: '#008751', a2: '#008751', a2d: '#080808', hi: '#FFFFFF' },
+      { name: 'white', a1: '#FFFFFF', a1d: '#FFFFFF', a2: '#FFFFFF', a2d: '#080808', hi: '#FFFFFF' },
+      { name: 'black', a1: '#080808', a1d: '#080808', a2: '#080808', a2d: '#080808', hi: '#FFFFFF' }
     ];
+    this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     if (this.canvas) {
       this.resize();
       window.addEventListener('resize', () => this.resize());
+      const motionChanged = () => {
+        cancelAnimationFrame(this.frame);
+        this._animating = false;
+        this.animate();
+      };
+      if (this.motionQuery.addEventListener) this.motionQuery.addEventListener('change', motionChanged);
+      else if (this.motionQuery.addListener) this.motionQuery.addListener(motionChanged);
       this.bindPopClick();
     }
   }
@@ -324,14 +673,14 @@ class WindowsScreensaverBalloons {
     );
     ctx.strokeStyle = style.a1;
     ctx.lineWidth = 1;
-    ctx.globalAlpha = 0.26;
+    ctx.globalAlpha = 0.12;
     ctx.stroke();
 
-    /* 2. Glass body: very light translucent tint (page stays visible through it) */
+    /* 2. Extra-clear glass: text remains readable through every balloon. */
     const body = ctx.createRadialGradient(-rx * 0.3, -ry * 0.34, r * 0.05, 0, 0, ry * 1.15);
-    body.addColorStop(0, this.withAlpha(style.a1, 0.55));
-    body.addColorStop(0.45, this.withAlpha(style.a2, 0.34));
-    body.addColorStop(1, this.withAlpha(style.a2d, 0.20));
+    body.addColorStop(0, this.withAlpha(style.a1, 0.20));
+    body.addColorStop(0.45, this.withAlpha(style.a2, 0.09));
+    body.addColorStop(1, this.withAlpha(style.a2d, 0.025));
 
     ctx.globalAlpha = 1;
     ctx.beginPath();
@@ -339,14 +688,14 @@ class WindowsScreensaverBalloons {
     ctx.fillStyle = body;
     ctx.fill();
 
-    /* 3. Crisp 1px glass rim so the balloon reads clearly on any background */
+    /* 3. A faint rim keeps the glass visible without covering the words. */
     ctx.lineWidth = 1;
-    ctx.strokeStyle = this.withAlpha(style.a1, 0.85);
+    ctx.strokeStyle = this.withAlpha(style.name === 'black' ? style.hi : style.a1, 0.32);
     ctx.stroke();
 
     /* 5. Soft specular highlight (the classic screensaver glass gleam) */
     const gleam = ctx.createRadialGradient(-rx * 0.36, -ry * 0.4, 0, -rx * 0.36, -ry * 0.4, rx * 0.42);
-    gleam.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+    gleam.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
     gleam.addColorStop(1, 'rgba(255, 255, 255, 0)');
     ctx.beginPath();
     ctx.ellipse(-rx * 0.36, -ry * 0.4, rx * 0.3, ry * 0.2, -0.55, 0, Math.PI * 2);
@@ -355,11 +704,11 @@ class WindowsScreensaverBalloons {
 
     ctx.beginPath();
     ctx.arc(-rx * 0.22, -ry * 0.52, r * 0.04, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
     ctx.fill();
 
     /* 6. Translucent tie knot */
-    ctx.globalAlpha = 0.35;
+    ctx.globalAlpha = 0.16;
     ctx.beginPath();
     ctx.moveTo(-4, ry - 1);
     ctx.lineTo(4, ry - 1);
@@ -403,6 +752,13 @@ class WindowsScreensaverBalloons {
     const w = this.canvas.width;
     const h = this.canvas.height;
     this.ctx.clearRect(0, 0, w, h);
+
+    if (this.motionQuery.matches) {
+      this._animating = false;
+      if (this.enabled) this.balloons.forEach((balloon) => this.drawGlossyBalloon(this.ctx, balloon));
+      return;
+    }
+    this._animating = true;
 
     if (this.enabled) {
       // Soft balloon-to-balloon elastic bounce (just like Windows 3D Balloons screensaver!)
@@ -458,7 +814,7 @@ class WindowsScreensaverBalloons {
       }
     }
 
-    requestAnimationFrame(() => this.animate());
+    this.frame = requestAnimationFrame(() => this.animate());
   }
 }
 
@@ -473,7 +829,7 @@ class FiveColorFireworks {
     this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
     this.particles = [];
     this.running = false;
-    this.colors = ['#FF2D4B', '#FFFFFF', '#25D48C', '#D4AF37', '#FF7A8C', '#FFE07A'];
+    this.colors = ['#D90429', '#080808', '#FFFFFF', '#008751', '#D4AF37'];
 
     if (this.canvas) {
       this.resize();
@@ -488,7 +844,7 @@ class FiveColorFireworks {
   }
 
   burst(x, y, count = 65, fullScreen = false) {
-    if (!this.ctx) return;
+    if (!this.ctx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const W = this.canvas.width;
     const H = this.canvas.height;
 
@@ -579,78 +935,143 @@ class FiveColorFireworks {
 const fireworks = new FiveColorFireworks();
 
 /* ============================================================================
-   5. Lightbox Image Viewer (Every Single Image on All 24 Pages is Clickable!)
+   5. Centered photo viewer with previous/next and no visible caption/filename
    ============================================================================ */
-function openLightbox(src, title) {
+let lightboxItems = [];
+let lightboxIndex = 0;
+let lightboxReturnFocus = null;
+
+function updateLightbox() {
   const modal = document.getElementById('image-lightbox');
-  document.getElementById('lightbox-img').src = src;
-  document.getElementById('lightbox-caption').textContent = title || siteCopy('lightboxCaption', 'Aik-Din • {{name}}');
+  const image = document.getElementById('lightbox-img');
+  if (!modal || !image || !lightboxItems.length) return;
+  lightboxIndex = (lightboxIndex + lightboxItems.length) % lightboxItems.length;
+  image.src = lightboxItems[lightboxIndex];
+  image.alt = `Photo ${lightboxIndex + 1} of ${lightboxItems.length}`;
+  const multiple = lightboxItems.length > 1;
+  document.getElementById('lightbox-prev-btn').hidden = !multiple;
+  document.getElementById('lightbox-next-btn').hidden = !multiple;
+  [-1, 1].forEach((step) => {
+    const next = new Image();
+    next.src = lightboxItems[(lightboxIndex + step + lightboxItems.length) % lightboxItems.length];
+  });
+}
+
+function openLightbox(sourceImage) {
+  const images = Array.from(document.querySelectorAll('#page-stage .clickable-photo'));
+  const index = images.indexOf(sourceImage);
+  if (index < 0) return;
+  lightboxItems = images.map((img) => img.currentSrc || img.src);
+  lightboxIndex = index;
+  lightboxReturnFocus = document.activeElement;
+  const modal = document.getElementById('image-lightbox');
   modal.classList.add('open');
+  document.body.classList.add('lightbox-open');
+  updateLightbox();
+  document.getElementById('lightbox-close-btn').focus();
+}
+
+function closeLightbox(restoreFocus = true) {
+  const modal = document.getElementById('image-lightbox');
+  if (!modal || !modal.classList.contains('open')) return;
+  modal.classList.remove('open');
+  document.body.classList.remove('lightbox-open');
+  document.getElementById('lightbox-img').removeAttribute('src');
+  if (restoreFocus && lightboxReturnFocus && document.contains(lightboxReturnFocus)) lightboxReturnFocus.focus();
+  lightboxReturnFocus = null;
+}
+
+function stepLightbox(direction) {
+  if (lightboxItems.length < 2) return;
+  lightboxIndex = (lightboxIndex + direction + lightboxItems.length) % lightboxItems.length;
+  updateLightbox();
 }
 
 function initLightbox() {
   const modal = document.getElementById('image-lightbox');
-  document.getElementById('lightbox-close-btn').addEventListener('click', () => {
-    modal.classList.remove('open');
-  });
+  if (!modal || modal.dataset.bound) return;
+  modal.dataset.bound = 'true';
+  document.getElementById('lightbox-close-btn').addEventListener('click', () => closeLightbox());
+  document.getElementById('lightbox-prev-btn').addEventListener('click', () => stepLightbox(-1));
+  document.getElementById('lightbox-next-btn').addEventListener('click', () => stepLightbox(1));
   modal.addEventListener('click', (e) => {
-    if (e.target === modal) modal.classList.remove('open');
+    if (e.target === modal) closeLightbox();
   });
   document.addEventListener('click', (e) => {
-    const img = e.target.closest('.clickable-photo');
-    if (img) {
-      openLightbox(img.src, img.dataset.caption || img.alt);
+    const img = e.target.closest && e.target.closest('.clickable-photo');
+    if (img) openLightbox(img);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+    if (e.key === 'ArrowRight') stepLightbox(1);
+    if (e.key === 'Tab') {
+      const controls = Array.from(modal.querySelectorAll('button:not([hidden])'));
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
 }
 
 /* ============================================================================
-   6. Render Media Cards (Auto-Picks Image vs Video vs YouTube/Vimeo!)
+   6. Centered photos + responsive right-side video rail (incl. TikTok)
    ============================================================================ */
 function renderMediaGridHTML(mediaItems = []) {
-  if (!mediaItems.length) return '';
-  const cards = mediaItems
-    .map((m) => {
-      const detected = detectMediaType(m.url, m.kind || 'auto');
-      let thumbHtml = '';
-      if (detected.kind === 'iframe') {
-        thumbHtml = `<iframe class="media-iframe" src="${esc(detected.src)}" title="${esc(m.title || 'Video player')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
-      } else if (detected.kind === 'video') {
-        thumbHtml = `<video class="media-video-player" src="${esc(detected.src)}" controls playsinline preload="metadata"></video>`;
-      } else {
-        thumbHtml = `
-          <img class="clickable-photo" src="${esc(detected.src)}"
-               alt="${esc(m.title || siteCopy('mediaDefaultTitle', 'Aik-Din Celebration'))}"
-               data-caption="${esc(m.title || siteCopy('mediaDefaultTitle', 'Aik-Din Celebration'))} — ${esc(m.caption || '')}"
-               loading="lazy"
-               onerror="this.style.opacity=.35;this.setAttribute('data-load-error','true');" />
-          <span class="zoom-badge">${esc(siteCopy('mediaZoomBadge', '🔍 Click to Enlarge'))}</span>`;
-      }
+  const photos = [];
+  const videos = [];
+  mediaItems.forEach((item) => {
+    const detected = detectMediaType(item.url, item.kind || 'auto');
+    if (!detected.src) return;
+    const entry = { item, detected };
+    if (detected.kind === 'image') photos.push(entry);
+    else videos.push(entry);
+  });
+  if (!photos.length && !videos.length) return '';
 
-      return `
-      <article class="media-card">
-        <div class="media-thumb-wrap">${thumbHtml}</div>
-        <div class="media-info">
-          <h4>${esc(m.title || siteCopy('mediaDefaultTitle', 'Aik-Din Celebration'))}</h4>
-          <p>${esc(m.caption || siteCopy('mediaDefaultCaption', 'Exclusively for {{name}}'))}</p>
-        </div>
-      </article>`;
-    })
-    .join('');
+  const photoCards = photos.map(({ item, detected }) => `
+    <article class="media-card photo-card">
+      <div class="media-thumb-wrap">
+        <img class="clickable-photo" src="${esc(detected.src)}"
+             alt="${esc(item.title || siteCopy('mediaDefaultTitle', 'Aik-Din Celebration'))}"
+             loading="lazy"
+             onerror="this.style.opacity=.35;this.setAttribute('data-load-error','true');" />
+        <span class="zoom-badge">${esc(siteCopy('mediaZoomBadge', '🔍 Click to Enlarge'))}</span>
+      </div>
+    </article>`).join('');
 
-  return `<div class="media-grid">${cards}</div>`;
+  const videoCards = videos.map(({ item, detected }) => {
+    let player = '';
+    if (detected.kind === 'iframe') {
+      player = `<iframe class="media-iframe" src="${esc(detected.src)}" title="${esc(item.title || 'Video player')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    } else if (detected.kind === 'video') {
+      player = `<video class="media-video-player" src="${esc(detected.src)}" controls playsinline preload="metadata"></video>`;
+    } else {
+      player = `<a class="tiktok-fallback" href="${esc(detected.src)}" target="_blank" rel="noopener noreferrer">${esc(siteCopy('tiktokOpenLabel', 'Open TikTok ↗'))}</a>`;
+    }
+    const originalLink = detected.provider === 'tiktok' && detected.kind === 'iframe'
+      ? `<a class="tiktok-open-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(siteCopy('tiktokOpenLabel', 'Open TikTok ↗'))}</a>`
+      : '';
+    return `<article class="media-card video-card ${detected.provider === 'tiktok' ? 'tiktok-card' : ''}" data-media-provider="${esc(detected.provider || '')}"><div class="media-thumb-wrap">${player}</div>${originalLink}</article>`;
+  }).join('');
+
+  return `<div class="media-layout ${photos.length ? 'has-photos' : ''} ${videos.length ? 'has-videos' : ''}">
+    ${photos.length ? `<div class="photo-column"><div class="photo-grid">${photoCards}</div></div>` : ''}
+    ${videos.length ? `<aside class="video-column" aria-label="${esc(siteCopy('videoColumnLabel', 'Videos'))}"><div class="video-stack">${videoCards}</div></aside>` : ''}
+  </div>`;
 }
 
 /* ============================================================================
    7. Render Interactive Feature / Game Modules Per Page Type
    ============================================================================ */
 function renderInteractiveFeatureHTML(page) {
-  const recipient = esc(CONFIG.meta?.recipientName || 'A---A');
+  const recipientName = CONFIG.meta?.recipientName || 'A---A';
+  const recipient = esc(recipientName);
   const TOTAL = CONFIG.pages ? CONFIG.pages.length : 24;
-  const configuredMemoryIcons = Array.isArray(page.moduleData?.memoryIcons)
-    ? page.moduleData.memoryIcons.filter((value) => typeof value === 'string').slice(0, 12)
-    : [];
-  const memoryPairs = configuredMemoryIcons.length || 8;
+  const memoryCards = memoryLetters(recipientName);
+  const memoryPairs = memoryCards.length;
 
   const timelineHTML = (page.timeline && page.timeline.length)
     ? `<div class="long-section-block"><span class="section-kicker">${esc(siteCopy('timelineLabel', 'In order'))}</span>
@@ -733,15 +1154,18 @@ function renderInteractiveFeatureHTML(page) {
 
     case 'game-memory':
       return `
-        <div class="long-section-block">
+        <div class="long-section-block memory-panel">
           <div class="game-arena">
-            <h2 class="block-heading">${moduleHtml(page, 'heading', 'memoryHeading', '🃏 Memory Match: Judge Yourself')}</h2>
+            <h2 class="block-heading">${moduleHtml(page, 'heading', 'memoryHeading', '🃏 Memory Match: {{name}}’s Letters')}</h2>
+            <p class="memory-instructions">${moduleHtml(page, 'instructions', 'memoryInstructions', 'Tap one card to reveal its letter, then tap another to find the match.')}</p>
+            <p id="mm-name-sequence" class="memory-name-sequence"></p>
             <div class="game-hud">
-              <span class="hud-pill">${esc(siteCopy('memoryMovesLabel', 'Moves:'))} <strong id="mm-moves" style="color:var(--c-gold);">0</strong></span>
-              <span class="hud-pill">${esc(siteCopy('memoryMatchedLabel', 'Matched:'))} <strong id="mm-pairs" style="color:var(--c-green);">0 / ${memoryPairs}</strong></span>
+              <span class="hud-pill">${esc(siteCopy('memoryMovesLabel', 'Moves:'))} <strong id="mm-moves">0</strong></span>
+              <span class="hud-pill">${esc(siteCopy('memoryMatchedLabel', 'Matched:'))} <strong id="mm-pairs">0 / ${memoryPairs}</strong></span>
             </div>
-            <div id="mm-board" class="memory-board"></div>
-            <button id="mm-reset-btn" type="button" class="btn-action outline">${moduleHtml(page, 'primaryButton', 'memoryResetButton', '🔄 Shuffle New Board')}</button>
+            <div id="mm-board" class="memory-board" role="group" aria-label="Memory letter cards"></div>
+            <p id="mm-feedback" class="sr-only" aria-live="polite"></p>
+            <button id="mm-reset-btn" type="button" class="btn-action outline">${moduleHtml(page, 'primaryButton', 'memoryResetButton', '🔄 Shuffle Letter Cards')}</button>
           </div>
         </div>`;
 
@@ -1052,15 +1476,52 @@ function initScrollProgress() {
   update();
 }
 
+function initHeaderBehavior() {
+  const header = document.querySelector('.site-header');
+  if (!header || header.dataset.scrollBound) return;
+  header.dataset.scrollBound = 'true';
+  let lastY = Math.max(0, window.scrollY || 0);
+  let ticking = false;
+  let lastPointerShow = 0;
+  const show = () => header.classList.remove('header-hidden');
+  const update = () => {
+    ticking = false;
+    const y = Math.max(0, window.scrollY || 0);
+    const delta = y - lastY;
+    const modalOpen = Boolean(document.querySelector('.lightbox-modal.open'));
+    if (y < 80 || delta < 0 || modalOpen || Date.now() - lastPointerShow < 900) show();
+    else if (delta > 4 && y > 140) header.classList.add('header-hidden');
+    lastY = y;
+  };
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }, { passive: true });
+  window.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+    lastPointerShow = Date.now();
+    show();
+  }, { passive: true });
+  window.addEventListener('pointerdown', () => {
+    lastPointerShow = Date.now();
+    show();
+  }, { passive: true });
+  header.addEventListener('focusin', show);
+}
+
 /* ============================================================================
    8. Render Full Long Page (1 of 24) + Activate Interactive Logic
    ============================================================================ */
 function renderPage(pageNum) {
   if (activeGameInterval) { clearInterval(activeGameInterval); activeGameInterval = null; }
   if (activeCountdownInterval) { clearInterval(activeCountdownInterval); activeCountdownInterval = null; }
+  if (activeMemoryCleanup) { activeMemoryCleanup(); activeMemoryCleanup = null; }
+  closeLightbox(false);
 
   const total = CONFIG.pages.length;
   currentPageNum = Math.min(total, Math.max(1, Number(pageNum) || 1));
+  musicEngine.setChapter(currentPageNum);
   const page = CONFIG.pages[currentPageNum - 1];
   const recipient = esc(CONFIG.meta?.recipientName || 'A---A');
   const dayLabel = `${ordinal(CONFIG.meta?.birthdayDay || 25)} of ${CONFIG.meta?.birthdayMonth || 'December'}`;
@@ -1204,11 +1665,11 @@ function renderPage(pageNum) {
   stage.querySelectorAll('[data-goto]').forEach((btn) => {
     btn.addEventListener('click', () => {
       renderPage(Number(btn.dataset.goto));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: preferredScrollBehavior() });
     });
   });
   const heroNext = document.getElementById('hero-next');
-  if (heroNext) heroNext.addEventListener('click', () => { renderPage(nextNum); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  if (heroNext) heroNext.addEventListener('click', () => { renderPage(nextNum); window.scrollTo({ top: 0, behavior: preferredScrollBehavior() }); });
 
   bindPageInteractiveWidgets(page);
   initScrollReveals();
@@ -1220,42 +1681,29 @@ function renderPage(pageNum) {
 function bindPageInteractiveWidgets(page) {
   const recipient = CONFIG.meta?.recipientName || 'A---A';
 
-  // Countdown (hero strip on every chapter + full module where present)
+  // One Admin-date timer updates both countdown layouts without duplicate intervals.
   {
-    const tickHero = () => {
-      const diff = celebrationTimestamp() - Date.now();
-      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      if (diff <= 0) { ['hc-d', 'hc-h', 'hc-m', 'hc-s'].forEach((i) => set(i, '00')); return; }
-      set('hc-d', String(Math.floor(diff / 86400000)).padStart(2, '0'));
-      set('hc-h', String(Math.floor((diff / 3600000) % 24)).padStart(2, '0'));
-      set('hc-m', String(Math.floor((diff / 60000) % 60)).padStart(2, '0'));
-      set('hc-s', String(Math.floor((diff / 1000) % 60)).padStart(2, '0'));
-    };
-    tickHero();
-    activeCountdownInterval = setInterval(tickHero, 1000);
-  }
-
-  if (page.type === 'countdown-page') {
-    const tick = () => {
+    const tickCountdown = () => {
       const target = celebrationTimestamp();
       const diff = target - Date.now();
-      const dEl = document.getElementById('cd-d');
-      if (!dEl) return;
-      if (isNaN(target) || diff <= 0) {
-        dEl.textContent = '00';
-        document.getElementById('cd-h').textContent = '00';
-        document.getElementById('cd-m').textContent = '00';
-        document.getElementById('cd-s').textContent = '00';
-        document.getElementById('cd-note').textContent = moduleCopy(page, 'successMessage', 'countdownToday', 'Today is Aik-Din — Happy Birthday {{name}}!');
-        return;
-      }
-      dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      document.getElementById('cd-h').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-      document.getElementById('cd-m').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-      document.getElementById('cd-s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      const validFuture = Number.isFinite(target) && diff > 0;
+      const values = validFuture ? {
+        d: String(Math.floor(diff / 86400000)).padStart(2, '0'),
+        h: String(Math.floor((diff / 3600000) % 24)).padStart(2, '0'),
+        m: String(Math.floor((diff / 60000) % 60)).padStart(2, '0'),
+        s: String(Math.floor((diff / 1000) % 60)).padStart(2, '0')
+      } : { d: '00', h: '00', m: '00', s: '00' };
+      ['hc', 'cd'].forEach((prefix) => {
+        Object.entries(values).forEach(([key, value]) => {
+          const el = document.getElementById(`${prefix}-${key}`);
+          if (el) el.textContent = value;
+        });
+      });
+      const note = document.getElementById('cd-note');
+      if (note) note.textContent = validFuture ? '' : moduleCopy(page, 'successMessage', 'countdownToday', 'Today is Aik-Din — Happy Birthday {{name}}!');
     };
-    tick();
-    activeCountdownInterval = setInterval(tick, 1000);
+    tickCountdown();
+    activeCountdownInterval = setInterval(tickCountdown, 1000);
   }
 
   // Royal Envelope Scroll
@@ -1409,65 +1857,103 @@ function bindPageInteractiveWidgets(page) {
     });
   }
 
-  // Game 2: Memory Match
+  // Game 2: reliable recipient-name letter memory match
   const mmBoard = document.getElementById('mm-board');
   if (mmBoard) {
-    const defaultIcons = ['🎂', '👑', '🎁', '🎈', '🕯️', '🎆', '🍰', '🥂'];
-    const customIcons = Array.isArray(page.moduleData?.memoryIcons)
-      ? page.moduleData.memoryIcons.filter((v) => typeof v === 'string').slice(0, 12)
-      : [];
-    const icons = customIcons.length ? customIcons : defaultIcons;
-    let flipped = [];
+    const letters = memoryLetters(recipient);
+    const totalPairs = letters.length;
+    let firstCard = null;
+    let lockBoard = false;
     let moves = 0;
     let pairs = 0;
+    let mismatchTimer = null;
+    let gameVersion = 0;
+    const feedback = document.getElementById('mm-feedback');
+
+    document.getElementById('mm-name-sequence').textContent = letters.join('-');
+    const columns = Math.min(6, Math.max(2, Math.ceil(Math.sqrt(totalPairs * 2))));
+    mmBoard.style.setProperty('--memory-columns', String(columns));
+
+    const revealCard = (tile, reveal) => {
+      tile.classList.toggle('flipped', reveal);
+      tile.setAttribute('aria-pressed', String(reveal));
+      tile.setAttribute('aria-label', reveal ? `Letter ${tile.dataset.letter}` : 'Hidden letter card');
+    };
 
     const setupMemory = () => {
-      flipped = [];
+      gameVersion++;
+      clearTimeout(mismatchTimer);
+      mismatchTimer = null;
+      firstCard = null;
+      lockBoard = false;
       moves = 0;
       pairs = 0;
       document.getElementById('mm-moves').textContent = '0';
-      document.getElementById('mm-pairs').textContent = `0 / ${icons.length}`;
-      const deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
-      mmBoard.innerHTML = deck
-        .map((ic, i) => `<button type="button" class="mem-tile" data-ic="${ic}" data-i="${i}">✦</button>`)
-        .join('');
+      document.getElementById('mm-pairs').textContent = `0 / ${totalPairs}`;
+      feedback.textContent = '';
+      const deck = shuffled([...letters, ...letters]);
+      mmBoard.innerHTML = deck.map((letter, index) => `
+        <button type="button" class="mem-tile" data-letter="${esc(letter)}" data-card="${index}" aria-pressed="false" aria-label="Hidden letter card">
+          <span class="mem-tile-inner" aria-hidden="true">
+            <span class="mem-tile-face mem-tile-back">✦</span>
+            <span class="mem-tile-face mem-tile-front">${esc(letter)}</span>
+          </span>
+        </button>`).join('');
+    };
 
-      mmBoard.querySelectorAll('.mem-tile').forEach((tile) => {
-        tile.addEventListener('click', () => {
-          if (flipped.length >= 2 || tile.classList.contains('flipped') || tile.classList.contains('matched')) return;
-          tile.classList.add('flipped');
-          tile.textContent = tile.dataset.ic;
-          sfx.note(600, 0.15, 0.06);
-          flipped.push(tile);
-          if (flipped.length === 2) {
-            moves++;
-            document.getElementById('mm-moves').textContent = moves;
-            const [a, b] = flipped;
-            if (a.dataset.ic === b.dataset.ic) {
-              a.classList.add('matched');
-              b.classList.add('matched');
-              flipped = [];
-              pairs++;
-              document.getElementById('mm-pairs').textContent = `${pairs} / ${icons.length}`;
-              if (pairs === icons.length) {
-                sfx.fanfare();
-                fireworks.salute();
-              }
-            } else {
-              setTimeout(() => {
-                a.classList.remove('flipped');
-                b.classList.remove('flipped');
-                a.textContent = '✦';
-                b.textContent = '✦';
-                flipped = [];
-              }, 650);
-            }
-          }
-        });
-      });
+    mmBoard.onclick = (event) => {
+      const tile = event.target.closest && event.target.closest('.mem-tile');
+      if (!tile || !mmBoard.contains(tile) || lockBoard || tile.classList.contains('matched') || tile.classList.contains('flipped')) return;
+      revealCard(tile, true);
+      sfx.note(600, 0.15, 0.06);
+      if (!firstCard) {
+        firstCard = tile;
+        feedback.textContent = `${tile.dataset.letter} revealed. Choose its match.`;
+        return;
+      }
+
+      const secondCard = tile;
+      const first = firstCard;
+      moves++;
+      lockBoard = true;
+      document.getElementById('mm-moves').textContent = String(moves);
+      if (first.dataset.letter === secondCard.dataset.letter) {
+        first.classList.add('matched');
+        secondCard.classList.add('matched');
+        first.setAttribute('aria-disabled', 'true');
+        secondCard.setAttribute('aria-disabled', 'true');
+        pairs++;
+        firstCard = null;
+        lockBoard = false;
+        document.getElementById('mm-pairs').textContent = `${pairs} / ${totalPairs}`;
+        feedback.textContent = `${first.dataset.letter} matched.`;
+        if (pairs === totalPairs) {
+          feedback.textContent = 'Every letter matched. Beautiful work!';
+          sfx.fanfare();
+          fireworks.salute();
+        }
+      } else {
+        const version = gameVersion;
+        feedback.textContent = 'Not a match. Remember these letters.';
+        mismatchTimer = setTimeout(() => {
+          if (version !== gameVersion) return;
+          revealCard(first, false);
+          revealCard(secondCard, false);
+          firstCard = null;
+          lockBoard = false;
+          mismatchTimer = null;
+          feedback.textContent = 'Cards hidden. Try another pair.';
+        }, 850);
+      }
+    };
+
+    activeMemoryCleanup = () => {
+      gameVersion++;
+      clearTimeout(mismatchTimer);
+      mmBoard.onclick = null;
     };
     setupMemory();
-    document.getElementById('mm-reset-btn').addEventListener('click', setupMemory);
+    document.getElementById('mm-reset-btn').onclick = setupMemory;
   }
 
   // Game 3: Cake & Gift Catcher
@@ -1797,6 +2283,73 @@ function bindPageInteractiveWidgets(page) {
   }
 }
 
+/* --------------------------------------------------------------------------
+   Birthday login keyboard: physical input and on-screen A–Z + numpad share
+   the same password field, so Admin's existing gate validation still applies.
+   -------------------------------------------------------------------------- */
+function buildGateKeyboard() {
+  const host = document.getElementById('gate-keyboard');
+  if (!host || host.dataset.ready === 'true') return;
+  const letters = Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+  const numbers = Array.from('1234567890');
+  const birthdayLetters = new Set(Array.from('HAPPYBIRTHDAY'));
+  const keyHtml = (key, label, extra = '') => `<button type="button" class="gate-key${birthdayLetters.has(key) ? ' birthday-key' : ''}${extra}" data-key="${key}" aria-label="${label}">${key}</button>`;
+  host.innerHTML = `
+    <div class="gate-keyboard-decks">
+      <div class="gate-letter-keys" role="group" aria-label="A to Z letter keys">
+        ${letters.map((key) => keyHtml(key, `Letter ${key}`)).join('')}
+      </div>
+      <div class="gate-numpad" role="group" aria-label="Number pad">
+        ${numbers.map((key) => keyHtml(key, `Number ${key}`, key === '0' ? ' gate-key-zero' : '')).join('')}
+      </div>
+    </div>
+    <div class="gate-key-actions" role="group" aria-label="Keyboard actions">
+      <button type="button" class="gate-key-action" data-key-action="backspace" aria-label="Backspace">⌫ Backspace</button>
+      <button type="button" class="gate-key-action" data-key-action="clear">Clear</button>
+      <button type="button" class="gate-key-action gate-key-enter" data-key-action="enter">Enter ↵</button>
+    </div>`;
+  host.dataset.ready = 'true';
+}
+
+function bindGateKeyboard() {
+  const host = document.getElementById('gate-keyboard');
+  if (!host || host.dataset.bound === 'true') return;
+  buildGateKeyboard();
+  host.dataset.bound = 'true';
+  host.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-key], button[data-key-action]');
+    if (!button || !host.contains(button)) return;
+    const input = document.getElementById('site-gate-input');
+    const form = document.getElementById('site-gate-form');
+    const error = document.getElementById('site-gate-error');
+    if (!input || !form) return;
+    const action = button.dataset.keyAction;
+    if (action === 'enter') {
+      if (typeof form.requestSubmit === 'function') form.requestSubmit();
+      else form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      return;
+    }
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? start;
+    if (button.dataset.key) {
+      const key = button.dataset.key;
+      input.value = input.value.slice(0, start) + key + input.value.slice(end);
+      try { input.setSelectionRange(start + key.length, start + key.length); } catch {}
+    } else if (action === 'backspace') {
+      const from = start === end ? Math.max(0, start - 1) : start;
+      input.value = input.value.slice(0, from) + input.value.slice(end);
+      try { input.setSelectionRange(from, from); } catch {}
+    } else if (action === 'clear') {
+      input.value = '';
+      try { input.setSelectionRange(0, 0); } catch {}
+    } else {
+      return;
+    }
+    if (error) error.textContent = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+}
+
 /* ============================================================================
    10. Load Configuration & Boot All 24 Pages
    ============================================================================ */
@@ -1851,6 +2404,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (gateInput) gateInput.placeholder = siteCopy('gateInputPlaceholder', 'Enter passcode');
   const gateButton = document.getElementById('site-gate-submit');
   if (gateButton) gateButton.textContent = siteCopy('gateButton', 'Let me in');
+  const gateKeyboardTitle = document.getElementById('gate-keyboard-title');
+  if (gateKeyboardTitle) gateKeyboardTitle.textContent = siteCopy('gateKeyboardTitle', 'Birthday RGB Keyboard');
+  const gateKeyboardHint = document.getElementById('gate-keyboard-hint');
+  if (gateKeyboardHint) gateKeyboardHint.textContent = siteCopy('gateKeyboardHint', 'A–Z + numpad · use the keys or type physically');
+  bindGateKeyboard();
   const introTagline = document.getElementById('intro-tagline');
   if (introTagline) introTagline.textContent = siteCopy('introTagline', 'One birthday. Twenty-four chapters. No self control.');
   const curtainBtn = document.getElementById('cinema-enter');
@@ -1861,6 +2419,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (saluteBtn) saluteBtn.textContent = siteCopy('saluteLabel', 'Salute');
   const lightboxClose = document.getElementById('lightbox-close-btn');
   if (lightboxClose) lightboxClose.setAttribute('aria-label', siteCopy('lightboxCloseLabel', 'Close photo'));
+  const lightboxPrev = document.getElementById('lightbox-prev-btn');
+  if (lightboxPrev) lightboxPrev.setAttribute('aria-label', siteCopy('lightboxPrevLabel', 'Previous photo'));
+  const lightboxNext = document.getElementById('lightbox-next-btn');
+  if (lightboxNext) lightboxNext.setAttribute('aria-label', siteCopy('lightboxNextLabel', 'Next photo'));
   const wordmark = document.getElementById('header-site-name');
   if (wordmark) wordmark.textContent = CONFIG.meta?.logoWordmark || siteName;
   const footerHeading = document.getElementById('footer-brand-heading');
@@ -1874,6 +2436,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   balloonsEngine.configure(CONFIG.meta?.balloons);
   initLightbox();
   initScrollProgress();
+  initHeaderBehavior();
   initCursorLayer();
   document.body.classList.add('release');
 
@@ -1884,22 +2447,54 @@ document.addEventListener('DOMContentLoaded', async () => {
   const nextBtn = document.getElementById('btn-next-page');
   if (prevBtn) prevBtn.addEventListener('click', () => {
     renderPage(currentPageNum > 1 ? currentPageNum - 1 : CONFIG.pages.length);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: preferredScrollBehavior() });
   });
   if (nextBtn) nextBtn.addEventListener('click', () => {
     renderPage(currentPageNum < CONFIG.pages.length ? currentPageNum + 1 : 1);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: preferredScrollBehavior() });
   });
   document.getElementById('brand-home-link').addEventListener('click', (e) => {
     e.preventDefault();
     renderPage(1);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: preferredScrollBehavior() });
   });
 
-  musicBtn.addEventListener('click', () => {
-    const on = sfx.toggleMusic();
-    musicBtn.textContent = on ? siteCopy('musicPauseLabel', 'Pause') : siteCopy('musicLabel', 'Music');
-  });
+  const mainMusicBtn = document.getElementById('btn-main-music-toggle');
+  const mainMusicLabel = document.getElementById('main-music-label');
+  const chapterMusicName = document.getElementById('chapter-music-name');
+  const musicCredit = document.getElementById('music-credit');
+  const mainMusicControl = document.querySelector('.main-music-control');
+  const updateMusicControls = (state) => {
+    musicBtn.textContent = state.chapterPlaying ? siteCopy('musicPauseLabel', 'Pause') : siteCopy('musicLabel', 'Music');
+    musicBtn.setAttribute('aria-pressed', String(state.chapterPlaying));
+    musicBtn.disabled = !state.enabled;
+    musicBtn.title = `${state.chapterTune}${state.chapterError ? ` — ${state.chapterError}` : ''}`;
+    musicBtn.setAttribute('aria-label', `${state.chapterPlaying ? 'Pause' : 'Play'} chapter ${state.chapterNumber} music: ${state.chapterTune}`);
+    mainMusicBtn.textContent = state.mainPlaying ? siteCopy('mainMusicPauseLabel', 'Pause main') : siteCopy('mainMusicPlayLabel', 'Play main');
+    mainMusicBtn.setAttribute('aria-pressed', String(state.mainPlaying));
+    mainMusicBtn.disabled = !state.enabled;
+    mainMusicBtn.title = `${state.mainTune}${state.mainError ? ` — ${state.mainError}` : ''}`;
+    mainMusicControl.hidden = !state.enabled;
+    mainMusicLabel.textContent = `${siteCopy('mainMusicLabel', 'Shared main · quiet')} · ${state.mainTune}`;
+    mainMusicLabel.classList.toggle('music-error', Boolean(state.mainError));
+    mainMusicLabel.title = [state.mainCredit, state.mainError].filter(Boolean).join(' — ');
+    const chapterStatus = state.chapterError || (state.chapterPlaying ? 'playing' : state.chapterUserPaused ? 'paused' : state.chapterKind === 'audio' ? 'ready' : 'synthesized fallback');
+    chapterMusicName.textContent = `Chapter ${String(state.chapterNumber).padStart(2, '0')} · ${state.chapterTune} · ${chapterStatus}`;
+    chapterMusicName.classList.toggle('music-error', Boolean(state.chapterError));
+    chapterMusicName.title = [state.chapterCredit, state.chapterError].filter(Boolean).join(' — ');
+    const credits = [...new Set([state.mainCredit, state.chapterCredit].filter(Boolean))];
+    if (musicCredit) {
+      musicCredit.textContent = credits.length ? `Audio credit: ${credits.join(' · ')}` : '';
+      musicCredit.hidden = !credits.length;
+      musicCredit.title = credits.join(' · ');
+    }
+  };
+  musicEngine.onChange = updateMusicControls;
+  musicEngine.configure(CONFIG.music || {});
+  musicEngine.setEnabled(CONFIG.meta?.musicEnabled !== false);
+  musicBtn.addEventListener('click', () => musicEngine.toggleTrack('chapter'));
+  mainMusicBtn.addEventListener('click', () => musicEngine.toggleTrack('main'));
+  updateMusicControls(musicEngine.getState());
   document.getElementById('btn-fireworks-burst').addEventListener('click', () => {
     sfx.fanfare();
     fireworks.salute();
@@ -1908,7 +2503,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   /* ---- First visit: passcode (if enabled) -> website ---- */
   const gateModal = document.getElementById('site-private-gate');
   const gateCfg = CONFIG.meta?.privateSiteGate || {};
-  const gateUnlocked = sessionStorage.getItem('aik_din_gate_unlocked') === 'true';
+  let gateUnlocked = sessionStorage.getItem('aik_din_gate_unlocked') === 'true';
 
   const gateForm = document.getElementById('site-gate-form');
   if (gateForm) {
@@ -1916,8 +2511,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       e.preventDefault();
       const code = document.getElementById('site-gate-input').value.trim();
       if (code === String(gateCfg.accessPin || '2026')) {
+        gateUnlocked = true;
         sessionStorage.setItem('aik_din_gate_unlocked', 'true');
         gateModal.classList.remove('open');
+        document.getElementById('site-gate-error').textContent = '';
+        // This submit is a user gesture, so browser audio policies allow it.
+        musicEngine.autoStart();
       } else {
         document.getElementById('site-gate-error').textContent = siteCopy('gateError', 'Wrong. Try again, genius.');
       }
@@ -1940,6 +2539,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     } else {
       enterBtn.addEventListener('click', () => {
         sessionStorage.setItem('aik_din_intro_seen', 'true');
+        if (!gateCfg.enabled || gateUnlocked) musicEngine.autoStart();
         document.body.classList.add('cinema-bars');
         intro.classList.add('open');
         setTimeout(() => {
@@ -1956,6 +2556,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   /* ---- Render the first page ---- */
   const hashMatch = window.location.hash.match(/#page-(\d+)/);
   renderPage(hashMatch ? Number(hashMatch[1]) : 1);
+
+  // Browsers require a gesture before audio. Run in the gesture itself (not a
+  // timer), after the target's click handler has applied any explicit pause.
+  const startMusicAfterGesture = (event) => {
+    if (gateCfg.enabled && !gateUnlocked) return;
+    if (intro && !seenIntro && !intro.classList.contains('done')) return;
+    if (event.type === 'keydown' && event.target.closest?.('button, a, input, select, textarea')) return;
+    musicEngine.autoStart();
+  };
+  document.addEventListener('click', startMusicAfterGesture);
+  document.addEventListener('keydown', startMusicAfterGesture);
 
   window.addEventListener('hashchange', () => {
     const m = window.location.hash.match(/#page-(\d+)/);
