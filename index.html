@@ -59,7 +59,7 @@
             <p id="site-gate-error" class="gate-error" role="alert"></p>
             <button id="site-gate-submit" type="submit" class="btn-action">Let me in</button>
           </form>
-          <p class="gate-login-note">After entry, quiet Main music and the current page’s birthday music can play together.</p>
+          <p class="gate-login-note">Main birthday music plays by default. Press Music for the current chapter and Main pauses automatically; press Play Main to switch back.</p>
         </section>
       </div>
     </div>
@@ -75,7 +75,7 @@
     </div>
   </div>
 
-  <!-- Header: only logo, Music and Salute. No page numbers or Admin link. -->
+  <!-- Shared header on every chapter: logo, Admin-date countdown, Music and Salute. -->
   <header class="site-header">
     <div class="header-inner">
       <a href="#page-1" id="brand-home-link" class="brand-logo">
@@ -85,6 +85,15 @@
           <small id="header-subline">A birthday celebration</small>
         </span>
       </a>
+      <div id="header-countdown" class="header-countdown" aria-label="Countdown to the birthday">
+        <span class="header-countdown-item"><strong id="hd-d">00</strong><small id="hd-days-label">days</small></span>
+        <span class="header-countdown-separator" aria-hidden="true">:</span>
+        <span class="header-countdown-item"><strong id="hd-h">00</strong><small id="hd-hours-label">hrs</small></span>
+        <span class="header-countdown-separator" aria-hidden="true">:</span>
+        <span class="header-countdown-item"><strong id="hd-m">00</strong><small id="hd-minutes-label">min</small></span>
+        <span class="header-countdown-separator" aria-hidden="true">:</span>
+        <span class="header-countdown-item"><strong id="hd-s">00</strong><small id="hd-seconds-label">sec</small></span>
+      </div>
       <div class="header-actions">
         <button id="btn-music-toggle" type="button" class="ghost-btn" aria-pressed="false">Music</button>
         <button id="btn-fireworks-burst" type="button" class="ghost-btn solid">Salute</button>
@@ -92,10 +101,10 @@
     </div>
   </header>
 
-  <!-- Separate shared-main control; the header still contains only logo/Music/Salute. -->
+  <!-- Separate Shared Main control lets every public visitor pause Main. -->
   <aside class="main-music-control" aria-label="Shared main music control">
     <div class="main-music-copy">
-      <strong id="main-music-label">Shared main · quiet</strong>
+      <strong id="main-music-label">Shared main · ready</strong>
       <small id="chapter-music-name">Chapter tune ready</small>
       <small id="music-credit" class="music-credit" hidden></small>
     </div>

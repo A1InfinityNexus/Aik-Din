@@ -49,7 +49,7 @@
         <button class="tab-btn" data-tab="tab-publish" type="button">Publish &amp; Backup</button>
       </div>
       <div class="sidebar-foot">
-        <a class="btn outline" href="index.html" target="_blank" rel="noopener">Preview site</a>
+        <a class="btn outline" href="index.html" target="_blank" rel="noopener">Published site</a>
         <button class="btn danger" id="btn-reset" type="button">Discard local draft</button>
       </div>
     </aside>
@@ -62,7 +62,7 @@
           <small id="draft-status" class="draft-status">Loading your draft…</small>
         </div>
         <div class="top-actions">
-          <a class="btn outline" id="btn-preview-site" href="index.html" target="_blank" rel="noopener">Preview draft</a>
+          <a class="btn outline" id="btn-preview-site" href="index.html?preview=draft" target="_blank" rel="noopener">Preview draft</a>
           <button class="btn outline" id="btn-export" type="button">Export JSON</button>
           <button class="btn green" id="btn-save" type="button">Save draft</button>
           <button class="btn" id="btn-publish-top" type="button">Publish site</button>
@@ -87,8 +87,8 @@
         <section id="tab-media" class="tab-pane">
           <div class="panel">
             <h2>Add public photos &amp; videos</h2>
-            <p class="muted">Paste a public image URL, direct MP4/WebM link, YouTube, Vimeo, TikTok or a public Google Drive link—or upload multiple files. There is no item-count cap.</p>
-            <p class="hint">Image and video frames auto-fit with <strong>contain</strong>, so nothing is cropped. TikTok embeds may include TikTok’s watermark; use an original watermark-free upload when clean video is required.</p>
+            <p class="muted">Paste a public image URL, direct MP4/WebM link, YouTube, Vimeo, full TikTok /video/ URL or a public Google Drive link—or upload multiple files. There is no item-count cap; new items append in order.</p>
+            <p class="hint">Photos use a five-column grid on wide screens and flow into new rows without cropping. Videos have their own heading below the photos and a single-player carousel with outside previous/next buttons—no right-side rail, blank media cards or public Open link cards. Direct MP4/WebM files give the cleanest video-only playback. TikTok’s own embed can retain TikTok branding and watermark; clean video-only playback requires an original direct video file.</p>
             <div class="grid2">
               <div class="field"><label>Put it in chapter</label><select id="ms-chapter" class="select"></select></div>
               <div class="field"><label>Link type</label>
@@ -130,10 +130,10 @@
         <section id="tab-music" class="tab-pane">
           <div class="panel">
             <h2>Music for Shared Main &amp; Pages 01–24</h2>
-            <p class="muted">Give Shared Main and every page its own birthday music name, direct public audio URL or upload. After the first valid visitor gesture, quiet Main and the current page track start together when the browser permits. Either can be paused independently; changing pages switches only the page track and never force-restarts a paused Main.</p>
+            <p class="muted">Give Shared Main and every page its own birthday music name, direct public audio URL or upload. After the first valid visitor gesture, only Shared Main starts. Press the header Music button for the current chapter and Main pauses automatically; press Play Main to switch back. Only one track is audible at a time, and visitors can always pause Main. Empty rows use gentle, browser-generated Happy Birthday melody arrangements—no unrelated fallback loops or remote audio required.</p>
             <div class="toggle-row"><span>Enable chapter and Shared Main music controls</span><input id="g-musicEnabled" type="checkbox" /></div>
             <div class="publish-note"><strong>Use direct audio files, not page links.</strong> MP3, OGG, WAV, M4A and other browser-supported audio URLs work best. YouTube, Spotify and ordinary webpage URLs are not direct music files. The host must allow public hotlinking; CORS is not required for ordinary HTML audio playback. Only upload music you have the right to share.</div>
-            <div class="publish-note"><strong>Uploads and publishing:</strong> a chosen file is embedded in this browser’s draft and can be previewed immediately on the assigned page. Save or publish the config to keep it; publishing makes the embedded audio part of the public config. Browser-storage and GitHub file-size limits apply, so a direct public URL is recommended for large files. Clearing a row restores its original synthesized fallback.</div>
+            <div class="publish-note"><strong>Uploads and publishing:</strong> a chosen file is embedded in this browser’s draft and can be previewed immediately on the assigned page. Save or publish the config to keep it; publishing makes the embedded audio part of the public config. Browser-storage and GitHub file-size limits apply, so a direct public URL is recommended for large files. Clearing a row restores its Happy Birthday browser arrangement.</div>
           </div>
           <div id="music-track-list" class="music-track-list"></div>
         </section>
@@ -195,7 +195,7 @@
         <section id="tab-date" class="tab-pane">
           <div class="panel">
             <h2>One date controls the whole site</h2>
-            <p class="muted">Choose the birthday date once. Every date token, headline and countdown uses this exact local date.</p>
+            <p class="muted">Choose the birthday date once. Every date token, headline, chapter countdown and the center header countdown uses this exact local date on all 24 pages.</p>
             <div class="field">
               <label for="g-birthdayDate">Admin birthday date</label>
               <input id="g-birthdayDate" class="input" type="date" min="2020-01-01" max="2100-12-31" required />
