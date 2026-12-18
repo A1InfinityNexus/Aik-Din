@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/style.css?v=3" />
 </head>
 <body>
 
@@ -59,7 +59,7 @@
             <p id="site-gate-error" class="gate-error" role="alert"></p>
             <button id="site-gate-submit" type="submit" class="btn-action">Let me in</button>
           </form>
-          <p class="gate-login-note">Main birthday music plays by default. Press Music for the current chapter and Main pauses automatically; press Play Main to switch back.</p>
+          <p class="gate-login-note">Main birthday music plays by default. Press Music for the current chapter and Main pauses automatically; use the header 🔊 / 🔇 emoji to pause or resume Main.</p>
         </section>
       </div>
     </div>
@@ -75,7 +75,7 @@
     </div>
   </div>
 
-  <!-- Shared header on every chapter: logo, Admin-date countdown, Music and Salute. -->
+  <!-- Shared header: logo, Admin-date countdown, chapter Music, Main emoji and Salute. -->
   <header class="site-header">
     <div class="header-inner">
       <a href="#page-1" id="brand-home-link" class="brand-logo">
@@ -96,20 +96,11 @@
       </div>
       <div class="header-actions">
         <button id="btn-music-toggle" type="button" class="ghost-btn" aria-pressed="false">Music</button>
+        <button id="btn-main-music-toggle" type="button" class="ghost-btn main-music-emoji" aria-pressed="false" aria-label="Play main music" title="Main music">🔇</button>
         <button id="btn-fireworks-burst" type="button" class="ghost-btn solid">Salute</button>
       </div>
     </div>
   </header>
-
-  <!-- Separate Shared Main control lets every public visitor pause Main. -->
-  <aside class="main-music-control" aria-label="Shared main music control">
-    <div class="main-music-copy">
-      <strong id="main-music-label">Shared main · ready</strong>
-      <small id="chapter-music-name">Chapter tune ready</small>
-      <small id="music-credit" class="music-credit" hidden></small>
-    </div>
-    <button id="btn-main-music-toggle" type="button" class="ghost-btn" aria-pressed="false">Play main</button>
-  </aside>
 
   <main id="page-stage"></main>
 
@@ -119,6 +110,6 @@
     <p id="footer-copy-text">A birthday celebration</p>
   </footer>
 
-  <script src="assets/app.js"></script>
+  <script src="assets/app.js?v=3"></script>
 </body>
 </html>

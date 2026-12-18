@@ -6,8 +6,8 @@
  * 1. Windows Vista/7 Screensaver-Style 3D Glossy Floating & Bouncing Balloons
  *    active on ALL 24 pages (plus pop-on-click!)
  * 2. 24 Full-Length Pages with Hash Routing (#page-1 .. #page-24)
- * 3. Smart Auto-Media Detector: Paste ANY link (YouTube, Shorts, Vimeo, MP4,
- *    WebM, or Image URL/DataURI) in Admin and Aik-Din renders video or photo!
+ * 3. Smart Media Detector: images and direct MP4/WebM files render locally;
+ *    TikTok and other third-party embed links are never rendered publicly!
  * 4. Every Single Image is Clickable -> Opens Full-Screen Lightbox
  * 5. 8 Interactive Mini-Games & Widgets across the 24 Pages
  * ============================================================================
@@ -21,6 +21,7 @@ let currentPageNum = 1;
 let activeGameInterval = null;
 let activeCountdownInterval = null;
 let activeMemoryCleanup = null;
+let activeVideoCarouselCleanup = null;
 
 /* ============================================================================
    1. Smart Auto-Media Link Detector (Image vs YouTube vs Vimeo vs Direct Video)
@@ -42,24 +43,19 @@ function detectMediaType(rawUrl, hint = 'auto') {
   const lower = url.toLowerCase();
 
   const ytMatch = url.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?[^#]*?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-z0-9_-]{6,})/i);
-  if (ytMatch) {
-    return { kind: 'iframe', src: `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?rel=0&controls=1`, provider: 'youtube' };
-  }
+  if (ytMatch) return { kind: 'external', src: url, provider: 'youtube' };
   const vimeoMatch = lower.match(/(?:player\.)?vimeo\.com\/(?:video\/)?(\d+)/i);
-  if (vimeoMatch) return { kind: 'iframe', src: `https://player.vimeo.com/video/${vimeoMatch[1]}`, provider: 'vimeo' };
+  if (vimeoMatch) return { kind: 'external', src: url, provider: 'vimeo' };
   const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([A-Za-z0-9_-]+)/i);
-  if (driveMatch) return { kind: 'iframe', src: `https://drive.google.com/file/d/${driveMatch[1]}/preview`, provider: 'drive' };
+  if (driveMatch) return { kind: 'external', src: url, provider: 'drive' };
   const tiktokMatch = url.match(/tiktok\.com\/(?:@[^/]+\/video\/|embed(?:\/v2)?\/)([0-9]+)/i);
-  if (tiktokMatch) {
-    return { kind: 'iframe', src: `https://www.tiktok.com/embed/v2/${tiktokMatch[1]}`, provider: 'tiktok' };
-  }
-  if (/^https?:\/\/(?:vm|vt)\.tiktok\.com\//i.test(url)) {
+  if (tiktokMatch || /^https?:\/\/(?:vm|vt)\.tiktok\.com\//i.test(url)) {
     return { kind: 'external', src: url, provider: 'tiktok' };
   }
 
   if (/^data:video\//i.test(url)) return { kind: 'video', src: url, provider: 'upload' };
   if (/^data:image\//i.test(url)) return { kind: 'image', src: url, provider: 'upload' };
-  if (hint === 'embed') return { kind: 'iframe', src: url, provider: 'embed' };
+  if (hint === 'embed') return { kind: 'external', src: url, provider: 'embed' };
   if (hint === 'video') return { kind: 'video', src: url, provider: 'video' };
   if (hint === 'image') return { kind: 'image', src: url, provider: 'image' };
   let path = lower;
@@ -340,8 +336,8 @@ class AikDinMusicEngine {
     if (!this.mainGain) {
       this.mainGain = ctx.createGain();
       this.chapterGain = ctx.createGain();
-      this.mainGain.gain.value = 0.20;
-      this.chapterGain.gain.value = 0.55;
+      this.mainGain.gain.value = 0.48;
+      this.chapterGain.gain.value = 0.78;
       this.mainGain.connect(ctx.destination);
       this.chapterGain.connect(ctx.destination);
     }
@@ -394,7 +390,7 @@ class AikDinMusicEngine {
     const audio = document.createElement('audio');
     audio.preload = 'auto';
     audio.loop = true;
-    audio.volume = track === 'main' ? 0.32 : 0.72;
+    audio.volume = track === 'main' ? 0.72 : 0.90;
     audio.src = url;
     audio.addEventListener('error', () => {
       if (this.audio[track] !== audio) return;
@@ -449,10 +445,10 @@ class AikDinMusicEngine {
     const [offset, beats] = tune.melody[index];
     const beatSeconds = 60 / tune.bpm;
     const stepSeconds = beats * beatSeconds;
-    this.tone(track, midiToFreq(tune.root + offset), Math.max(0.09, stepSeconds * 0.82), track === 'main' ? 0.12 : 0.15, tune.wave);
+    this.tone(track, midiToFreq(tune.root + offset), Math.max(0.09, stepSeconds * 0.82), 0.18, tune.wave);
     if (index % tune.bassEvery === 0) {
       const bassIndex = Math.floor(index / tune.bassEvery) % tune.bass.length;
-      this.tone(track, midiToFreq(tune.root + tune.bass[bassIndex] - 12), Math.min(1.8, stepSeconds * tune.bassEvery * 0.8), 0.065, 'sine');
+      this.tone(track, midiToFreq(tune.root + tune.bass[bassIndex] - 12), Math.min(1.8, stepSeconds * tune.bassEvery * 0.8), 0.075, 'sine');
     }
     this.indices[track] = (index + 1) % tune.melody.length;
     const loopGap = this.indices[track] === 0 ? tune.gap * beatSeconds : 0;
@@ -648,7 +644,7 @@ class WindowsScreensaverBalloons {
       if (!this.enabled || !this.poppable) return;
       // Do not intercept clicks on interactive UI elements
       const target = e.target && e.target.closest ? e.target : document.body;
-      if (target.closest('button, a, input, select, textarea, video, iframe, .clickable-photo, .mem-tile')) {
+      if (target.closest('button, a, input, select, textarea, video, .clickable-photo, .mem-tile')) {
         return;
       }
       const mx = e.clientX;
@@ -1029,7 +1025,7 @@ function initLightbox() {
 }
 
 /* ============================================================================
-   6. Five-column photo grid + separate, video-only carousel below it
+   6. Five-column photo grid + five-at-a-time, direct-video-only carousel
    ============================================================================ */
 function renderMediaGridHTML(mediaItems = []) {
   const photos = [];
@@ -1039,9 +1035,9 @@ function renderMediaGridHTML(mediaItems = []) {
     if (!detected.src) return;
     const entry = { item, detected };
     if (detected.kind === 'image') photos.push(entry);
-    // Short TikTok links cannot be embedded as a clean player; never add an
-    // "Open link" card to the public gallery. Admin explains the replacement.
-    else if (detected.kind !== 'external') videos.push(entry);
+    // Public videos are direct files only. TikTok, YouTube, Vimeo, Drive and
+    // other third-party frames are never rendered, so their UI cannot leak in.
+    else if (detected.kind === 'video') videos.push(entry);
   });
   if (!photos.length && !videos.length) return '';
 
@@ -1057,15 +1053,14 @@ function renderMediaGridHTML(mediaItems = []) {
     </article>`).join('');
 
   const videoCards = videos.map(({ item, detected }, index) => {
-    let player = '';
-    if (detected.kind === 'iframe') {
-      const initialSrc = index === 0 ? ` src="${esc(detected.src)}"` : '';
-      player = `<iframe class="media-iframe" data-video-src="${esc(detected.src)}"${initialSrc} title="${esc(item.title || 'Video player')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-    } else if (detected.kind === 'video') {
-      player = `<video class="media-video-player" src="${esc(detected.src)}" controls playsinline preload="metadata"></video>`;
-    }
-    if (!player) return '';
-    return `<article class="media-card video-card ${detected.provider === 'tiktok' ? 'tiktok-card' : ''} ${index === 0 ? 'active' : ''}" data-video-slide data-media-provider="${esc(detected.provider || '')}" data-media-kind="${esc(detected.kind)}" aria-hidden="${index === 0 ? 'false' : 'true'}"><div class="media-thumb-wrap">${player}</div></article>`;
+    const poster = safeMediaUrl(item.poster || '');
+    const posterAttribute = poster ? ` poster="${esc(poster)}"` : '';
+    return `
+    <article class="media-card video-card ${index < 5 ? 'active' : ''}" data-video-slide data-media-provider="direct" data-media-kind="video" aria-hidden="${index < 5 ? 'false' : 'true'}" ${index < 5 ? '' : 'hidden'}>
+      <div class="media-thumb-wrap">
+        <video class="media-video-player" src="${esc(detected.src)}"${posterAttribute} controls playsinline preload="metadata" aria-label="${esc(item.title || 'Birthday video')}"></video>
+      </div>
+    </article>`;
   }).join('');
 
   return `<div class="media-layout ${photos.length ? 'has-photos' : ''} ${videos.length ? 'has-videos' : ''}">
@@ -1081,7 +1076,7 @@ function renderMediaGridHTML(mediaItems = []) {
       <div class="media-section-heading"><h3>${esc(siteCopy('videoGalleryHeading', 'Birthday videos'))}</h3></div>
       <div class="video-carousel" data-video-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="${esc(siteCopy('videoColumnLabel', 'Videos'))}">
         <button type="button" class="video-nav video-prev" data-video-prev aria-label="${esc(siteCopy('videoPrevLabel', 'Previous video'))}">‹</button>
-        <div class="video-stage"><div class="video-track">${videoCards}</div></div>
+        <div class="video-stage"><div class="video-track" style="--video-visible:5;">${videoCards}</div></div>
         <button type="button" class="video-nav video-next" data-video-next aria-label="${esc(siteCopy('videoNextLabel', 'Next video'))}">›</button>
       </div>
       <p class="sr-only" data-video-status aria-live="polite"></p>
@@ -1089,51 +1084,72 @@ function renderMediaGridHTML(mediaItems = []) {
   </div>`;
 }
 
+function videoVisibleCount() {
+  const width = window.innerWidth || document.documentElement.clientWidth || 1440;
+  if (width >= 1200) return 5;
+  if (width >= 960) return 4;
+  if (width >= 720) return 3;
+  if (width >= 480) return 2;
+  return 1;
+}
+
 function bindVideoCarousels() {
+  // renderPage cleans up the previous page before replacing its DOM. This
+  // guard also makes repeated binding on the same page harmless.
+  if (activeVideoCarouselCleanup) return;
+  const cleanups = [];
   document.querySelectorAll('[data-video-carousel]').forEach((carousel) => {
     if (carousel.dataset.bound === 'true') return;
     const cards = Array.from(carousel.querySelectorAll('[data-video-slide]'));
+    const track = carousel.querySelector('.video-track');
     const previous = carousel.querySelector('[data-video-prev]');
     const next = carousel.querySelector('[data-video-next]');
     const status = carousel.parentElement.querySelector('[data-video-status]');
-    if (!cards.length || !previous || !next) return;
-    let index = Math.max(0, cards.findIndex((card) => card.classList.contains('active')));
+    if (!cards.length || !track || !previous || !next) return;
+    let startIndex = 0;
 
-    const activate = (requestedIndex) => {
-      index = (requestedIndex + cards.length) % cards.length;
+    const activate = (requestedStart) => {
+      const visible = Math.min(videoVisibleCount(), cards.length);
+      const maxStart = Math.max(0, cards.length - visible);
+      const positions = maxStart + 1;
+      startIndex = maxStart ? ((requestedStart % positions) + positions) % positions : 0;
+      const endIndex = Math.min(cards.length, startIndex + visible);
       cards.forEach((card, cardIndex) => {
-        const selected = cardIndex === index;
+        const selected = cardIndex >= startIndex && cardIndex < endIndex;
+        card.hidden = !selected;
         card.classList.toggle('active', selected);
         card.setAttribute('aria-hidden', String(!selected));
         card.querySelectorAll('video').forEach((video) => {
           if (!selected) video.pause();
         });
-        const frame = card.querySelector('iframe[data-video-src]');
-        if (frame) {
-          if (selected) {
-            const src = frame.dataset.videoSrc;
-            if (src && frame.getAttribute('src') !== src) frame.setAttribute('src', src);
-          } else if (frame.hasAttribute('src')) {
-            // Removing a cross-origin frame is the reliable way to stop its audio.
-            frame.removeAttribute('src');
-          }
-        }
       });
-      const multiple = cards.length > 1;
+      track.style.setProperty('--video-visible', String(visible));
+      const multiple = cards.length > visible;
       previous.disabled = !multiple;
       next.disabled = !multiple;
-      if (status) status.textContent = `Video ${index + 1} of ${cards.length}`;
+      carousel.dataset.videoStart = String(startIndex);
+      carousel.dataset.videoVisible = String(visible);
+      if (status) status.textContent = `Videos ${startIndex + 1}–${endIndex} of ${cards.length}`;
     };
 
-    previous.addEventListener('click', () => activate(index - 1));
-    next.addEventListener('click', () => activate(index + 1));
+    previous.addEventListener('click', () => activate(startIndex - 1));
+    next.addEventListener('click', () => activate(startIndex + 1));
     carousel.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') { event.preventDefault(); activate(index - 1); }
-      if (event.key === 'ArrowRight') { event.preventDefault(); activate(index + 1); }
+      if (event.target !== carousel) return;
+      if (event.key === 'ArrowLeft') { event.preventDefault(); activate(startIndex - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); activate(startIndex + 1); }
     });
+    const onResize = () => activate(startIndex);
+    window.addEventListener('resize', onResize, { passive: true });
+    cleanups.push(() => window.removeEventListener('resize', onResize));
+    cleanups.push(() => cards.forEach((card) => card.querySelectorAll('video').forEach((video) => video.pause())));
     carousel.dataset.bound = 'true';
-    activate(index);
+    activate(0);
   });
+  activeVideoCarouselCleanup = () => {
+    cleanups.forEach((cleanup) => cleanup());
+    activeVideoCarouselCleanup = null;
+  };
 }
 
 /* ============================================================================
@@ -1566,6 +1582,7 @@ function renderPage(pageNum) {
   if (activeGameInterval) { clearInterval(activeGameInterval); activeGameInterval = null; }
   if (activeCountdownInterval) { clearInterval(activeCountdownInterval); activeCountdownInterval = null; }
   if (activeMemoryCleanup) { activeMemoryCleanup(); activeMemoryCleanup = null; }
+  if (activeVideoCarouselCleanup) activeVideoCarouselCleanup();
   closeLightbox(false);
 
   const total = CONFIG.pages.length;
@@ -2510,35 +2527,20 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   const mainMusicBtn = document.getElementById('btn-main-music-toggle');
-  const mainMusicLabel = document.getElementById('main-music-label');
-  const chapterMusicName = document.getElementById('chapter-music-name');
-  const musicCredit = document.getElementById('music-credit');
-  const mainMusicControl = document.querySelector('.main-music-control');
   const updateMusicControls = (state) => {
     musicBtn.textContent = state.chapterPlaying ? siteCopy('musicPauseLabel', 'Pause') : siteCopy('musicLabel', 'Music');
     musicBtn.setAttribute('aria-pressed', String(state.chapterPlaying));
     musicBtn.disabled = !state.enabled;
-    musicBtn.title = `${state.chapterTune}${state.chapterError ? ` — ${state.chapterError}` : ''}`;
+    musicBtn.title = [state.chapterTune, state.chapterCredit, state.chapterError].filter(Boolean).join(' — ');
     musicBtn.setAttribute('aria-label', `${state.chapterPlaying ? 'Pause' : 'Play'} chapter ${state.chapterNumber} music: ${state.chapterTune}`);
-    mainMusicBtn.textContent = state.mainPlaying ? siteCopy('mainMusicPauseLabel', 'Pause main') : siteCopy('mainMusicPlayLabel', 'Play main');
+    // One compact header emoji replaces the former floating status panel.
+    mainMusicBtn.textContent = state.mainError ? '⚠️' : state.mainPlaying ? '🔊' : '🔇';
     mainMusicBtn.setAttribute('aria-pressed', String(state.mainPlaying));
     mainMusicBtn.disabled = !state.enabled;
-    mainMusicBtn.title = `${state.mainTune}${state.mainError ? ` — ${state.mainError}` : ''}`;
-    mainMusicControl.hidden = !state.enabled;
-    const mainStatus = state.mainError || (state.mainPlaying ? 'playing' : state.mainUserPaused ? 'paused' : state.chapterPlaying ? 'paused for chapter' : 'ready');
-    mainMusicLabel.textContent = `${siteCopy('mainMusicLabel', 'Shared main')} · ${mainStatus} · ${state.mainTune}`;
-    mainMusicLabel.classList.toggle('music-error', Boolean(state.mainError));
-    mainMusicLabel.title = [state.mainCredit, state.mainError].filter(Boolean).join(' — ');
-    const chapterStatus = state.chapterError || (state.chapterPlaying ? 'playing' : state.chapterUserPaused ? 'paused' : state.chapterKind === 'audio' ? 'ready' : 'birthday synth ready');
-    chapterMusicName.textContent = `Chapter ${String(state.chapterNumber).padStart(2, '0')} · ${state.chapterTune} · ${chapterStatus}`;
-    chapterMusicName.classList.toggle('music-error', Boolean(state.chapterError));
-    chapterMusicName.title = [state.chapterCredit, state.chapterError].filter(Boolean).join(' — ');
-    const credits = [...new Set([state.mainCredit, state.chapterCredit].filter(Boolean))];
-    if (musicCredit) {
-      musicCredit.textContent = credits.length ? `Audio credit: ${credits.join(' · ')}` : '';
-      musicCredit.hidden = !credits.length;
-      musicCredit.title = credits.join(' · ');
-    }
+    mainMusicBtn.hidden = !state.enabled;
+    mainMusicBtn.classList.toggle('music-error', Boolean(state.mainError));
+    mainMusicBtn.title = [state.mainTune, state.mainCredit, state.mainError].filter(Boolean).join(' — ');
+    mainMusicBtn.setAttribute('aria-label', `${state.mainPlaying ? 'Pause' : 'Play'} main music: ${state.mainTune}${state.mainError ? ` — ${state.mainError}` : ''}`);
   };
   musicEngine.onChange = updateMusicControls;
   musicEngine.configure(CONFIG.music || {});

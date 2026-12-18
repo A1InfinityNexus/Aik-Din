@@ -227,29 +227,22 @@ body::after {
 .ghost-btn.solid:hover { background: var(--c-white); color: var(--c-black); border-color: var(--c-white); }
 .ghost-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-.main-music-control {
-  position: fixed;
-  right: 14px;
-  bottom: 14px;
-  z-index: 70;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  max-width: calc(100vw - 28px);
-  padding: 10px 12px 10px 16px;
-  border: 1px solid rgba(212, 175, 55, 0.42);
-  border-radius: 16px;
-  background: rgba(8, 8, 8, 0.90);
-  box-shadow: 0 14px 40px rgba(8, 8, 8, 0.42);
-  backdrop-filter: blur(14px);
+.main-music-emoji {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.08rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
-.main-music-copy { display: grid; min-width: 0; line-height: 1.35; }
-.main-music-copy strong { max-width: 320px; overflow: hidden; color: var(--c-gold); font-size: 0.68rem; letter-spacing: 0.10em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
-.main-music-copy small { max-width: 320px; overflow: hidden; color: var(--ink-soft); font-size: 0.66rem; text-overflow: ellipsis; white-space: nowrap; }
-.main-music-copy strong.music-error, .main-music-copy small.music-error { color: var(--c-red); }
-.main-music-copy small.music-error { white-space: normal; }
-.main-music-copy small.music-credit { color: var(--ink-soft); font-size: 0.60rem; white-space: normal; }
-.main-music-control .ghost-btn { flex: 0 0 auto; }
+.main-music-emoji[aria-pressed="true"] {
+  border-color: var(--c-gold);
+  color: var(--c-gold);
+  background: rgba(212, 175, 55, 0.10);
+}
+.main-music-emoji.music-error { border-color: var(--c-red); }
 
 /* --------------------------------------------------------------------------
    Page shell
@@ -546,8 +539,7 @@ main {
 
 .media-thumb-wrap { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #080808; }
 .media-thumb-wrap img,
-.media-thumb-wrap video,
-.media-thumb-wrap iframe {
+.media-thumb-wrap video {
   width: 100%; height: 100%;
   object-fit: contain;
   display: block;
@@ -556,7 +548,7 @@ main {
   cursor: zoom-in;
 }
 .media-card:hover .media-thumb-wrap img { transform: none; }
-.media-thumb-wrap video, .media-thumb-wrap iframe { cursor: default; }
+.media-thumb-wrap video { cursor: default; }
 
 .zoom-badge {
   position: absolute;
@@ -630,70 +622,67 @@ main {
 .photo-card .media-thumb-wrap img { object-fit: contain; }
 .photo-card:hover { transform: translateY(-3px); border: 0; box-shadow: none; }
 
-/* Videos are below the photos, never in a sticky/right-side rail. Only the
-   active player is displayed; the previous/next buttons stay outside it. */
+/* Direct videos sit below the photos. Five are visible on wide screens;
+   outside arrows slide the window to videos 6, 7, 8 and beyond. */
 .video-column {
-  margin-top: 34px;
-  padding-top: 28px;
+  margin-top: 24px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
 }
 .video-carousel {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) 52px;
-  gap: 14px;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  gap: 10px;
   align-items: center;
   outline: none;
 }
-.video-carousel:focus-visible .video-stage { outline: 1px solid var(--c-gold); outline-offset: 6px; }
+.video-carousel:focus-visible .video-stage { outline: 1px solid var(--c-gold); outline-offset: 5px; }
 .video-nav {
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   border: 1px solid rgba(212, 175, 55, 0.58);
   border-radius: 50%;
   color: var(--c-gold);
   background: rgba(8, 8, 8, 0.92);
   cursor: pointer;
   font-family: var(--font-serif);
-  font-size: 2.4rem;
+  font-size: 2.2rem;
   line-height: 1;
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 .video-nav:hover, .video-nav:focus-visible { border-color: var(--c-white); color: var(--c-black); background: var(--c-gold); outline: none; }
 .video-nav:disabled { opacity: 0.3; cursor: default; }
-.video-stage { min-width: 0; display: flex; align-items: center; justify-content: center; }
-.video-track { display: flex; justify-content: center; width: 100%; min-width: 0; }
+.video-stage { min-width: 0; overflow: hidden; background: transparent; }
+.video-track {
+  --video-visible: 5;
+  display: grid;
+  grid-template-columns: repeat(var(--video-visible), minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
 .video-card {
-  display: none;
+  display: block;
   width: 100%;
   min-width: 0;
   margin: 0;
   border: 0;
-  border-radius: 0;
-  background: transparent;
-  overflow: visible;
+  border-radius: 10px;
+  background: var(--c-black);
+  overflow: hidden;
 }
-.video-card.active { display: block; }
 .video-card:hover { transform: none; border: 0; box-shadow: none; }
 .video-card .media-thumb-wrap {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 9 / 16;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
   background: var(--c-black);
 }
-.video-card.tiktok-card { width: min(100%, 420px); }
-.video-card.tiktok-card .media-thumb-wrap { aspect-ratio: 9 / 16; }
-.video-card[data-media-kind="video"] .media-thumb-wrap {
-  aspect-ratio: auto;
-  display: flex;
-  justify-content: center;
-  overflow: visible;
-  background: transparent;
-}
-.video-card iframe, .video-card video {
+.video-card video {
   display: block;
   width: 100%;
   height: 100%;
@@ -702,7 +691,6 @@ main {
   background: var(--c-black);
   cursor: default;
 }
-.video-card[data-media-kind="video"] video { height: auto; max-height: 75vh; border-radius: 12px; }
 
 /* Original local floral artwork fills the former empty right-side gaps. */
 .gallery-flowers { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
@@ -1277,7 +1265,9 @@ main {
   .media-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
   .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .video-carousel { grid-template-columns: 42px minmax(0, 1fr) 42px; gap: 7px; }
+  .video-track { gap: 7px; }
   .video-nav { width: 42px; height: 42px; font-size: 2rem; }
+  .main-music-emoji { width: 34px; height: 34px; padding: 0; font-size: 0.96rem; }
   .gallery-flower { right: -35px; width: 100px; opacity: 0.14; }
   .gallery-flower-lower { display: none; }
   .memory-board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 100%; }
@@ -1294,10 +1284,14 @@ main {
   .lightbox-nav { width: 40px; height: 40px; font-size: 2rem; }
   .lightbox-close { top: 12px; right: 12px; }
   .lightbox-img { max-height: 78vh; }
-  .main-music-control { right: 10px; bottom: 10px; left: 10px; justify-content: space-between; max-width: none; }
-  .main-music-copy small { max-width: 52vw; }
   .chapter-endnav { flex-direction: column; align-items: stretch; }
   .endnav-pair { justify-content: center; }
+}
+@media (max-width: 520px) {
+  .brand-wordmark { display: none; }
+  .header-actions { gap: 5px; }
+  .header-actions .ghost-btn { padding: 7px 8px; }
+  .main-music-emoji { width: 34px; height: 34px; padding: 0; }
 }
 
 /* Admin can switch the whole animation layer off */

@@ -45,9 +45,9 @@ const COPY_GROUPS = [
     ['headerSubline', 'Header subtitle', 'Celebrating {{name}}'],
     ['musicLabel', 'Music button', 'Music'],
     ['musicPauseLabel', 'Music button while playing', 'Pause'],
-    ['mainMusicLabel', 'Shared main control label', 'Shared main'],
-    ['mainMusicPlayLabel', 'Shared main play button', 'Play main'],
-    ['mainMusicPauseLabel', 'Shared main pause button', 'Pause main'],
+    ['mainMusicLabel', 'Main music accessibility label', 'Main music'],
+    ['mainMusicPlayLabel', 'Main music play accessibility text', 'Play main music'],
+    ['mainMusicPauseLabel', 'Main music pause accessibility text', 'Pause main music'],
     ['saluteLabel', 'Fireworks button', 'Salute'],
     ['gateEyebrow', 'Passcode eyebrow', 'Aik-Din • Private Celebration'],
     ['gateTitle', 'Passcode title', 'Oi. Password.'],
@@ -72,7 +72,7 @@ const COPY_GROUPS = [
     ['storyLabel', 'Story section label', 'The story bit'],
     ['galleryLabel', 'Gallery section label', 'Look at this'],
     ['galleryHeading', 'Gallery heading', 'Birthday photos & videos'],
-    ['gallerySub', 'Gallery subtitle', 'Photos open full screen. Use the outside arrows to browse videos without opening a new page.', 'textarea'],
+    ['gallerySub', 'Gallery subtitle', 'Five clean videos appear together. Use the outside arrows to slide to 6, 7, 8 and beyond—no TikTok or third-party player.', 'textarea'],
     ['timelineLabel', 'Timeline label', 'In order'],
     ['timelineHeading', 'Timeline heading', 'How this happened'],
     ['reflectionLabel', 'Reflection label', 'Serious bit'],
@@ -253,17 +253,16 @@ function detect(url, hint = 'auto') {
   if (!u) return { kind: 'invalid', label: 'ADD A PUBLIC LINK', cls: 'img', src: '' };
   const lower = u.toLowerCase();
   const yt = u.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?[^#]*?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-z0-9_-]{6,})/i);
-  if (yt) return { kind: 'iframe', label: 'YOUTUBE', cls: 'vid', src: `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0&controls=1` };
+  if (yt) return { kind: 'external', label: 'YOUTUBE · DISABLED', cls: 'vid', src: u };
   const vm = lower.match(/(?:player\.)?vimeo\.com\/(?:video\/)?(\d+)/i);
-  if (vm) return { kind: 'iframe', label: 'VIMEO', cls: 'vid', src: `https://player.vimeo.com/video/${vm[1]}` };
+  if (vm) return { kind: 'external', label: 'VIMEO · DISABLED', cls: 'vid', src: u };
   const drive = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([A-Za-z0-9_-]+)/i);
-  if (drive) return { kind: 'iframe', label: 'GOOGLE DRIVE', cls: 'vid', src: `https://drive.google.com/file/d/${drive[1]}/preview` };
+  if (drive) return { kind: 'external', label: 'GOOGLE DRIVE · DISABLED', cls: 'vid', src: u };
   const tiktok = u.match(/tiktok\.com\/(?:@[^/]+\/video\/|embed(?:\/v2)?\/)([0-9]+)/i);
-  if (tiktok) return { kind: 'iframe', label: 'TIKTOK', cls: 'vid', src: `https://www.tiktok.com/embed/v2/${tiktok[1]}` };
-  if (/^https?:\/\/(?:vm|vt)\.tiktok\.com\//i.test(u)) return { kind: 'external', label: 'TIKTOK LINK', cls: 'vid', src: u };
+  if (tiktok || /^https?:\/\/(?:vm|vt)\.tiktok\.com\//i.test(u)) return { kind: 'external', label: 'TIKTOK · DISABLED', cls: 'vid', src: u };
   if (/^data:video\//i.test(u)) return { kind: 'video', label: 'UPLOADED VIDEO', cls: 'vid', src: u };
   if (/^data:image\//i.test(u)) return { kind: 'image', label: 'UPLOADED IMAGE', cls: 'img', src: u };
-  if (hint === 'embed') return { kind: 'iframe', label: 'EMBED PLAYER', cls: 'vid', src: u };
+  if (hint === 'embed') return { kind: 'external', label: 'EMBED PLAYER · DISABLED', cls: 'vid', src: u };
   if (hint === 'video') return { kind: 'video', label: 'VIDEO', cls: 'vid', src: u };
   if (hint === 'image') return { kind: 'image', label: 'IMAGE', cls: 'img', src: u };
   let path = lower;
@@ -276,10 +275,10 @@ function mediaPreviewHtml(url, hint = 'auto', title = 'Media preview') {
   const d = detect(url, hint);
   if (!url) return '<p class="tiny">Paste a public link to preview it here.</p>';
   if (!d.src) return '<p class="status bad">That link is not a valid public HTTP/HTTPS URL.</p>';
-  if (d.kind === 'iframe') {
-    return `<iframe class="media-iframe${d.label === 'TIKTOK' ? ' tiktok-preview' : ''}" src="${esc(d.src)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  if (d.kind === 'external') {
+    const provider = d.label.includes('TIKTOK') ? 'TikTok' : 'Third-party';
+    return `<p class="status bad">${provider} embeds are disabled. Replace this link with a direct MP4/WebM file for clean video-only playback—no profile, likes, branding or white iframe area.</p>`;
   }
-  if (d.kind === 'external') return '<p class="status bad">Short TikTok links cannot be embedded as a clean video player. Use the full /video/ URL or a direct MP4/WebM file.</p>';
   if (d.kind === 'video') return `<video src="${esc(d.src)}" controls playsinline preload="metadata"></video>`;
   return `<img src="${esc(d.src)}" alt="${esc(title)}" onerror="this.style.opacity=.3;this.alt='Preview unavailable — check that the link is public';" />`;
 }
@@ -610,7 +609,7 @@ function renderPageEditor() {
     </div>
 
     <div class="field" id="pe-media-section">
-      <label>Media — unlimited URL or upload items; images, MP4/WebM, YouTube, Vimeo, TikTok and Google Drive</label>
+      <label>Media — unlimited URL or upload items; images and direct MP4/WebM videos</label>
       <div id="pe-media"></div>
       <button class="btn green" id="pe-add-media" type="button">+ Add media item</button>
     </div>
@@ -663,8 +662,7 @@ function renderMedia() {
           <div class="field"><label>Link type</label><select class="select" data-media-kind="${i}">
             <option value="auto" ${(m.kind || 'auto') === 'auto' ? 'selected' : ''}>Auto-detect</option>
             <option value="image" ${m.kind === 'image' ? 'selected' : ''}>Image</option>
-            <option value="video" ${m.kind === 'video' ? 'selected' : ''}>Direct video</option>
-            <option value="embed" ${m.kind === 'embed' ? 'selected' : ''}>Embed player</option>
+            <option value="video" ${m.kind === 'video' ? 'selected' : ''}>Direct video (MP4/WebM)</option>
           </select></div>
         </div>
         <div class="field">
@@ -676,7 +674,7 @@ function renderMedia() {
           <div class="field"><label>Internal caption (not shown in the viewer)</label><input class="input" data-media-caption="${i}" value="${esc(m.caption)}" /></div>
         </div>
         <div class="media-preview">${mediaPreviewHtml(m.url, m.kind || 'auto', m.title || 'Media preview')}</div>
-        <p class="tiny">Photos fill five columns on wide screens and new items append to the next row. Videos appear below in a separate previous/next carousel with no public Open link cards. Direct MP4/WebM uploads give the cleanest video-only player. Full TikTok /video/ URLs use TikTok’s own embed, which can retain TikTok branding/watermark; replace short links with a full URL or direct video. Public URLs must be accessible to visitors.</p>
+        <p class="tiny">Photos fill five columns on wide screens. Direct videos appear below, five at a time on wide screens; outside arrows slide to 6, 7, 8 and beyond. TikTok and other third-party embeds are never rendered. Replace legacy embed links with direct MP4/WebM files for clean playback without profile, likes, branding or white iframe areas.</p>
       </div>`;
     })
     .join('');
@@ -804,10 +802,13 @@ function renderMediaStudioPreview() {
   const kind = $('ms-kind').value || 'auto';
   const title = $('ms-title').value.trim() || 'Media preview';
   const d = detect(url, kind);
+  const supported = d.kind === 'image' || d.kind === 'video';
+  let loadFailed = false;
   $('ms-preview').innerHTML = mediaPreviewHtml(url, kind, title);
   const previewImage = $('ms-preview').querySelector('img');
   const previewVideo = $('ms-preview').querySelector('video');
   const mediaLoadError = () => {
+    loadFailed = true;
     const status = $('ms-status');
     status.className = 'status bad';
     status.textContent = 'Could not load this media. Check that the URL is public and direct (and that the host allows playback).';
@@ -817,14 +818,14 @@ function renderMediaStudioPreview() {
   if (previewVideo) previewVideo.addEventListener('error', mediaLoadError, { once: true });
   const open = $('ms-open-link');
   const safe = safePublicUrl(url);
-  if (safe && /^https?:\/\//i.test(safe)) {
+  if (safe && supported && /^https?:\/\//i.test(safe)) {
     open.href = safe;
     open.hidden = false;
   } else {
     open.hidden = true;
     open.removeAttribute('href');
   }
-  $('ms-add').disabled = !safe;
+  $('ms-add').disabled = !safe || !supported || loadFailed;
   const status = $('ms-status');
   if (!url) {
     status.className = 'status';
@@ -832,15 +833,14 @@ function renderMediaStudioPreview() {
   } else if (!safe) {
     status.className = 'status bad';
     status.textContent = 'Use a public http:// or https:// link (or a site-relative assets/ path).';
-  } else if (d.kind === 'iframe') {
-    status.className = 'status ok';
-    status.textContent = `${d.label} player detected — preview and play it above.`;
+  } else if (!supported) {
+    status.className = 'status bad';
+    status.textContent = d.label.includes('TIKTOK')
+      ? 'TikTok is disabled. Add a direct MP4/WebM file instead; no TikTok profile, likes, interface or branding will be rendered.'
+      : 'Third-party embeds are disabled. Add a direct MP4/WebM file for clean video-only playback.';
   } else if (d.kind === 'video') {
     status.className = 'status ok';
-    status.textContent = 'Video detected — use the controls above to play it.';
-  } else if (d.kind === 'external') {
-    status.className = 'status ok';
-    status.textContent = 'Short TikTok link detected — replace it with the full /video/ URL or a direct MP4/WebM. The public carousel never adds an Open link card.';
+    status.textContent = 'Direct video detected — five videos show together and outside arrows reveal more.';
   } else {
     status.className = 'status ok';
     status.textContent = 'Image detected — it will open in the site’s centered photo viewer.';
@@ -910,9 +910,12 @@ function bindMediaStudio() {
       $('ms-status').textContent = 'Add a valid public link first.';
       return;
     }
-    if (detect(url, $('ms-kind').value || 'auto').kind === 'external') {
+    const detected = detect(url, $('ms-kind').value || 'auto');
+    if (!['image', 'video'].includes(detected.kind)) {
       $('ms-status').className = 'status bad';
-      $('ms-status').textContent = 'Use the full TikTok /video/ URL or a direct MP4/WebM; short links are not added as Open link cards.';
+      $('ms-status').textContent = detected.label.includes('TIKTOK')
+        ? 'TikTok is disabled. Add a direct MP4/WebM file instead.'
+        : 'Use a direct image or MP4/WebM file; third-party embed players are not added.';
       return;
     }
     const page = state.pages[pageIndex];
