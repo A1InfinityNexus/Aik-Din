@@ -34,7 +34,7 @@
     "birthdayDate": "2026-12-25T00:00:00",
     "footerText": "Aik-Din • Now stop reading and go eat cake, {{name}}",
     "siteDescription": "Aik-Din — a birthday celebration in 24 chapters, made for {{name}}.",
-    "contentRevision": 5
+    "contentRevision": 6
   },
   "music": {
     "main": {
@@ -236,48 +236,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
           "image": "assets/img/florals/01-crimson.png",
-          "opacity": 0.94
+          "opacity": 0.94,
+          "layout": "center"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/03-botanical.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.9,
+          "layout": "mirror"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/05-carnations.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.78,
+          "layout": "top"
         }
       },
       "reflection": {
@@ -337,48 +340,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
           "image": "assets/img/florals/02-gold.png",
-          "opacity": 0.94
+          "opacity": 0.94,
+          "layout": "stagger"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/04-roses.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.9,
+          "layout": "left"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/06-wisteria.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.78,
+          "layout": "right"
         }
       },
       "reflection": {
@@ -433,48 +439,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
           "image": "assets/img/florals/03-botanical.png",
-          "opacity": 0.94
+          "opacity": 0.94,
+          "layout": "center"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/05-carnations.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.9,
+          "layout": "mirror"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/01-crimson.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.78,
+          "layout": "top"
         }
       },
       "reflection": {
@@ -529,48 +538,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
           "image": "assets/img/florals/04-roses.png",
-          "opacity": 0.94
+          "opacity": 0.94,
+          "layout": "stagger"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/06-wisteria.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.9,
+          "layout": "left"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/02-gold.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.78,
+          "layout": "right"
         }
       },
       "reflection": {
@@ -702,48 +714,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
           "image": "assets/img/florals/05-carnations.png",
-          "opacity": 0.94
+          "opacity": 0.94,
+          "layout": "mirror"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/01-crimson.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.9,
+          "layout": "top"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/03-botanical.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.78,
+          "layout": "stagger"
         }
       },
       "reflection": {
@@ -798,48 +813,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
           "image": "assets/img/florals/06-wisteria.png",
-          "opacity": 0.94
+          "opacity": 0.94,
+          "layout": "left"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/02-gold.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.9,
+          "layout": "right"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/04-roses.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.78,
+          "layout": "center"
         }
       },
       "reflection": {
@@ -899,48 +917,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
-          "image": "assets/img/florals/01-crimson.png",
-          "opacity": 0.94
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.94,
+          "layout": "mirror"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/03-botanical.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.9,
+          "layout": "top"
         },
         "gallery": {
           "enabled": true,
           "image": "assets/img/florals/05-carnations.png",
-          "opacity": 0.78
+          "opacity": 0.78,
+          "layout": "stagger"
         }
       },
       "reflection": {
@@ -1020,48 +1041,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
-          "image": "assets/img/florals/02-gold.png",
-          "opacity": 0.94
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.94,
+          "layout": "left"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/04-roses.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.9,
+          "layout": "right"
         },
         "gallery": {
           "enabled": true,
           "image": "assets/img/florals/06-wisteria.png",
-          "opacity": 0.78
+          "opacity": 0.78,
+          "layout": "center"
         }
       },
       "reflection": {
@@ -1121,48 +1145,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
-          "image": "assets/img/florals/03-botanical.png",
-          "opacity": 0.94
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.94,
+          "layout": "top"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/05-carnations.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.9,
+          "layout": "stagger"
         },
         "gallery": {
           "enabled": true,
           "image": "assets/img/florals/01-crimson.png",
-          "opacity": 0.78
+          "opacity": 0.78,
+          "layout": "left"
         }
       },
       "reflection": {
@@ -1235,48 +1262,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
-          "image": "assets/img/florals/04-roses.png",
-          "opacity": 0.94
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.94,
+          "layout": "right"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/06-wisteria.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.9,
+          "layout": "center"
         },
         "gallery": {
           "enabled": true,
           "image": "assets/img/florals/02-gold.png",
-          "opacity": 0.78
+          "opacity": 0.78,
+          "layout": "mirror"
         }
       },
       "reflection": {
@@ -1331,48 +1361,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
-          "image": "assets/img/florals/05-carnations.png",
-          "opacity": 0.94
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.94,
+          "layout": "top"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/01-crimson.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.9,
+          "layout": "stagger"
         },
         "gallery": {
           "enabled": true,
           "image": "assets/img/florals/03-botanical.png",
-          "opacity": 0.78
+          "opacity": 0.78,
+          "layout": "left"
         }
       },
       "reflection": {
@@ -1432,48 +1465,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
-          "image": "assets/img/florals/06-wisteria.png",
-          "opacity": 0.94
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.94,
+          "layout": "right"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/02-gold.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.9,
+          "layout": "center"
         },
         "gallery": {
           "enabled": true,
           "image": "assets/img/florals/04-roses.png",
-          "opacity": 0.78
+          "opacity": 0.78,
+          "layout": "mirror"
         }
       },
       "reflection": {
@@ -1533,48 +1569,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
-          "image": "assets/img/florals/01-crimson.png",
-          "opacity": 0.94
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.94,
+          "layout": "stagger"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/03-botanical.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.9,
+          "layout": "left"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/05-carnations.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.78,
+          "layout": "right"
         }
       },
       "reflection": {
@@ -1658,48 +1697,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
-          "image": "assets/img/florals/02-gold.png",
-          "opacity": 0.94
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.94,
+          "layout": "center"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/04-roses.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.9,
+          "layout": "mirror"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/06-wisteria.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.78,
+          "layout": "top"
         }
       },
       "reflection": {
@@ -1754,48 +1796,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
-          "image": "assets/img/florals/03-botanical.png",
-          "opacity": 0.94
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.94,
+          "layout": "stagger"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/05-carnations.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.9,
+          "layout": "left"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/01-crimson.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.78,
+          "layout": "right"
         }
       },
       "reflection": {
@@ -1924,48 +1969,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
-          "image": "assets/img/florals/04-roses.png",
-          "opacity": 0.94
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.94,
+          "layout": "center"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/06-wisteria.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.9,
+          "layout": "mirror"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/02-gold.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.78,
+          "layout": "top"
         }
       },
       "reflection": {
@@ -2043,48 +2091,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
-          "image": "assets/img/florals/05-carnations.png",
-          "opacity": 0.94
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.94,
+          "layout": "left"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/01-crimson.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.9,
+          "layout": "right"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/03-botanical.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.78,
+          "layout": "center"
         }
       },
       "reflection": {
@@ -2142,48 +2193,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
-          "image": "assets/img/florals/06-wisteria.png",
-          "opacity": 0.94
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.94,
+          "layout": "mirror"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/02-gold.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.9,
+          "layout": "top"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/04-roses.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.78,
+          "layout": "stagger"
         }
       },
       "reflection": {
@@ -2238,48 +2292,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
           "image": "assets/img/florals/01-crimson.png",
-          "opacity": 0.94
+          "opacity": 0.94,
+          "layout": "left"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/03-botanical.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.9,
+          "layout": "right"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/05-carnations.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.78,
+          "layout": "center"
         }
       },
       "reflection": {
@@ -2397,48 +2454,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
           "image": "assets/img/florals/02-gold.png",
-          "opacity": 0.94
+          "opacity": 0.94,
+          "layout": "mirror"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/04-roses.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.9,
+          "layout": "top"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/06-wisteria.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.78,
+          "layout": "stagger"
         }
       },
       "reflection": {
@@ -2498,48 +2558,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
           "image": "assets/img/florals/03-botanical.png",
-          "opacity": 0.94
+          "opacity": 0.94,
+          "layout": "right"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/05-carnations.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.9,
+          "layout": "center"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/01-crimson.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.78,
+          "layout": "mirror"
         }
       },
       "reflection": {
@@ -2627,48 +2690,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
           "image": "assets/img/florals/04-roses.png",
-          "opacity": 0.94
+          "opacity": 0.94,
+          "layout": "top"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/06-wisteria.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.9,
+          "layout": "stagger"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/02-gold.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.78,
+          "layout": "left"
         }
       },
       "reflection": {
@@ -2751,48 +2817,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
           "image": "assets/img/florals/05-carnations.png",
-          "opacity": 0.94
+          "opacity": 0.94,
+          "layout": "right"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/01-crimson.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.9,
+          "layout": "center"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/03-botanical.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.78,
+          "layout": "mirror"
         }
       },
       "reflection": {
@@ -2869,48 +2938,51 @@
           "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
           "kind": "iframe",
           "title": "Featured TikTok · Royal Alphabet Art",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 1",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 2",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
           "kind": "iframe",
           "title": "Celebration TikTok · 3",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         },
         {
           "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
           "kind": "iframe",
           "title": "Celebration TikTok · 5",
-          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
+          "caption": "Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark."
         }
       ],
       "florals": {
         "hero": {
           "enabled": true,
           "image": "assets/img/florals/06-wisteria.png",
-          "opacity": 0.94
+          "opacity": 0.94,
+          "layout": "top"
         },
         "editorial": {
           "enabled": true,
-          "image": "assets/img/florals/02-gold.png",
-          "opacity": 0.9
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.9,
+          "layout": "stagger"
         },
         "gallery": {
           "enabled": true,
-          "image": "assets/img/florals/04-roses.png",
-          "opacity": 0.78
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.78,
+          "layout": "left"
         }
       },
       "reflection": {

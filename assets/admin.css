@@ -260,13 +260,24 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--c-green)
 .copy-group textarea.textarea { min-height:72px; }
 .module-copy-panel { margin:16px 0; }
 
-/* full-area floral editor */
+/* bounded, uncropped floral editor previews */
 .floral-editor-panel { margin:18px 0; border-color:rgba(217,4,41,.32); background:rgba(217,4,41,.045); }
 .floral-edit-row { border:1px solid var(--line); border-radius:14px; padding:16px; margin:12px 0; background:rgba(8,8,8,.28); }
 .floral-edit-row .media-head strong { color:var(--c-gold); font-family:var(--font-serif); font-size:1.08rem; }
 .floral-edit-row .media-head label { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
-.floral-admin-preview { height:240px; margin:12px 0; overflow:hidden; border:1px solid rgba(212,175,55,.32); border-radius:12px; background:#080808; transition:opacity .2s ease; }
-.floral-admin-preview img { display:block; width:100%; height:100%; object-fit:cover; }
+.floral-admin-preview { display:flex; align-items:center; justify-content:center; gap:8px; height:240px; margin:12px 0; padding:8px; overflow:hidden; border:1px solid rgba(212,175,55,.32); border-radius:12px; background:#080808; transition:opacity .2s ease; }
+.floral-admin-preview img { display:block; flex:1 1 0; width:0; min-width:0; height:100%; max-width:100%; object-fit:contain; object-position:center; }
+.floral-admin-preview.floral-layout-center img:last-child { transform:scaleX(-1); }
+.floral-admin-preview.floral-layout-mirror img:first-child { transform:scaleX(-1); }
+.floral-admin-preview.floral-layout-top { align-items:flex-start; }
+.floral-admin-preview.floral-layout-top img { height:92%; }
+.floral-admin-preview.floral-layout-stagger img { height:88%; }
+.floral-admin-preview.floral-layout-stagger img:first-child { align-self:flex-start; }
+.floral-admin-preview.floral-layout-stagger img:last-child { align-self:flex-end; transform:scaleX(-1); }
+.floral-admin-preview.floral-layout-left { justify-content:flex-start; }
+.floral-admin-preview.floral-layout-right { justify-content:flex-end; }
+.floral-admin-preview.floral-layout-left img,
+.floral-admin-preview.floral-layout-right img { flex-grow:0; flex-basis:46%; width:46%; }
 .floral-edit-row .btn { margin:2px 0 8px; }
 @media (max-width:640px) { .floral-admin-preview { height:180px; } }
 

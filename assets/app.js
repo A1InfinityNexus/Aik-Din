@@ -44,6 +44,12 @@ const ALLOWED_TIKTOK_IDS = Object.freeze([
   '7719155967530700054',
   '7664484432111291670'
 ]);
+const ORIGINAL_TIKTOK_CAPTION = 'Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark.';
+const LEGACY_APPROVED_TIKTOK_CAPTION = 'Approved TikTok embed · TikTok controls, branding and watermark may appear.';
+// TikTok's official light Embed Player, not the legacy social card. Caption,
+// music info, timestamps and related-video end screens stay out of the layout;
+// native play/progress/volume/fullscreen controls remain available.
+const TIKTOK_PLAYER_PARAMETERS = 'controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&timestamp=0&loop=1&autoplay=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0&force_muted=0';
 const RECOVERED_TIKTOK_MEDIA = Object.freeze([
   ['https://www.tiktok.com/@royalalphabetart/video/7695383954202840323', 'Featured TikTok · Royal Alphabet Art'],
   ['https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en', 'Celebration TikTok · 1'],
@@ -54,22 +60,35 @@ const RECOVERED_TIKTOK_MEDIA = Object.freeze([
   url,
   kind: 'iframe',
   title,
-  caption: 'Approved TikTok embed · TikTok controls, branding and watermark may appear.'
+  caption: ORIGINAL_TIKTOK_CAPTION
 })));
 
-function allowedTikTokEmbed(rawUrl) {
+function tikTokIdForUrl(rawUrl) {
   try {
     const parsed = new URL(String(rawUrl || ''), window.location.href);
     if (!/(^|\.)tiktok\.com$/i.test(parsed.hostname)) return '';
-    const match = parsed.pathname.match(/^\/(?:@[^/]+\/video\/|embed(?:\/v2)?\/)([0-9]+)/i);
-    return match && ALLOWED_TIKTOK_IDS.includes(match[1])
-      ? `https://www.tiktok.com/embed/v2/${match[1]}`
-      : '';
+    const match = parsed.pathname.match(/^\/(?:@[^/]+\/video\/|embed(?:\/v2)?\/|player\/v1\/)([0-9]+)/i);
+    return match ? match[1] : '';
   } catch { return ''; }
+}
+
+function allowedTikTokEmbed(rawUrl) {
+  const id = tikTokIdForUrl(rawUrl);
+  return id && ALLOWED_TIKTOK_IDS.includes(id)
+    ? `https://www.tiktok.com/player/v1/${id}?${TIKTOK_PLAYER_PARAMETERS}`
+    : '';
 }
 
 function migrateGeneratedMedia(page) {
   if (!page || !Array.isArray(page.media)) return;
+  // Repair the temporary revision-5 caption without overwriting any custom
+  // caption a site owner may have entered for the same allowlisted video.
+  page.media.forEach((item) => {
+    const id = tikTokIdForUrl(item?.url);
+    if (!ALLOWED_TIKTOK_IDS.includes(id) || item.caption !== LEGACY_APPROVED_TIKTOK_CAPTION) return;
+    const original = RECOVERED_TIKTOK_MEDIA.find((entry) => tikTokIdForUrl(entry.url) === id);
+    if (original) item.caption = original.caption;
+  });
   const placeholder = (item) => /^assets\/videos\/birthday-0[1-8]\.mp4$/.test(item?.url || '');
   const first = page.media.findIndex(placeholder);
   if (first < 0) return;
@@ -97,7 +116,7 @@ function detectMediaType(rawUrl, hint = 'auto') {
   if (driveMatch) return { kind: 'external', src: url, provider: 'drive' };
   const tiktokEmbed = allowedTikTokEmbed(url);
   if (tiktokEmbed) return { kind: 'iframe', src: tiktokEmbed, provider: 'tiktok', sourceUrl: url };
-  const tiktokMatch = url.match(/tiktok\.com\/(?:@[^/]+\/video\/|embed(?:\/v2)?\/)([0-9]+)/i);
+  const tiktokMatch = url.match(/tiktok\.com\/(?:@[^/]+\/video\/|embed(?:\/v2)?\/|player\/v1\/)([0-9]+)/i);
   if (tiktokMatch || /^https?:\/\/(?:vm|vt)\.tiktok\.com\//i.test(url)) {
     return { kind: 'external', src: url, provider: 'tiktok' };
   }
@@ -214,11 +233,21 @@ const FLORAL_IMAGES = Object.freeze([
   'assets/img/florals/06-wisteria.png'
 ]);
 const FLORAL_AREA_KEYS = Object.freeze(['hero', 'editorial', 'gallery']);
+const FLORAL_LAYOUTS = Object.freeze(['center', 'mirror', 'top', 'stagger', 'left', 'right']);
 const FLORAL_DEFAULT_OPACITY = Object.freeze({ hero: 0.94, editorial: 0.90, gallery: 0.78 });
+
+function floralFallback(pageIndex, areaIndex) {
+  const index = Math.max(0, Number(pageIndex) || 0);
+  const area = Math.max(0, Number(areaIndex) || 0);
+  return {
+    image: FLORAL_IMAGES[(index + area + Math.floor(index / 6) * 2) % FLORAL_IMAGES.length],
+    layout: FLORAL_LAYOUTS[(index * 3 + area + Math.floor(index / 4)) % FLORAL_LAYOUTS.length]
+  };
+}
 
 function floralFor(page, area, pageIndex) {
   const areaIndex = Math.max(0, FLORAL_AREA_KEYS.indexOf(area));
-  const fallbackImage = FLORAL_IMAGES[(Math.max(0, Number(pageIndex) || 0) + areaIndex * 2) % FLORAL_IMAGES.length];
+  const fallback = floralFallback(pageIndex, areaIndex);
   const raw = page && page.florals && page.florals[area] && typeof page.florals[area] === 'object'
     ? page.florals[area]
     : {};
@@ -229,17 +258,21 @@ function floralFor(page, area, pageIndex) {
   const opacity = raw.opacity == null || raw.opacity === '' || !Number.isFinite(parsedOpacity)
     ? defaultOpacity
     : Math.min(1, Math.max(0.05, parsedOpacity));
+  const candidateLayout = String(raw.layout || '');
   return {
     enabled: raw.enabled !== false,
-    image: image || fallbackImage,
-    opacity
+    image: image || fallback.image,
+    opacity,
+    layout: FLORAL_LAYOUTS.includes(candidateLayout) ? candidateLayout : fallback.layout
   };
 }
 
 function floralPanelHtml(page, area, pageIndex, className) {
   const floral = floralFor(page, area, pageIndex);
   if (!floral.enabled || !floral.image) return '';
-  return `<div class="floral-panel ${esc(className)}" data-floral-area="${esc(area)}" style="opacity:${floral.opacity.toFixed(2)};" aria-hidden="true"><img src="${esc(floral.image)}" alt="" loading="lazy" decoding="async" /></div>`;
+  const loading = area === 'hero' ? 'eager' : 'lazy';
+  const copies = [1, 2].map((copy) => `<img data-floral-copy="${copy}" src="${esc(floral.image)}" alt="" loading="${loading}" decoding="async" />`).join('');
+  return `<div class="floral-panel ${esc(className)} floral-layout-${esc(floral.layout)}" data-floral-area="${esc(area)}" data-floral-layout="${esc(floral.layout)}" style="opacity:${floral.opacity.toFixed(2)};" aria-hidden="true">${copies}</div>`;
 }
 
 /* ============================================================================
@@ -1157,8 +1190,9 @@ function renderMediaGridHTML(mediaItems = [], page = null, pageIndex = 0) {
     </article>`;
   }).join('');
 
-  return `<div class="media-layout ${photos.length ? 'has-photos' : ''} ${videos.length ? 'has-videos' : ''}">
-    ${floralPanelHtml(page, 'gallery', pageIndex, 'gallery-floral-panel')}
+  const galleryFloral = floralPanelHtml(page, 'gallery', pageIndex, 'gallery-floral-panel');
+  return `<div class="media-layout ${photos.length ? 'has-photos' : ''} ${videos.length ? 'has-videos' : ''} ${galleryFloral ? 'has-floral' : ''}">
+    ${galleryFloral}
     ${photos.length ? `<section class="photo-column" aria-label="${esc(siteCopy('photoGalleryHeading', 'Birthday photos'))}">
       <div class="media-section-heading"><h3>${esc(siteCopy('photoGalleryHeading', 'Birthday photos'))}</h3></div>
       <div class="photo-grid">${photoCards}</div>
@@ -1719,31 +1753,34 @@ function renderPage(pageNum) {
   const paragraphsHTML = (page.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join('');
 
   const stage = document.getElementById('page-stage');
+  const heroFloral = floralPanelHtml(page, 'hero', currentPageNum - 1, 'hero-floral-panel');
   stage.innerHTML = `
     <article class="chapter">
 
-      <header class="page-hero">
-        ${floralPanelHtml(page, 'hero', currentPageNum - 1, 'hero-floral-panel')}
-        <span class="eyebrow-pill">${esc(page.badge || `Chapter ${currentPageNum} of ${total}`)}</span>
-        <h1 class="page-main-title">
-          ${esc(page.title)}
-          <em>${esc(siteCopy('heroDateLine', '{{day}} of {{month}} — written for {{name}}.'))}</em>
-        </h1>
-        <p class="page-main-subtitle">${esc(page.subtitle)}</p>
-        <div class="hero-countdown" aria-label="${esc(siteCopy('heroCountdownLabel', 'Countdown to the birthday'))}">
-          <span class="hc-item"><strong id="hc-d">00</strong> ${esc(siteCopy('heroDaysLabel', 'days'))}</span>
-          <span class="hc-dot"></span>
-          <span class="hc-item"><strong id="hc-h">00</strong> ${esc(siteCopy('heroHoursLabel', 'hrs'))}</span>
-          <span class="hc-dot"></span>
-          <span class="hc-item"><strong id="hc-m">00</strong> ${esc(siteCopy('heroMinutesLabel', 'min'))}</span>
-          <span class="hc-dot"></span>
-          <span class="hc-item"><strong id="hc-s">00</strong> ${esc(siteCopy('heroSecondsLabel', 'sec'))}</span>
-          <span class="hc-label">${esc(siteCopy('heroCountdownTail', 'to the big day'))}</span>
+      <header class="page-hero ${heroFloral ? 'has-floral' : ''}">
+        <div class="hero-copy">
+          <span class="eyebrow-pill">${esc(page.badge || `Chapter ${currentPageNum} of ${total}`)}</span>
+          <h1 class="page-main-title">
+            ${esc(page.title)}
+            <em>${esc(siteCopy('heroDateLine', '{{day}} of {{month}} — written for {{name}}.'))}</em>
+          </h1>
+          <p class="page-main-subtitle">${esc(page.subtitle)}</p>
+          <div class="hero-countdown" aria-label="${esc(siteCopy('heroCountdownLabel', 'Countdown to the birthday'))}">
+            <span class="hc-item"><strong id="hc-d">00</strong> ${esc(siteCopy('heroDaysLabel', 'days'))}</span>
+            <span class="hc-dot"></span>
+            <span class="hc-item"><strong id="hc-h">00</strong> ${esc(siteCopy('heroHoursLabel', 'hrs'))}</span>
+            <span class="hc-dot"></span>
+            <span class="hc-item"><strong id="hc-m">00</strong> ${esc(siteCopy('heroMinutesLabel', 'min'))}</span>
+            <span class="hc-dot"></span>
+            <span class="hc-item"><strong id="hc-s">00</strong> ${esc(siteCopy('heroSecondsLabel', 'sec'))}</span>
+            <span class="hc-label">${esc(siteCopy('heroCountdownTail', 'to the big day'))}</span>
+          </div>
+          <div class="hero-actions">
+            <a href="#chapter-interactive" class="btn-action">${esc(ui.heroCta || 'Dive in ↓')}</a>
+            <button type="button" class="btn-action outline" id="hero-next">${esc(ui.heroNext || 'Next chapter →')}</button>
+          </div>
         </div>
-        <div class="hero-actions">
-          <a href="#chapter-interactive" class="btn-action">${esc(ui.heroCta || 'Dive in ↓')}</a>
-          <button type="button" class="btn-action outline" id="hero-next">${esc(ui.heroNext || 'Next chapter →')}</button>
-        </div>
+        ${heroFloral}
       </header>
 
       <section class="page-section" id="chapter-interactive">
