@@ -34,7 +34,7 @@
     "birthdayDate": "2026-12-25T00:00:00",
     "footerText": "Aik-Din • Now stop reading and go eat cake, {{name}}",
     "siteDescription": "Aik-Din — a birthday celebration in 24 chapters, made for {{name}}.",
-    "contentRevision": 3
+    "contentRevision": 5
   },
   "music": {
     "main": {
@@ -233,62 +233,53 @@
           "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "Why This Thing Exists",
         "p": [
@@ -343,62 +334,53 @@
           "url": "assets/img/bday-cake-art.jpg"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "A Short Note On Ceremony",
         "p": [
@@ -448,62 +430,53 @@
           "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Being Genuinely Good",
         "p": [
@@ -553,62 +526,53 @@
           "url": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "The Physics Of A Wish",
         "p": [
@@ -735,62 +699,53 @@
           "url": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "A Defence Of Excess",
         "p": [
@@ -840,62 +795,53 @@
           "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "The Case For Short Cuts",
         "p": [
@@ -950,62 +896,53 @@
           "url": "assets/img/bday-cake-art.jpg"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Pointless Joy",
         "p": [
@@ -1080,62 +1017,53 @@
           "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "Why Volume One Is Brighter",
         "p": [
@@ -1190,62 +1118,53 @@
           "url": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "A Small Life Lesson, Buried",
         "p": [
@@ -1313,62 +1232,53 @@
           "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "The Arithmetic Of Affection",
         "p": [
@@ -1418,62 +1328,53 @@
           "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "Reflexes And Consequences",
         "p": [
@@ -1528,62 +1429,53 @@
           "url": "assets/img/bday-cake-art.jpg"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "The Value Of A Breather",
         "p": [
@@ -1638,62 +1530,53 @@
           "url": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Asking The Universe",
         "p": [
@@ -1772,62 +1655,53 @@
           "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "Late Evening Is The Best Evening",
         "p": [
@@ -1877,62 +1751,53 @@
           "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Being Tested",
         "p": [
@@ -2056,62 +1921,53 @@
           "url": "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "Why Late Photos Are Better",
         "p": [
@@ -2184,62 +2040,53 @@
           "url": "assets/img/bday-cake-art.jpg"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Completing Things",
         "p": [
@@ -2292,62 +2139,53 @@
           "kind": "image"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "The Softest Part Of The Day",
         "p": [
@@ -2397,62 +2235,53 @@
           "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Being Stuck",
         "p": [
@@ -2565,62 +2394,53 @@
           "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "A Closing Argument",
         "p": [
@@ -2675,62 +2495,53 @@
           "url": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Opening Things Slowly",
         "p": [
@@ -2813,62 +2624,53 @@
           "url": "assets/img/bday-cake-art.jpg"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "Why Specific Is Better",
         "p": [
@@ -2946,62 +2748,53 @@
           "url": "https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/05-carnations.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/01-crimson.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/03-botanical.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "On Leaving A Mark",
         "p": [
@@ -3073,62 +2866,53 @@
           "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "url": "assets/videos/birthday-01.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Welcome",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-01.jpg"
+          "url": "https://www.tiktok.com/@royalalphabetart/video/7695383954202840323",
+          "kind": "iframe",
+          "title": "Featured TikTok · Royal Alphabet Art",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-02.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Royal Ribbon",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-02.jpg"
+          "url": "https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 1",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-03.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Candlelight",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-03.jpg"
+          "url": "https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 2",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-04.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Green Gold",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-04.jpg"
+          "url": "https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 3",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         },
         {
-          "url": "assets/videos/birthday-05.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Crimson Spark",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-05.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-06.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Golden Hour",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-06.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-07.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Sweet Wishes",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-07.jpg"
-        },
-        {
-          "url": "assets/videos/birthday-08.mp4",
-          "kind": "video",
-          "title": "Happy Birthday · Grand Finale",
-          "caption": "Original direct MP4 · no third-party player, interface or watermark",
-          "poster": "assets/videos/birthday-08.jpg"
+          "url": "https://www.tiktok.com/@musawer217/video/7664484432111291670",
+          "kind": "iframe",
+          "title": "Celebration TikTok · 5",
+          "caption": "Approved TikTok embed · TikTok controls, branding and watermark may appear."
         }
       ],
+      "florals": {
+        "hero": {
+          "enabled": true,
+          "image": "assets/img/florals/06-wisteria.png",
+          "opacity": 0.94
+        },
+        "editorial": {
+          "enabled": true,
+          "image": "assets/img/florals/02-gold.png",
+          "opacity": 0.9
+        },
+        "gallery": {
+          "enabled": true,
+          "image": "assets/img/florals/04-roses.png",
+          "opacity": 0.78
+        }
+      },
       "reflection": {
         "t": "One Last Thing",
         "p": [
@@ -3165,7 +2949,7 @@
     "storyLabel": "The story bit",
     "galleryLabel": "Look at this",
     "galleryHeading": "Birthday photos & videos",
-    "gallerySub": "Five clean videos appear together. Use the outside arrows to slide to 6, 7, 8 and beyond—no TikTok or third-party player.",
+    "gallerySub": "Five videos appear together. Use the outside arrows to slide to more items.",
     "timelineLabel": "In order",
     "timelineHeading": "How this happened",
     "reflectionLabel": "Serious bit",
