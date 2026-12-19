@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/admin.css?v=4" />
+  <link rel="stylesheet" href="assets/admin.css?v=5" />
 </head>
 <body>
 
@@ -87,8 +87,8 @@
         <section id="tab-media" class="tab-pane">
           <div class="panel">
             <h2>Add public photos &amp; videos</h2>
-            <p class="muted">Paste a public image URL or direct MP4/WebM link—or upload multiple files. There is no item-count cap; new items append in order.</p>
-            <p class="hint">Photos use a five-column grid on wide screens and flow into new rows without cropping. Direct videos appear below, five at a time on wide screens; outside arrows slide to 6, 7, 8 and beyond. TikTok and other third-party embeds are not rendered, so there is no profile, likes, branding, public Open link card or white iframe area.</p>
+            <p class="muted">Paste a public image URL, direct MP4/WebM link or one of the five approved TikTok links—or upload multiple files. There is no item-count cap; new items append in order.</p>
+            <p class="hint">Photos use a five-column grid on wide screens and flow into new rows without cropping. Videos appear below, five at a time on wide screens; outside arrows slide to more items. Only those five TikTok video IDs may use iframes, and TikTok controls, branding and watermark may appear. All other iframe/embed values remain blocked.</p>
             <div class="grid2">
               <div class="field"><label>Put it in chapter</label><select id="ms-chapter" class="select"></select></div>
               <div class="field"><label>Link type</label>
@@ -96,6 +96,7 @@
                   <option value="auto">Auto-detect</option>
                   <option value="image">Image</option>
                   <option value="video">Direct video (MP4/WebM)</option>
+                  <option value="iframe">Approved TikTok embed (five links only)</option>
                 </select>
               </div>
             </div>
@@ -304,6 +305,6 @@
   </div>
 
   <div id="toast" class="toast">Saved</div>
-  <script src="assets/admin.js?v=4"></script>
+  <script src="assets/admin.js?v=5"></script>
 </body>
 </html>

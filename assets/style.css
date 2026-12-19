@@ -706,7 +706,8 @@ main {
   overflow: hidden;
   background: var(--c-black);
 }
-.video-card video {
+.video-card video,
+.video-card .media-iframe {
   display: block;
   width: 100%;
   height: 100%;

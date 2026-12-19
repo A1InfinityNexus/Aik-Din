@@ -7,7 +7,7 @@
  *    active on ALL 24 pages (plus pop-on-click!)
  * 2. 24 Full-Length Pages with Hash Routing (#page-1 .. #page-24)
  * 3. Smart Media Detector: images and direct MP4/WebM files render locally;
- *    TikTok and other third-party embed links are never rendered publicly!
+ *    Only five explicit TikTok video links use iframes; all other third-party frames stay blocked.
  * 4. Every Single Image is Clickable -> Opens Full-Screen Lightbox
  * 5. 8 Interactive Mini-Games & Widgets across the 24 Pages
  * ============================================================================
@@ -37,6 +37,53 @@ function safeMediaUrl(rawUrl) {
   } catch { return ''; }
 }
 
+const ALLOWED_TIKTOK_IDS = Object.freeze([
+  '7695383954202840323',
+  '7609316454269259030',
+  '7674152190298131734',
+  '7719155967530700054',
+  '7664484432111291670'
+]);
+const RECOVERED_TIKTOK_MEDIA = Object.freeze([
+  ['https://www.tiktok.com/@royalalphabetart/video/7695383954202840323', 'Featured TikTok · Royal Alphabet Art'],
+  ['https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en', 'Celebration TikTok · 1'],
+  ['https://www.tiktok.com/@lifeline_4646/video/7674152190298131734?lang=en', 'Celebration TikTok · 2'],
+  ['https://www.tiktok.com/@pyari_larki96/video/7719155967530700054?lang=en', 'Celebration TikTok · 3'],
+  ['https://www.tiktok.com/@musawer217/video/7664484432111291670', 'Celebration TikTok · 5']
+].map(([url, title]) => Object.freeze({
+  url,
+  kind: 'iframe',
+  title,
+  caption: 'Approved TikTok embed · TikTok controls, branding and watermark may appear.'
+})));
+
+function allowedTikTokEmbed(rawUrl) {
+  try {
+    const parsed = new URL(String(rawUrl || ''), window.location.href);
+    if (!/(^|\.)tiktok\.com$/i.test(parsed.hostname)) return '';
+    const match = parsed.pathname.match(/^\/(?:@[^/]+\/video\/|embed(?:\/v2)?\/)([0-9]+)/i);
+    return match && ALLOWED_TIKTOK_IDS.includes(match[1])
+      ? `https://www.tiktok.com/embed/v2/${match[1]}`
+      : '';
+  } catch { return ''; }
+}
+
+function migrateGeneratedMedia(page) {
+  if (!page || !Array.isArray(page.media)) return;
+  const placeholder = (item) => /^assets\/videos\/birthday-0[1-8]\.mp4$/.test(item?.url || '');
+  const first = page.media.findIndex(placeholder);
+  if (first < 0) return;
+  const hasRecovered = page.media.some((item) => allowedTikTokEmbed(item.url));
+  const recovered = hasRecovered ? [] : RECOVERED_TIKTOK_MEDIA.map((item) => ({ ...item }));
+  page.media = page.media.filter((item) => !placeholder(item));
+  page.media.splice(first, 0, ...recovered);
+}
+
+function migrateGeneratedMediaConfig(config) {
+  if (Array.isArray(config?.pages)) config.pages.forEach(migrateGeneratedMedia);
+  return config;
+}
+
 function detectMediaType(rawUrl, hint = 'auto') {
   const url = safeMediaUrl(rawUrl);
   if (!url) return { kind: 'image', src: '' };
@@ -48,6 +95,8 @@ function detectMediaType(rawUrl, hint = 'auto') {
   if (vimeoMatch) return { kind: 'external', src: url, provider: 'vimeo' };
   const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([A-Za-z0-9_-]+)/i);
   if (driveMatch) return { kind: 'external', src: url, provider: 'drive' };
+  const tiktokEmbed = allowedTikTokEmbed(url);
+  if (tiktokEmbed) return { kind: 'iframe', src: tiktokEmbed, provider: 'tiktok', sourceUrl: url };
   const tiktokMatch = url.match(/tiktok\.com\/(?:@[^/]+\/video\/|embed(?:\/v2)?\/)([0-9]+)/i);
   if (tiktokMatch || /^https?:\/\/(?:vm|vt)\.tiktok\.com\//i.test(url)) {
     return { kind: 'external', src: url, provider: 'tiktok' };
@@ -55,7 +104,7 @@ function detectMediaType(rawUrl, hint = 'auto') {
 
   if (/^data:video\//i.test(url)) return { kind: 'video', src: url, provider: 'upload' };
   if (/^data:image\//i.test(url)) return { kind: 'image', src: url, provider: 'upload' };
-  if (hint === 'embed') return { kind: 'external', src: url, provider: 'embed' };
+  if (hint === 'iframe' || hint === 'embed') return { kind: 'external', src: url, provider: 'embed' };
   if (hint === 'video') return { kind: 'video', src: url, provider: 'video' };
   if (hint === 'image') return { kind: 'image', src: url, provider: 'image' };
   let path = lower;
@@ -1062,7 +1111,7 @@ function initLightbox() {
 }
 
 /* ============================================================================
-   6. Five-column photo grid + five-at-a-time, direct-video-only carousel
+   6. Five-column photo grid + five-at-a-time direct/allowlisted-TikTok carousel
    ============================================================================ */
 function renderMediaGridHTML(mediaItems = [], page = null, pageIndex = 0) {
   const photos = [];
@@ -1072,9 +1121,9 @@ function renderMediaGridHTML(mediaItems = [], page = null, pageIndex = 0) {
     if (!detected.src) return;
     const entry = { item, detected };
     if (detected.kind === 'image') photos.push(entry);
-    // Public videos are direct files only. TikTok, YouTube, Vimeo, Drive and
-    // other third-party frames are never rendered, so their UI cannot leak in.
-    else if (detected.kind === 'video') videos.push(entry);
+    // Direct files plus only the five explicitly allowlisted TikTok embeds.
+    // Every other third-party frame remains blocked.
+    else if (detected.kind === 'video' || detected.kind === 'iframe') videos.push(entry);
   });
   if (!photos.length && !videos.length) return '';
 
@@ -1090,13 +1139,21 @@ function renderMediaGridHTML(mediaItems = [], page = null, pageIndex = 0) {
     </article>`).join('');
 
   const videoCards = videos.map(({ item, detected }, index) => {
-    const poster = safeMediaUrl(item.poster || '');
-    const posterAttribute = poster ? ` poster="${esc(poster)}"` : '';
+    const visible = index < 5;
+    let player = '';
+    if (detected.kind === 'iframe') {
+      // bindVideoCarousels assigns src only to the responsive visible window.
+      player = `<iframe class="media-iframe" data-video-src="${esc(detected.src)}" title="${esc(item.title || 'TikTok video player')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    } else if (detected.kind === 'video') {
+      const poster = safeMediaUrl(item.poster || '');
+      const posterAttribute = poster ? ` poster="${esc(poster)}"` : '';
+      player = `<video class="media-video-player" src="${esc(detected.src)}"${posterAttribute} controls playsinline preload="metadata" aria-label="${esc(item.title || 'Birthday video')}"></video>`;
+    }
+    if (!player) return '';
+    const provider = detected.kind === 'video' ? 'direct' : (detected.provider || '');
     return `
-    <article class="media-card video-card ${index < 5 ? 'active' : ''}" data-video-slide data-media-provider="direct" data-media-kind="video" aria-hidden="${index < 5 ? 'false' : 'true'}" ${index < 5 ? '' : 'hidden'}>
-      <div class="media-thumb-wrap">
-        <video class="media-video-player" src="${esc(detected.src)}"${posterAttribute} controls playsinline preload="metadata" aria-label="${esc(item.title || 'Birthday video')}"></video>
-      </div>
+    <article class="media-card video-card ${detected.provider === 'tiktok' ? 'tiktok-card' : ''} ${visible ? 'active' : ''}" data-video-slide data-media-provider="${esc(provider)}" data-media-kind="${esc(detected.kind)}" aria-hidden="${visible ? 'false' : 'true'}" ${visible ? '' : 'hidden'}>
+      <div class="media-thumb-wrap">${player}</div>
     </article>`;
   }).join('');
 
@@ -1156,6 +1213,10 @@ function bindVideoCarousels() {
         card.querySelectorAll('video').forEach((video) => {
           if (!selected) video.pause();
         });
+        card.querySelectorAll('iframe').forEach((frame) => {
+          if (!selected) frame.removeAttribute('src');
+          else if (!frame.hasAttribute('src')) frame.src = frame.dataset.videoSrc;
+        });
       });
       track.style.setProperty('--video-visible', String(visible));
       const multiple = cards.length > visible;
@@ -1176,7 +1237,10 @@ function bindVideoCarousels() {
     const onResize = () => activate(startIndex);
     window.addEventListener('resize', onResize, { passive: true });
     cleanups.push(() => window.removeEventListener('resize', onResize));
-    cleanups.push(() => cards.forEach((card) => card.querySelectorAll('video').forEach((video) => video.pause())));
+    cleanups.push(() => cards.forEach((card) => {
+      card.querySelectorAll('video').forEach((video) => video.pause());
+      card.querySelectorAll('iframe').forEach((frame) => frame.removeAttribute('src'));
+    }));
     carousel.dataset.bound = 'true';
     activate(0);
   });
@@ -2446,13 +2510,13 @@ async function loadConfig() {
   const previewDraft = new URLSearchParams(window.location.search).get('preview') === 'draft';
   // Normal visitors always receive the published GitHub config. Only the
   // Admin's explicit Preview draft link may opt into the browser draft.
-  if (previewDraft && local) return local;
+  if (previewDraft && local) return migrateGeneratedMediaConfig(local);
   try {
     const res = await fetch(`data/config.json?t=${Date.now()}`);
-    if (res.ok) return await res.json();
+    if (res.ok) return migrateGeneratedMediaConfig(await res.json());
   } catch {}
   // Offline fallback still works, without letting a stale draft hide updates.
-  if (local) return local;
+  if (local) return migrateGeneratedMediaConfig(local);
   return { meta: { siteName: 'Aik-Din', recipientName: 'A---A' }, pages: [] };
 }
 
