@@ -45,10 +45,27 @@ const FLORAL_IMAGES = Object.freeze([
   'assets/img/florals/06-wisteria.png'
 ]);
 const FLORAL_AREAS = Object.freeze([
-  ['hero', 'Hero right blank area', 0.94],
-  ['editorial', 'Story side rail — full height', 0.90],
-  ['gallery', 'Gallery right gaps', 0.78]
+  ['hero', 'Hero artwork panel', 0.94],
+  ['editorial', 'Story artwork panel', 0.90],
+  ['gallery', 'Gallery artwork panel', 0.78]
 ]);
+const FLORAL_LAYOUTS = Object.freeze([
+  ['center', 'Centered pair · second mirrored'],
+  ['mirror', 'Mirrored pair · first mirrored'],
+  ['top', 'Top-aligned pair'],
+  ['stagger', 'Staggered pair'],
+  ['left', 'Left-aligned pair'],
+  ['right', 'Right-aligned pair']
+]);
+
+function floralFallback(pageIndex, areaIndex) {
+  const index = Math.max(0, Number(pageIndex) || 0);
+  const area = Math.max(0, Number(areaIndex) || 0);
+  return {
+    image: FLORAL_IMAGES[(index + area + Math.floor(index / 6) * 2) % FLORAL_IMAGES.length],
+    layout: FLORAL_LAYOUTS[(index * 3 + area + Math.floor(index / 4)) % FLORAL_LAYOUTS.length][0]
+  };
+}
 
 const $ = (id) => document.getElementById(id);
 
@@ -269,6 +286,9 @@ const ALLOWED_TIKTOK_IDS = Object.freeze([
   '7719155967530700054',
   '7664484432111291670'
 ]);
+const ORIGINAL_TIKTOK_CAPTION = 'Replace this public TikTok URL in Admin. TikTok embeds may include a platform watermark.';
+const LEGACY_APPROVED_TIKTOK_CAPTION = 'Approved TikTok embed · TikTok controls, branding and watermark may appear.';
+const TIKTOK_PLAYER_PARAMETERS = 'controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&timestamp=0&loop=1&autoplay=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0&force_muted=0';
 const RECOVERED_TIKTOK_MEDIA = Object.freeze([
   ['https://www.tiktok.com/@royalalphabetart/video/7695383954202840323', 'Featured TikTok · Royal Alphabet Art'],
   ['https://www.tiktok.com/@anamevdio1/video/7609316454269259030?lang=en', 'Celebration TikTok · 1'],
@@ -279,22 +299,33 @@ const RECOVERED_TIKTOK_MEDIA = Object.freeze([
   url,
   kind: 'iframe',
   title,
-  caption: 'Approved TikTok embed · TikTok controls, branding and watermark may appear.'
+  caption: ORIGINAL_TIKTOK_CAPTION
 })));
 
-function allowedTikTokEmbed(rawUrl) {
+function tikTokIdForUrl(rawUrl) {
   try {
     const parsed = new URL(String(rawUrl || ''), window.location.href);
     if (!/(^|\.)tiktok\.com$/i.test(parsed.hostname)) return '';
-    const match = parsed.pathname.match(/^\/(?:@[^/]+\/video\/|embed(?:\/v2)?\/)([0-9]+)/i);
-    return match && ALLOWED_TIKTOK_IDS.includes(match[1])
-      ? `https://www.tiktok.com/embed/v2/${match[1]}`
-      : '';
+    const match = parsed.pathname.match(/^\/(?:@[^/]+\/video\/|embed(?:\/v2)?\/|player\/v1\/)([0-9]+)/i);
+    return match ? match[1] : '';
   } catch { return ''; }
+}
+
+function allowedTikTokEmbed(rawUrl) {
+  const id = tikTokIdForUrl(rawUrl);
+  return id && ALLOWED_TIKTOK_IDS.includes(id)
+    ? `https://www.tiktok.com/player/v1/${id}?${TIKTOK_PLAYER_PARAMETERS}`
+    : '';
 }
 
 function migrateGeneratedMedia(page) {
   if (!page || !Array.isArray(page.media)) return;
+  page.media.forEach((item) => {
+    const id = tikTokIdForUrl(item?.url);
+    if (!ALLOWED_TIKTOK_IDS.includes(id) || item.caption !== LEGACY_APPROVED_TIKTOK_CAPTION) return;
+    const original = RECOVERED_TIKTOK_MEDIA.find((entry) => tikTokIdForUrl(entry.url) === id);
+    if (original) item.caption = original.caption;
+  });
   const placeholder = (item) => /^assets\/videos\/birthday-0[1-8]\.mp4$/.test(item?.url || '');
   const first = page.media.findIndex(placeholder);
   if (first < 0) return;
@@ -317,7 +348,7 @@ function detect(url, hint = 'auto') {
   if (vm) return { kind: 'external', label: 'VIMEO · DISABLED', cls: 'vid', src: u };
   const drive = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([A-Za-z0-9_-]+)/i);
   if (drive) return { kind: 'external', label: 'GOOGLE DRIVE · DISABLED', cls: 'vid', src: u };
-  const tiktok = u.match(/tiktok\.com\/(?:@[^/]+\/video\/|embed(?:\/v2)?\/)([0-9]+)/i);
+  const tiktok = u.match(/tiktok\.com\/(?:@[^/]+\/video\/|embed(?:\/v2)?\/|player\/v1\/)([0-9]+)/i);
   if (tiktok || /^https?:\/\/(?:vm|vt)\.tiktok\.com\//i.test(u)) return { kind: 'external', label: 'TIKTOK · DISABLED', cls: 'vid', src: u };
   if (/^data:video\//i.test(u)) return { kind: 'video', label: 'UPLOADED VIDEO', cls: 'vid', src: u };
   if (/^data:image\//i.test(u)) return { kind: 'image', label: 'UPLOADED IMAGE', cls: 'img', src: u };
@@ -338,7 +369,7 @@ function mediaPreviewHtml(url, hint = 'auto', title = 'Media preview') {
     return `<p class="status bad">${provider}. Use one of the five approved TikTok links or a direct image/MP4/WebM file.</p>`;
   }
   if (d.kind === 'iframe') {
-    return `<iframe class="admin-tiktok-preview" src="${esc(d.src)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="tiny">Approved TikTok embed — TikTok controls, branding and watermark may appear.</p>`;
+    return `<iframe class="admin-tiktok-preview" src="${esc(d.src)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="tiny">Official TikTok light player — caption and music info are disabled; native playback controls and any watermark inside the video may remain.</p>`;
   }
   if (d.kind === 'video') return `<video src="${esc(d.src)}" controls playsinline preload="metadata"></video>`;
   return `<img src="${esc(d.src)}" alt="${esc(title)}" onerror="this.style.opacity=.3;this.alt='Preview unavailable — check that the link is public';" />`;
@@ -367,16 +398,18 @@ function normalizeFlorals(page, pageIndex) {
   const normalized = {};
   FLORAL_AREAS.forEach(([key, label, defaultOpacity], areaIndex) => {
     const value = raw[key] && typeof raw[key] === 'object' ? raw[key] : {};
-    const fallback = FLORAL_IMAGES[(Math.max(0, Number(pageIndex) || 0) + areaIndex * 2) % FLORAL_IMAGES.length];
+    const fallback = floralFallback(pageIndex, areaIndex);
     const candidate = String(value.image || '').trim();
     const safe = /^data:(?!image\/)/i.test(candidate) ? '' : safePublicUrl(candidate);
     const parsedOpacity = Number(value.opacity);
+    const candidateLayout = String(value.layout || '');
     normalized[key] = {
       enabled: value.enabled !== false,
-      image: safe || fallback,
+      image: safe || fallback.image,
       opacity: value.opacity == null || value.opacity === '' || !Number.isFinite(parsedOpacity)
         ? defaultOpacity
-        : Math.min(1, Math.max(0.05, parsedOpacity))
+        : Math.min(1, Math.max(0.05, parsedOpacity)),
+      layout: FLORAL_LAYOUTS.some(([layout]) => layout === candidateLayout) ? candidateLayout : fallback.layout
     };
   });
   if (page) page.florals = normalized;
@@ -694,8 +727,8 @@ function renderPageEditor() {
     </div>
 
     <div class="panel floral-editor-panel">
-      <h2 style="font-size:1.15rem;">Full-area floral decorations</h2>
-      <p class="tiny">Fill the blank hero, full-height story rail and gallery gaps with different large transparent floral PNGs. Change the image, visibility or opacity per chapter, upload a replacement, or apply one design to all 24 chapters. The site background stays visible between stems and leaves.</p>
+      <h2 style="font-size:1.15rem;">Bounded floral artwork panels</h2>
+      <p class="tiny">Each dedicated hero, story and gallery panel shows two complete copies of a transparent floral PNG with <code>contain</code> sizing—never cropped and never placed over text or videos. Choose a different arrangement per chapter, change the image/visibility/opacity, upload a replacement, or apply one design to all 24 chapters.</p>
       <div id="pe-florals"></div>
     </div>
 
@@ -730,10 +763,13 @@ function renderFlorals() {
           <input class="input" type="number" min="0.05" max="1" step="0.05" data-floral-opacity value="${Number(floral.opacity).toFixed(2)}" />
         </div>
       </div>
+      <div class="field"><label>Arrangement — complete, uncropped copies</label>
+        <select class="select" data-floral-layout>${FLORAL_LAYOUTS.map(([value, text]) => `<option value="${value}" ${floral.layout === value ? 'selected' : ''}>${esc(text)}</option>`).join('')}</select>
+      </div>
       <div class="field"><label>Upload a replacement floral image</label>
         <input class="input file-input" type="file" accept="image/*" data-floral-file />
       </div>
-      <div class="floral-admin-preview" style="opacity:${Number(floral.opacity).toFixed(2)};${floral.enabled ? '' : 'display:none;'}"><img src="${esc(floral.image)}" alt="${esc(label)} preview" loading="lazy" /></div>
+      <div class="floral-admin-preview floral-layout-${esc(floral.layout)}" data-floral-layout="${esc(floral.layout)}" style="opacity:${Number(floral.opacity).toFixed(2)};${floral.enabled ? '' : 'display:none;'}"><img src="${esc(floral.image)}" alt="${esc(label)} preview copy 1" loading="lazy" /><img src="${esc(floral.image)}" alt="${esc(label)} preview copy 2" loading="lazy" /></div>
       <button class="btn outline" type="button" data-floral-apply>Apply this design to all 24 chapters</button>
       <p class="tiny">Uploads are embedded in the draft/config; browser-storage and GitHub file-size limits apply.</p>
     </section>`;
@@ -743,16 +779,24 @@ function renderFlorals() {
     const key = row.dataset.floralRow;
     const areaIndex = Number(row.dataset.floralIndex);
     const label = FLORAL_AREAS[areaIndex][1];
-    const fallback = FLORAL_IMAGES[(pageIndex + areaIndex * 2) % FLORAL_IMAGES.length];
+    const fallback = floralFallback(pageIndex, areaIndex);
     const field = () => state.pages[pageIndex].florals[key];
     const previewBox = row.querySelector('.floral-admin-preview');
-    const previewImage = previewBox.querySelector('img');
+    const previewImages = Array.from(previewBox.querySelectorAll('img'));
     const imageInput = row.querySelector('[data-floral-image]');
     const opacityInput = row.querySelector('[data-floral-opacity]');
+    const layoutInput = row.querySelector('select[data-floral-layout]');
 
     imageInput.addEventListener('input', (event) => {
       field().image = event.target.value.trim();
-      previewImage.src = field().image || fallback;
+      previewImages.forEach((image) => { image.src = field().image || fallback.image; });
+    });
+    layoutInput.addEventListener('change', (event) => {
+      const candidate = String(event.target.value || '');
+      field().layout = FLORAL_LAYOUTS.some(([layout]) => layout === candidate) ? candidate : fallback.layout;
+      FLORAL_LAYOUTS.forEach(([layout]) => previewBox.classList.remove(`floral-layout-${layout}`));
+      previewBox.classList.add(`floral-layout-${field().layout}`);
+      previewBox.dataset.floralLayout = field().layout;
     });
     opacityInput.addEventListener('input', (event) => {
       const value = Number(event.target.value);
@@ -783,7 +827,7 @@ function renderFlorals() {
       }
     });
     row.querySelector('[data-floral-apply]').addEventListener('click', () => {
-      const snapshot = { ...field(), image: field().image || fallback };
+      const snapshot = { ...field(), image: field().image || fallback.image };
       if (!confirm(`Apply ${label} to all 24 chapters?`)) return;
       state.pages.forEach((item, index) => {
         normalizeFlorals(item, index);
@@ -840,7 +884,7 @@ function renderMedia() {
             <option value="auto" ${(m.kind || 'auto') === 'auto' ? 'selected' : ''}>Auto-detect</option>
             <option value="image" ${m.kind === 'image' ? 'selected' : ''}>Image</option>
             <option value="video" ${m.kind === 'video' ? 'selected' : ''}>Direct video (MP4/WebM)</option>
-            <option value="iframe" ${m.kind === 'iframe' ? 'selected' : ''}>Approved TikTok embed (five links only)</option>
+            <option value="iframe" ${m.kind === 'iframe' ? 'selected' : ''}>Approved TikTok light player (five links only)</option>
           </select></div>
         </div>
         <div class="field">
@@ -852,7 +896,7 @@ function renderMedia() {
           <div class="field"><label>Internal caption (not shown in the viewer)</label><input class="input" data-media-caption="${i}" value="${esc(m.caption)}" /></div>
         </div>
         <div class="media-preview">${mediaPreviewHtml(m.url, m.kind || 'auto', m.title || 'Media preview')}</div>
-        <p class="tiny">Photos fill five columns on wide screens. Videos appear below, five at a time on wide screens; outside arrows slide to more items. Direct MP4/WebM files and uploads remain supported. Only the five approved TikTok video IDs can use an iframe; TikTok controls, branding and watermark may appear. Every other iframe/embed value is blocked.</p>
+        <p class="tiny">Photos fill five columns on wide screens. Videos appear below, five at a time on wide screens; outside arrows slide to more items. Direct MP4/WebM files and uploads remain supported. Only the five approved TikTok video IDs can use TikTok’s official light player; caption and music info are disabled, while native playback controls and any watermark inside the video may remain. Every other iframe/embed value is blocked.</p>
       </div>`;
     })
     .join('');
@@ -1018,7 +1062,7 @@ function renderMediaStudioPreview() {
       : 'Only the five approved TikTok links may use iframes. Other embeds are blocked; use a direct image or MP4/WebM file.';
   } else if (d.kind === 'iframe') {
     status.className = 'status ok';
-    status.textContent = 'Approved TikTok embed detected. TikTok controls, branding and watermark may appear.';
+    status.textContent = 'Approved TikTok light player detected. Caption and music info are disabled; native controls and any video watermark may remain.';
   } else if (d.kind === 'video') {
     status.className = 'status ok';
     status.textContent = 'Direct video detected — five videos show together and outside arrows reveal more.';

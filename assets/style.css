@@ -269,16 +269,21 @@ main {
    -------------------------------------------------------------------------- */
 .page-hero {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: stretch;
   padding: 78px 0 56px;
   border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
-.page-hero > :not(.floral-panel) { position: relative; z-index: 1; }
+.page-hero.has-floral { grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr); }
+.hero-copy { position: relative; z-index: 1; min-width: 0; align-self: center; }
 .hero-floral-panel {
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 46%;
+  width: 100%;
+  height: clamp(380px, 32vw, 520px);
+  min-height: 0;
+  align-self: center;
 }
 .page-main-title, .page-main-subtitle, .hero-countdown {
   text-shadow: 0 1px 3px var(--c-black), 0 2px 18px rgba(8, 8, 8, 0.88);
@@ -579,30 +584,59 @@ main {
 .media-info h4 { font-family: var(--font-serif); font-size: 1.06rem; margin-bottom: 2px; }
 .media-info p { font-size: 0.82rem; color: var(--ink-soft); }
 
-/* Admin-controlled, full-area floral panels for otherwise empty decorative zones. */
+/* Dedicated, in-flow floral panels. Both complete images stay inside their
+   own bounded flex cells; contain preserves every stem, leaf and petal. */
 .floral-panel {
-  position: absolute;
+  position: relative;
   z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 16px);
+  min-width: 0;
   overflow: hidden;
   pointer-events: none;
 }
 .floral-panel img {
   display: block;
-  width: 100%;
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
   height: 100%;
-  object-fit: cover;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
 }
+.floral-layout-center img:last-child { transform: scaleX(-1); }
+.floral-layout-mirror img:first-child { transform: scaleX(-1); }
+.floral-layout-top { align-items: flex-start; }
+.floral-layout-top img { height: 92%; }
+.floral-layout-stagger img { height: 88%; }
+.floral-layout-stagger img:first-child { align-self: flex-start; }
+.floral-layout-stagger img:last-child { align-self: flex-end; transform: scaleX(-1); }
+.floral-layout-left { justify-content: flex-start; }
+.floral-layout-right { justify-content: flex-end; }
+.floral-layout-left img,
+.floral-layout-right img { flex-grow: 0; flex-basis: 46%; width: 46%; }
 
 .media-layout {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0;
+  grid-template-areas: "photos" "videos";
+  gap: 24px;
   align-items: start;
   max-width: none;
   margin: 24px 0 0;
 }
 .photo-column, .video-column { position: relative; z-index: 1; min-width: 0; width: 100%; }
+.photo-column { grid-area: photos; }
+.video-column { grid-area: videos; }
+.media-layout.has-photos.has-videos.has-floral { grid-template-areas: "photos" "floral" "videos"; }
+.media-layout.has-floral.has-photos:not(.has-videos) { grid-template-areas: "photos" "floral"; }
+.media-layout.has-floral.has-videos:not(.has-photos) { grid-template-areas: "videos" "floral"; }
+.media-layout.has-photos:not(.has-videos):not(.has-floral) { grid-template-areas: "photos"; }
+.media-layout.has-videos:not(.has-photos):not(.has-floral) { grid-template-areas: "videos"; }
 .media-section-heading {
   position: relative;
   z-index: 1;
@@ -649,7 +683,7 @@ main {
 /* Direct videos sit below the photos. Five are visible on wide screens;
    outside arrows slide the window to videos 6, 7, 8 and beyond. */
 .video-column {
-  margin-top: 24px;
+  margin-top: 0;
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
@@ -717,12 +751,25 @@ main {
   cursor: default;
 }
 
-/* Full-height artwork remains behind media and fills any unused right gaps. */
+/* Photos keep the full content width. On wide screens artwork owns a real
+   grid area beside the taller video row, so neither column creates blank space. */
 .gallery-floral-panel {
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 30%;
+  grid-area: floral;
+  width: 100%;
+  height: clamp(260px, 30vw, 400px);
+  min-height: 260px;
+}
+@media (min-width: 1101px) {
+  .media-layout.has-photos.has-videos.has-floral {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 30%);
+    grid-template-areas: "photos photos" "videos floral";
+  }
+  .media-layout.has-photos.has-videos.has-floral .gallery-floral-panel {
+    height: 100%;
+    min-height: 280px;
+    max-height: none;
+    align-self: stretch;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1254,8 +1301,8 @@ main {
 }
 @media (max-width: 960px) {
   .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .gallery-floral-panel { width: 38%; }
-  .hero-floral-panel { width: 42%; }
+  .page-hero.has-floral { grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr); gap: 24px; }
+  .gallery-floral-panel { width: 100%; }
 }
 @media (max-width: 800px) {
   .gate-access-layout { grid-template-columns: 1fr; }
@@ -1273,7 +1320,7 @@ main {
   .header-countdown { gap: 6px; padding: 6px 10px; }
   .header-countdown-item strong { font-size: 1rem; }
   main { padding: 0 16px 90px; }
-  .page-hero { padding: 56px 0 40px; }
+  .page-hero, .page-hero.has-floral { grid-template-columns: minmax(0, 1fr); padding: 56px 0 40px; }
   .page-section { padding: 42px 0; }
   .media-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
   .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -1281,8 +1328,8 @@ main {
   .video-track { gap: 7px; }
   .video-nav { width: 42px; height: 42px; font-size: 2rem; }
   .main-music-emoji { width: 34px; height: 34px; padding: 0; font-size: 0.96rem; }
-  .hero-floral-panel { width: 100%; opacity: 0.42 !important; }
-  .gallery-floral-panel { width: 100%; opacity: 0.34 !important; }
+  .hero-floral-panel { width: 100%; max-width: 560px; height: 320px; justify-self: center; }
+  .gallery-floral-panel { width: 100%; height: 280px; min-height: 280px; }
   .memory-board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 100%; }
   .mem-tile-face { border-radius: 12px; }
   .lightbox-modal { padding: 12px; }
@@ -1469,7 +1516,13 @@ body.animations-off .seal-scroll { animation: none !important; }
   background: var(--c-black);
 }
 .editorial-rail > :not(.floral-panel) { position: relative; z-index: 1; }
-.editorial-floral-panel { inset: 0; }
+.editorial-floral-panel {
+  width: 100%;
+  height: clamp(340px, 32vw, 480px);
+  min-height: 340px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+}
 
 .editorial-rail .long-section-block,
 .editorial-rail .rail-card {
@@ -1544,7 +1597,7 @@ body.animations-off .seal-scroll { animation: none !important; }
 @media (max-width: 1040px) {
   .editorial-grid { grid-template-columns: 1fr; }
   .editorial-rail { position: relative; min-height: 0; padding: 14px; }
-  .editorial-floral-panel { opacity: 0.55 !important; }
+  .editorial-floral-panel { width: 100%; height: 320px; min-height: 320px; }
 }
 
 
